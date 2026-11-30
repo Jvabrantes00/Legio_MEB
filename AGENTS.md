@@ -103,6 +103,26 @@ git log -1 --oneline
 - Não enfraqueça AppArmor, user namespaces ou outras proteções do host como
   workaround automático.
 
+## Prevenção de esgotamento de recursos (INC-ENOSPC-01)
+Valem para qualquer agente que execute ou escreva scripts e testes neste repositório.
+Estas regras só restringem; não concedem permissão nem substituem autorização. Valem também para agentes temporários.
+1. Sem repetição aberta. Toda tentativa tem número máximo fixo; esgotado, aborta.
+2. Todo script que cria arquivos, pastas ou processos declara antes o máximo esperado e o confere.
+3. A parte que cria recursos é ensaiada em escala pequena antes da primeira execução real.
+4. Toda execução tem prazo imposto de fora do script (systemd ou timeout). Segundo plano sem prazo é proibido.
+5. Execução de código de teste roda no isolamento e em unidade com teto de memória, processos e duração.
+6. Antes de executar: conferir espaço, inodes (`df -i`) e memória, com piso declarado; abaixo dele, não executar.
+7. Consumo anormal interrompe a execução inteira, preparação inclusive.
+8. Quem inicia acompanha o término e confere o resultado antes de seguir.
+9. Falha, aborto ou resultado inválido: parar. Sem nova tentativa automática.
+10. Limpeza só por critério exato, sem remoção recursiva; em incidente, avisar o humano antes de apagar.
+11. Separar nos relatórios o que o sistema operacional impõe do que o código apenas confere.
+12. Incidente é comunicado de imediato, registrado no ledger e não é remediado sem autorização.
+
+Pisos padrão, salvo valor mais restritivo no pacote: uso de disco e de inodes abaixo de 90%, ao menos 1.000.000 de inodes livres e 2 GiB de memória disponível. Os pisos são conferidos no ambiente efetivo de execução. Nenhum agente pode flexibilizá-los por conta própria.
+
+O isolamento é o definido no pacote autorizado. Sem essa definição, o agente não executa código de teste e entrega o comando ao humano.
+
 ## Testes
 
 - Implemente o código solicitado e crie ou atualize os testes automatizados
