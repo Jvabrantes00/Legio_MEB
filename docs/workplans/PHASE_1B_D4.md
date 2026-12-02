@@ -218,8 +218,8 @@ Status: concluída em 2026-10-05.
 ### Transações e concorrência
 
 - Todos os comandos compostos usam `transaction.atomic`.
-- A ordem de locks preserva o padrão da D.3: `Pessoa`/`PerfilAlpinista`,
-  `Encontro`, `TrabalhoEncontro` quando AVC, `SessaoFormativa` e, por último,
+- A ordem de locks preserva o padrão da D.3: `Encontro`, `Pessoa`/`PerfilAlpinista`,
+  `TrabalhoEncontro` quando AVC, `SessaoFormativa` e, por último,
   `PalestranteSessao`, sempre por PK estável.
 - `select_for_update` protege alteração/finalização da sessão, inclusão ou
   remoção concorrente do mesmo Alpinista, resultados individuais e a

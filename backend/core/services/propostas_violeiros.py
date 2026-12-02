@@ -260,7 +260,6 @@ def preencher_posicao_proposta(
     posicao,
 ):
     _validar_slot(papel_sugerido, posicao)
-    perfil_bloqueado, _ = _bloquear_perfil_e_pessoa(perfil_alpinista)
     proposta_id = _pk(proposta, 'Proposta de Violeiros')
     encontro_id = _encontro_id_da_proposta(proposta_id)
     try:
@@ -269,6 +268,7 @@ def preencher_posicao_proposta(
         )
     except Encontro.DoesNotExist as error:
         raise ValidationError('Encontro não encontrado.') from error
+    perfil_bloqueado, _ = _bloquear_perfil_e_pessoa(perfil_alpinista)
     proposta_bloqueada = _bloquear_proposta(proposta, encontro_bloqueado)
     _validar_aberta(proposta_bloqueada)
 
@@ -321,7 +321,6 @@ def substituir_ocupacao_proposta(
     papel_sugerido = item_contexto['papel_sugerido']
     posicao = item_contexto['posicao']
     _validar_slot(papel_sugerido, posicao)
-    perfil_bloqueado, _ = _bloquear_perfil_e_pessoa(perfil_alpinista)
     proposta_id = item_contexto['proposta_id']
     encontro_id = _encontro_id_da_proposta(proposta_id)
     try:
@@ -330,6 +329,7 @@ def substituir_ocupacao_proposta(
         )
     except Encontro.DoesNotExist as error:
         raise ValidationError('Encontro não encontrado.') from error
+    perfil_bloqueado, _ = _bloquear_perfil_e_pessoa(perfil_alpinista)
     proposta_bloqueada = _bloquear_proposta(
         PropostaVioleiros(pk=proposta_id),
         encontro_bloqueado,

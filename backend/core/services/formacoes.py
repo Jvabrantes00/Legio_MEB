@@ -191,8 +191,8 @@ def alterar_tema_sessao(sessao, *, tema_codigo):
 
 @transaction.atomic
 def adicionar_palestrante_alpinista(sessao, perfil_alpinista):
-    perfil, pessoa = _bloquear_perfil(perfil_alpinista)
     encontro = _bloquear_encontro_por_id(sessao.encontro_id)
+    perfil, pessoa = _bloquear_perfil(perfil_alpinista)
     if encontro.tipo == Encontro.Tipo.AVC:
         _bloquear_trabalho_avc(pessoa, encontro)
     sessao_bloqueada = _bloquear_sessao(sessao, encontro)
@@ -245,11 +245,11 @@ def adicionar_palestrante_externo(sessao, *, nome_externo):
 @transaction.atomic
 def remover_palestrante(palestrante):
     palestrante_id = _pk(palestrante, 'Palestrante da sessão')
-    if palestrante.perfil_alpinista_id is not None:
-        _bloquear_perfil(palestrante.perfil_alpinista)
     encontro = _bloquear_encontro_por_id(
         palestrante.sessao_formativa.encontro_id
     )
+    if palestrante.perfil_alpinista_id is not None:
+        _bloquear_perfil(palestrante.perfil_alpinista)
     sessao = _bloquear_sessao(palestrante.sessao_formativa, encontro)
     _validar_sessao_planejada(sessao)
     try:
@@ -310,6 +310,7 @@ def _bloquear_contexto_realizacao(sessao, resultados):
         .values_list('pk', 'perfil_alpinista_id', 'perfil_alpinista__pessoa_id')
         .order_by('pk')
     )
+    encontro = _bloquear_encontro_por_id(sessao.encontro_id)
     pessoa_ids = sorted({item[2] for item in referencias if item[2] is not None})
     pessoas = {
         pessoa.pk: pessoa
@@ -333,7 +334,6 @@ def _bloquear_contexto_realizacao(sessao, resultados):
     if len(perfis) != len(perfil_ids):
         raise ValidationError('PerfilAlpinista não encontrado.')
 
-    encontro = _bloquear_encontro_por_id(sessao.encontro_id)
     if encontro.tipo == Encontro.Tipo.AVC:
         trabalhos = {
             trabalho.pessoa_id: trabalho
