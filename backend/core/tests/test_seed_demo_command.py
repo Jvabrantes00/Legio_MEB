@@ -348,6 +348,8 @@ class SeedDemoCommandTests(TestCase):
         self.assertEqual(list(TemplateRoleEquipe.objects.order_by('pk').values()), before_roles)
 
     def test_reset_removes_only_demo_legacy_template(self):
+        if connection.vendor == 'postgresql':
+            self.skipTest('seed_demo recusa o reset em PostgreSQL por decisão de projeto.')
         self.run_seed()
         legacy = TemplateEquipeEncontro.objects.create(
             tipo_encontro=Encontro.Tipo.ESCALADA, codigo='demo-coordenacao-geral',
@@ -492,6 +494,8 @@ class SeedDemoCommandTests(TestCase):
         )
 
     def test_reset_removes_only_allowlisted_demo_roots(self):
+        if connection.vendor == 'postgresql':
+            self.skipTest('seed_demo recusa o reset em PostgreSQL por decisão de projeto.')
         real_person = Pessoa.objects.create(
             nome='Registro real preservado',
             email='real@example.org',

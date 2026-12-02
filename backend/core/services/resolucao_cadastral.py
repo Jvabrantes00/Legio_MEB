@@ -83,7 +83,7 @@ def _inscricao_persistida(inscricao, *, bloquear=False):
         'dados_declarados',
     )
     if bloquear:
-        queryset = queryset.select_for_update()
+        queryset = queryset.select_for_update(of=('self',))
     try:
         inscricao = queryset.get(pk=inscricao.pk)
     except InscricaoEncontro.DoesNotExist:
@@ -105,7 +105,7 @@ def _correspondencia_persistida(
         'pessoa_candidata',
     )
     if bloquear:
-        queryset = queryset.select_for_update()
+        queryset = queryset.select_for_update(of=('self',))
     try:
         correspondencia = queryset.get(pk=correspondencia.pk)
     except CorrespondenciaCadastralInscricao.DoesNotExist:

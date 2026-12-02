@@ -648,7 +648,7 @@ def _bloquear_inscricao(inscricao):
     try:
         return (
             InscricaoEncontro.objects
-            .select_for_update()
+            .select_for_update(of=('self',))
             .select_related('encontro', 'pessoa')
             .get(pk=inscricao.pk)
         )
