@@ -73,9 +73,44 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 - Exposição de campos de encontristas à Coordenação Geral com registros
   preenchidos não verificada; seletor de status e rótulos de estados terminais
   têm prioridade menor. Telas de Formação, MME e preparatórias incompletas.
-- Retirar, substituir e registrar resultado de trabalho não estão expostos no
-  BFF. Catálogo real de equipes e funções não aprovado; demonstração usa
-  fixtures.
+- Retirar, substituir e registrar resultado de trabalho estão expostos no BFF
+  e na interface (GE-3, commit `1bddc1e`, publicado na branch de
+  desenvolvimento `sia/gestao-encontros`). Publicar essa branch não é
+  disponibilização operacional em produção. Catálogo real de equipes e funções
+  não aprovado; demonstração usa fixtures.
+- Pendências do GE-3 (G3-P1 a G3-P7; situação CONCLUÍDO COM RESSALVAS):
+  - G3-P1 (ALTA): a restrição por status do Encontro existe só na interface; o
+    backend não a aplica e aceita retirar, resultado e substituir em qualquer
+    status (retirada e resultado são finais). Deve ser resolvida no backend,
+    com testes de API e nova homologação, antes da disponibilização
+    operacional das funcionalidades afetadas.
+  - G3-P2 (ALTA antes de publicação operacional): build de produção
+    inconclusivo; a falha ocorreu em `next/font/google` (Inter) com fonte
+    simulada e é provável artefato da simulação, não provado. Um build de
+    controle no baseline pode esclarecer se a falha é preexistente ou
+    independente do GE-3, mas não substitui um build de produção bem-sucedido,
+    necessário para comprovar a capacidade de gerar o artefato de produção.
+  - G3-P3 (MÉDIA): isolamento de rede e de caminhos não imposto pelo sistema
+    nos ensaios (`systemd --user`; causa não investigada); só conferido em
+    código.
+  - G3-P4 (MÉDIA): sem Encontro canônico no ambiente de desenvolvimento (7
+    legados; nenhum em preparação ou andamento). Os cenários funcionais que
+    dependem de Encontros canônicos devem ser validados antes da
+    disponibilização operacional das funcionalidades afetadas.
+  - G3-P5 (MÉDIA): a homologação pessoal do GE-3 foi aprovada pelo humano, mas
+    os cenários executados não foram registrados e não devem ser presumidos.
+    Os cenários que dependem de Encontros canônicos (G3-P4) devem ser
+    validados e registrados, com resultado, antes da disponibilização
+    operacional.
+  - G3-P6: testes automatizados (130 focados, 495 na suíte) não substituem o
+    build (G3-P2) nem a homologação funcional completa (G3-P5).
+  - G3-P7 (BAIXA): dois warnings de ESLint preexistentes em
+    `frontend/src/app/(painel)/alpinistas/page.tsx` (uso de `<img>`), fora do
+    GE-3.
+  - G3-P8 a G3-P10 são registros de coordenação (retificação do ledger,
+    controle de escrita cooperativo sem trava técnica, publicação da branch,
+    já concluída e conferida), mantidos no AUT-LEDGER (entradas 910 a 914) e
+    não duplicados aqui.
 - Entrega externa de convites (C5): só o B1 (schema) está implementado e não está ativado. Risco identificado por análise estática, não reproduzido: o worker já existente de entrega de convites para participar (`core.processar_outbox_convite`) chama o provedor dentro de uma transação; uma falha entre a aceitação externa e a gravação poderia duplicar o envio. Não afeta o GE-2, cujo contato é externo ao SIA.
 
 ## Como rodar e validar

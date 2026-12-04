@@ -38,7 +38,10 @@ validação visual GE-2B-2 em nove cenários. **NÃO VERIFICADO:** idempotência
 
 Pendências: catálogo real de equipes e funções não aprovado; o backend não
 restringe retirar, substituir e registrar resultado pelo status do Encontro
-(a restrição existe apenas na interface); auditoria redundante
+(a restrição existe apenas na interface; G3-P1 deve ser resolvida no backend
+antes da disponibilização operacional, que não se confunde com a publicação da
+branch de desenvolvimento; demais pendências do GE-3 em G3-P2 a G3-P7 no
+[HANDOFF](../HANDOFF.md)); auditoria redundante
 aceita; entrega externa de convites (C5): fora do escopo do GE-2; ver o bloco abaixo.
 
 ## Entrega externa de convites e o worker existente (fora do escopo do GE-2)
