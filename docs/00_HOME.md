@@ -141,6 +141,14 @@ direta de `TrabalhoEncontro`, especialmente para a regra de palestrante no
 AVC. Consulte `docs/AUTHORIZATION_MATRIX.md` somente quando a tarefa envolver
 permissões. Não carregue outros domínios indiscriminadamente.
 
+### Quadrante de Encontro
+
+Para as decisões homologadas e ainda não implementadas do Quadrante, consulte:
+
+1. [Domínio do Quadrante](domain/ENCOUNTER_QUADRANTE.md);
+2. [Plano GE-5](workplans/GE_5_QUADRANTE.md);
+3. [ADR-002 — snapshots e saúde](decisions/ADR-002-quadrante-snapshots-saude.md).
+
 ### MME e Propostas de Violeiros
 
 Se a tarefa envolver MME, propostas ou pré-equipes de Violeiros, candidatos,

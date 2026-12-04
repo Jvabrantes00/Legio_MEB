@@ -25,3 +25,8 @@ testes frontend.
 
 Depois de aplicar os AGENTS pertinentes, use [[00_HOME]] para selecionar
 somente a documentação necessária à tarefa atual.
+
+Para Quadrante, decisões homologadas e ainda não implementadas, consulte
+[domínio](domain/ENCOUNTER_QUADRANTE.md),
+[plano GE-5](workplans/GE_5_QUADRANTE.md) e
+[ADR-002](decisions/ADR-002-quadrante-snapshots-saude.md).

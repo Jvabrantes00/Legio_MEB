@@ -244,3 +244,32 @@ trabalho. O seletor de trabalho é restrito aos mesmos perfis e retorna somente
 `id`, `pessoa_id`, `nome` e `grupo`. A listagem de convites de trabalho exige
 `encontro` (ausente ou vazio: 405; não numérico: 400), limita a finalidade a `trabalhar` e é restrita aos mesmos perfis;
 Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
+
+## Quadrante (decidido, não implementado)
+
+As regras a seguir foram homologadas em GE-5a e ainda não estão implementadas.
+Não modificam as permissões de outras funcionalidades (D-GE5A-04).
+
+| Ação | Fichas | Diretoria | Suporte | Demais papéis |
+|---|---|---|---|---|
+| Consultar Quadrante e histórico | Sim | Sim | Sim | Negado por omissão |
+| Baixar resumido | Sim | Sim | Sim | Negado |
+| Baixar detalhado sem saúde | Sim | Sim | Sim | Negado |
+| Saúde no detalhado | Grupo, necessidade e justificativa | Grupo, necessidade e justificativa | Excepcional, justificado e auditado | Negado |
+| Gerar versão | Sim | Não | Excepcional | Negado |
+| Montar ou alterar grupos por cores | Sim | Não | Excepcional | Negado |
+| Editar snapshot ou excluir versão manualmente | Não | Não | Não | Não |
+| Administrar grupo de saúde | Não | Não | Sim | Não |
+
+O detalhado sem saúde inclui contato de emergência, dado pessoal protegido;
+saúde é omitida com aviso, sem dados omitidos embutidos. O grupo de saúde não
+substitui o papel nem amplia os elegíveis; cada consulta ou download de saúde
+exige motivo padronizado, sem conteúdo médico. Negação, consulta, download,
+geração e remoção devem ser auditados. Catálogo de motivos e acesso de
+superuser à saúde permanecem pendentes (D-GE5A-01..04, SAN-Q-02).
+
+A policy de cuidados do Pré-Encontro em `permissions.py:267` é distinta: ela
+abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
+Não se aplica ao Quadrante; a policy própria do Quadrante é uma necessidade
+decidida, ainda não implementada. Ver
+[especificação](domain/ENCOUNTER_QUADRANTE.md).

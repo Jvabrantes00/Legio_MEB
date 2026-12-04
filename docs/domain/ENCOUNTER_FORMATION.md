@@ -117,3 +117,12 @@ A evolução segue:
 A D.4A deve inspecionar o legado real relacionado a palestras, funções,
 históricos e quadrantes antes do desenho técnico. Nenhum backfill heurístico é
 permitido.
+
+## Quadrante: sessões e palestrantes
+
+O Quadrante, decidido e não implementado, usará sessões e palestrantes internos
+e externos com seus estados. L-14 opção A inclui sessões planejadas, realizadas
+e canceladas, identificando palestrantes previstos ou que não ministraram;
+somente «ministrou» em sessão «realizada» conta como experiência. O estado é
+congelado por versão; mudança posterior exige nova geração manual. Consulte
+[Quadrante](ENCOUNTER_QUADRANTE.md).

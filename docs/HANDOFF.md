@@ -1,6 +1,6 @@
 # Handoff 
 
-Conferência: 2026-11-24. HEAD `7547ad0807a6cb4518805eb9d26302c5ed685ddf`.
+Conferência: 2026-12-04. HEAD `5fa3d1decfa4e999e36b84f48567b60e45e4635e`.
 
 ## O que é
 
@@ -12,6 +12,9 @@ Suporte é papel de negócio; superuser é bypass técnico separado. Mídia
 protegida não é publicada por `/media`.
 
 ## Onde está o código
+
+O parágrafo seguinte preserva o registro histórico de 2026-11-24; seu HEAD é
+`7547ad0807a6cb4518805eb9d26302c5ed685ddf`, não a conferência acima.
 
 `backend/` contém API, domínio e legado; `frontend/`, interface, BFF e sessão.
 A branch `sia/roadmap-rebaseline` está publicada no HEAD acima, 57 commits à
@@ -60,6 +63,11 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 ## Pendências conhecidas
 
+- O Quadrante foi especificado e homologado em GE-5a; suas capacidades não
+  estão implementadas. Permanecem pendentes limite de L-11, motivos de acesso,
+  superuser, backup, validação institucional e jurídica, conferências técnicas
+  e layout. Consulte [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
+  [plano GE-5](workplans/GE_5_QUADRANTE.md).
 - Suíte PostgreSQL completa no HEAD não verificada. No baseline `8f98fdd6`
   houve 27 falhas registradas: 26 envolvendo `FOR UPDATE` em
   `backend/core/services/inscricoes_encontro.py:650-653` e um deadlock em
