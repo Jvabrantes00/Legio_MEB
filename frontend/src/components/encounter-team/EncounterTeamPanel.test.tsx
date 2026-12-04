@@ -26,15 +26,15 @@ describe("painel de equipes", () => {
     const view = render(<EncounterTeamPanel encontroId={2} capabilities={null} equipes={equipes} />);
     expect(fetchMock).not.toHaveBeenCalled();
     view.rerender(<EncounterTeamPanel encontroId={2} capabilities={caps} equipes={equipes} />);
-    await screen.findByText("Pessoa Exemplo — alocado");
+    await screen.findByText("Pessoa Exemplo — Alocado");
     view.rerender(<EncounterTeamPanel encontroId={2} capabilities={{ ...caps, acessar_equipes: false }} equipes={equipes} />);
-    expect(screen.queryByText("Pessoa Exemplo — alocado")).toBeNull();
+    expect(screen.queryByText("Pessoa Exemplo — Alocado")).toBeNull();
   });
   it("exibe carregamento, conteúdo seguro e aviso", async () => {
     fetchMock.mockResolvedValue(json([team]));
     render(<EncounterTeamPanel encontroId={2} capabilities={caps} equipes={equipes} />);
     expect(screen.getByRole("status")).toBeTruthy();
-    expect(await screen.findByText("Pessoa Exemplo — alocado")).toBeTruthy();
+    expect(await screen.findByText("Pessoa Exemplo — Alocado")).toBeTruthy();
     expect(screen.getByText("Vagas estruturais: não definida")).toBeTruthy();
     expect(screen.getByText("Abaixo")).toBeTruthy();
     expect(screen.queryByText("Visão canônica somente leitura. Não substitui a montagem de equipes.")).toBeNull();

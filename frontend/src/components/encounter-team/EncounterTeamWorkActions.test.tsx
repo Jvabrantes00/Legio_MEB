@@ -48,3 +48,39 @@ it.each([[403, { detail: "negado" }, /permissão/], [400, { non_field_errors: ["
   fireEvent.click(screen.getByRole("button", { name: "Desalocar" })); expect(posts()).toHaveLength(0); fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
   await screen.findByText(message); expect(posts()).toHaveLength(1); expect(refresh).toHaveBeenCalledTimes(1);
 });
+
+it.each([["Retirar", "retirar", {}], ["Registrar resultado", "resultado", { status: "trabalhou" }], ["Substituir", "substituir", { role_equipe_id: 1, trabalho_novo_id: 8 }]] as const)("%s é individual e não duplica envio", async (label, action, body) => {
+  const work = { id: 7, pessoa_id: 1, encontro_id: 2, convite_id: 3, role_equipe_id: 1, status: "retirado" };
+  vi.mocked(siaFetch).mockResolvedValue(Response.json(action === "substituir" ? { anterior: work, novo: { ...work, id: 8, status: "alocado" } } : {}));
+  render(<EncounterTeamWorkActions trabalhoId={7} personName="Ana" teams={teams} currentRoleId={1} candidates={[{ id: 8, name: "Bia" }]} canWithdraw canResult finalizado />);
+  fireEvent.click(screen.getByRole("button", { name: label }));
+  expect(screen.getByText(/Correção controlada com registro de auditoria/)).toBeTruthy();
+  if (action === "resultado") { expect(screen.getByText(/resultado é final/)).toBeTruthy(); fireEvent.change(screen.getByLabelText("Resultado"), { target: { value: "trabalhou" } }); }
+  if (action === "retirar") expect(screen.getByText(/retirada é definitiva/)).toBeTruthy();
+  if (action === "substituir") { fireEvent.change(screen.getByLabelText("Substituto"), { target: { value: "8" } }); expect(screen.getByText(/De Ana para Bia/)).toBeTruthy(); }
+  const confirm = screen.getByRole("button", { name: "Confirmar" }); fireEvent.click(confirm); fireEvent.click(confirm);
+  expect(posts()).toHaveLength(1); expect(posts()[0][0]).toBe(`/trabalhos-encontros/7/${action}/`); expect(JSON.parse(String(posts()[0][1]?.body))).toEqual(body);
+  await screen.findByText("Operação concluída.");
+});
+
+it.each([["AVISO", false], ["BLOQUEIO", true]] as const)("substituição trata %s do backend", async (category, blocked) => {
+  vi.mocked(siaFetch).mockResolvedValue(Response.json({ avaliacao: { resultado: category, motivos: [{ codigo: category === "AVISO" ? "ALPINISTA_INATIVO" : "QUANTIDADE_ESTRUTURAL_EXCEDIDA", categoria: category, mensagem: "Avaliação" }] } }, { status: 400 }));
+  render(<EncounterTeamWorkActions trabalhoId={7} teams={teams} currentRoleId={1} candidates={[{ id: 8, name: "Bia" }]} canWithdraw />);
+  fireEvent.click(screen.getByRole("button", { name: "Substituir" })); fireEvent.change(screen.getByLabelText("Substituto"), { target: { value: "8" } }); fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+  await screen.findByText("Avaliação");
+  if (blocked) expect(screen.queryByRole("button", { name: "Confirmar" })).toBeNull();
+  else { expect((screen.getByRole("button", { name: "Confirmar" }) as HTMLButtonElement).disabled).toBe(true); fireEvent.click(screen.getByLabelText("Confirmo os avisos")); fireEvent.click(screen.getByRole("button", { name: "Confirmar" })); expect(JSON.parse(String(posts()[1][1]?.body))).toEqual({ role_equipe_id: 1, trabalho_novo_id: 8, confirmar_avisos: true }); }
+});
+
+it.each([[403, { detail: "negado" }, /permissão/], [400, { non_field_errors: ["Estado final"] }, /Estado final/]])("mostra erro %i na retirada", async (status, body, message) => {
+  vi.mocked(siaFetch).mockResolvedValue(Response.json(body, { status }));
+  render(<EncounterTeamWorkActions trabalhoId={7} teams={teams} canWithdraw />);
+  fireEvent.click(screen.getByRole("button", { name: "Retirar" })); fireEvent.click(screen.getByRole("button", { name: "Confirmar" })); await screen.findByText(message);
+});
+
+it("permite registrar falta individual", async () => {
+  vi.mocked(siaFetch).mockResolvedValue(Response.json({}));
+  render(<EncounterTeamWorkActions trabalhoId={7} teams={teams} currentRoleId={1} canResult />);
+  fireEvent.click(screen.getByRole("button", { name: "Registrar resultado" })); fireEvent.change(screen.getByLabelText("Resultado"), { target: { value: "faltou" } }); fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+  expect(JSON.parse(String(posts()[0][1]?.body))).toEqual({ status: "faltou" }); await screen.findByText("Operação concluída.");
+});

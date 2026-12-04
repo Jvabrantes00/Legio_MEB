@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildEncounterTeamPath, parseEncounterTeams, type EncounterTeam } from "../../lib/encounter-team/encounter-team-contract";
-import type { EncounterWorkspaceCapabilities, EncounterWorkspaceSummary } from "../../lib/encounter-workspace-contract";
+import { parseEncounterWorkspaceSummary, type EncounterWorkspaceCapabilities, type EncounterWorkspaceSummary } from "../../lib/encounter-workspace-contract";
 import { errorMessage, readApiError } from "../../lib/form-api-error";
 import { siaFetch } from "../../lib/sia-api";
 import { useSiaSession } from "../SiaSessionProvider";
@@ -23,6 +23,24 @@ function EncounterTeamPanelContent({ encontroId, capabilities, equipes, resumoEr
   const manage = allowed && canManageEncontros(session);
   const context = JSON.stringify([encontroId, capabilities, manage, equipes?.modelo_equipes, equipes?.quantidade_equipes]);
   const [retry, setRetry] = useState(0);
+  const [lifecycle, setLifecycle] = useState<string | null>(null);
+  const [candidates, setCandidates] = useState<{ id: number; name: string }[]>([]);
+  const onCandidates = useCallback((value: { id: number; name: string }[]) => setCandidates(value), []);
+  useEffect(() => {
+    if (!manage) return;
+    const controller = new AbortController();
+    setLifecycle(null);
+    async function loadLifecycle() {
+      try {
+        const response = await siaFetch(`/encontros/${encontroId}/workspace/`, { signal: controller.signal });
+        if (!response.ok) throw new Error("Resumo indisponível.");
+        const summary = parseEncounterWorkspaceSummary(await response.json());
+        if (!controller.signal.aborted) setLifecycle(summary.lifecycle);
+      } catch { if (!controller.signal.aborted) setLifecycle(null); }
+    }
+    void loadLifecycle();
+    return () => controller.abort();
+  }, [encontroId, manage, retry]);
   const [busy, setBusy] = useState<{ context: string; value: boolean } | null>(null);
   const contextRef = useRef(context);
   useEffect(() => { contextRef.current = context; }, [context]);
@@ -59,6 +77,9 @@ function EncounterTeamPanelContent({ encontroId, capabilities, equipes, resumoEr
   const loading = shouldLoad && (current?.token !== retry || (listRequired && (listState?.context !== context || listState.token !== retry || listState.state === "loading")));
   const stale = !!current?.error || (listRequired && listState?.context === context && listState.token === retry && listState.state === "error");
   const disabled = (busy?.context === context && busy.value) || loading || stale;
+  const canWithdraw = ["em_preparacao", "em_andamento", "finalizado"].includes(lifecycle ?? "");
+  const canResult = ["em_andamento", "finalizado"].includes(lifecycle ?? "");
+  const statusLabels = { aguardando_alocacao: "Aguardando alocação", alocado: "Alocado", trabalhou: "Trabalhou", faltou: "Faltou", retirado: "Retirado" };
   return <section aria-label="Equipes" className="space-y-5">
     <h2 className="text-2xl font-bold text-slate-900">Equipes</h2>
     {!equipes ? resumoErro ? <p role="alert">Resumo de equipes indisponível.</p> : <p role="status">Carregando resumo de equipes...</p> : <>
@@ -78,9 +99,9 @@ function EncounterTeamPanelContent({ encontroId, capabilities, equipes, resumoEr
         }, new Map());
         return <div key={label} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700"><p className="font-semibold">{label}: {assessment.resultado}</p><ul className="mt-2 space-y-2">{[...groups.values()].map((reasons, index) => <li key={index}><p>{reasons[0].mensagem}</p>{reasons.some((reason) => reason.contexto) && <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-600">{[...new Set(reasons.filter((reason) => reason.contexto).map((reason) => JSON.stringify(reason.contexto)))].map((context) => { const values = JSON.parse(context) as Record<string, number>; const roleName = team.roles.find((role) => role.id === values.role_id)?.nome; return <li key={context}>{Object.entries(values).map(([key, value]) => key === "role_id" && roleName ? `Função: ${roleName} (id ${value})` : `${key.replaceAll("_", " ")}: ${value}`).join(" · ")}</li>; })}</ul>}</li>)}</ul></div>;
       })}
-      <div className="space-y-3 border-t border-slate-200 pt-4">{team.roles.slice().sort((a, b) => a.ordem - b.ordem).map((role) => <div key={role.id} className="rounded-xl border border-slate-200 p-3"><h4 className="font-semibold text-slate-800">{role.nome}</h4><p className="mt-1 text-sm text-slate-600">Vagas estruturais: {role.quantidade_estrutural ?? "não definida"}</p><ul className="mt-2 space-y-1 text-sm text-slate-700">{role.trabalhos.map((person) => <li key={person.id}>{person.pessoa_nome} — {person.status}{manage && person.status === "alocado" && <EncounterTeamWorkActions trabalhoId={person.id} teams={current.data ?? []} currentRoleId={role.id} disabled={disabled} onBusy={onBusy} refresh={refresh} />}</li>)}</ul></div>)}</div>
+      <div className="space-y-3 border-t border-slate-200 pt-4">{team.roles.slice().sort((a, b) => a.ordem - b.ordem).map((role) => <div key={role.id} className="rounded-xl border border-slate-200 p-3"><h4 className="font-semibold text-slate-800">{role.nome}</h4><p className="mt-1 text-sm text-slate-600">Vagas estruturais: {role.quantidade_estrutural ?? "não definida"}</p><ul className="mt-2 space-y-1 text-sm text-slate-700">{role.trabalhos.map((person) => <li key={person.id}>{person.pessoa_nome} — {statusLabels[person.status]}{manage && person.status === "alocado" && <EncounterTeamWorkActions trabalhoId={person.id} personName={person.pessoa_nome} teams={current.data ?? []} currentRoleId={role.id} candidates={candidates} canWithdraw={canWithdraw} canResult={canResult} finalizado={lifecycle === "finalizado"} disabled={disabled} onBusy={onBusy} refresh={refresh} />}</li>)}</ul></div>)}</div>
     </article>)}
-    {equipes.modelo_equipes === "CANONICO" && <EncounterTeamInvites key={context} encontroId={encontroId} teams={current?.data ?? []} enabled={manage} refreshToken={retry} refresh={refresh} disabled={disabled} onBusy={onBusy} onListState={onListState} />}
+    {equipes.modelo_equipes === "CANONICO" && <EncounterTeamInvites key={context} encontroId={encontroId} teams={current?.data ?? []} enabled={manage} canWithdraw={canWithdraw} finalizado={lifecycle === "finalizado"} onCandidates={onCandidates} refreshToken={retry} refresh={refresh} disabled={disabled} onBusy={onBusy} onListState={onListState} />}
     </>}
   </section>;
 }

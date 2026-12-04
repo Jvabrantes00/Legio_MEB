@@ -28,9 +28,22 @@ describe("contrato de equipes", () => {
 
 it("constrói caminhos e corpos restritos das ações de trabalho", async () => {
   const { buildWorkActionPath, buildWorkActionBody } = await import("./encounter-team-contract");
-  for (const action of ["alocar", "realocar", "desalocar"] as const) expect(buildWorkActionPath(4, action)).toBe(`/trabalhos-encontros/4/${action}/`);
+  for (const action of ["alocar", "realocar", "desalocar", "retirar", "resultado", "substituir"] as const) expect(buildWorkActionPath(4, action)).toBe(`/trabalhos-encontros/4/${action}/`);
   expect(buildWorkActionBody("alocar", 3)).toEqual({ role_equipe_id: 3 });
   expect(buildWorkActionBody("realocar", 3, true)).toEqual({ role_equipe_id: 3, confirmar_avisos: true });
   expect(buildWorkActionBody("desalocar")).toEqual({});
+  expect(buildWorkActionBody("retirar")).toEqual({});
+  expect(buildWorkActionBody("resultado", undefined, false, undefined, "faltou")).toEqual({ status: "faltou" });
+  expect(buildWorkActionBody("substituir", 3, true, 5)).toEqual({ role_equipe_id: 3, trabalho_novo_id: 5, confirmar_avisos: true });
+  expect(() => buildWorkActionBody("resultado")).toThrow();
+  expect(() => buildWorkActionBody("substituir", 3, false, 0)).toThrow();
   expect(() => buildWorkActionPath(0, "alocar")).toThrow(); expect(() => buildWorkActionBody("alocar", 0)).toThrow();
+});
+
+it("valida a resposta de substituição", async () => {
+  const { parseWorkSubstitution } = await import("./encounter-team-contract");
+  const work = { id: 1, pessoa_id: 2, encontro_id: 3, convite_id: 4, role_equipe_id: 5, status: "retirado", segredo: "privado" };
+  const parsed = parseWorkSubstitution({ anterior: work, novo: { ...work, id: 6, status: "alocado" } });
+  expect(parsed.novo.id).toBe(6); expect(JSON.stringify(parsed)).not.toContain("privado");
+  expect(() => parseWorkSubstitution({ anterior: work, novo: { ...work, status: "outro" } })).toThrow();
 });

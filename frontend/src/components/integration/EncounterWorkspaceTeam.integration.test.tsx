@@ -16,6 +16,51 @@ const summary = { encontro: { id: 37, nome: "Encontro Exemplo", tipo: "ESCALADA"
 function Harness() { const [tab, setTab] = useState<EncounterWorkspaceTab>("visao-geral"); return <EncounterWorkspace encontroId="37" activeTab={tab} onTabChange={setTab} renderTeam={(capabilities, equipes, resumoErro) => <EncounterTeamPanel encontroId={37} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />} />; }
 beforeEach(() => { auth.active = false; auth.roles = ["Suporte"]; vi.mocked(siaFetch).mockReset(); });
 afterEach(cleanup);
+it.each([
+  ["em_agendamento", false, false], ["agendado", false, false], ["adiado", false, false], ["cancelado", false, false],
+  ["em_preparacao", true, false], ["em_andamento", true, true], ["finalizado", true, true], ["desconhecido", false, false], [null, false, false], ["erro", false, false],
+])("restringe ações conforme lifecycle %s", async (lifecycle, withdrawal, result) => {
+  auth.active = true;
+  const team = { id: 1, encontro_id: 37, codigo: "A", nome: "Apoio", ordem: 0, capacidade_minima_recomendada: null, capacidade_maxima_recomendada: null, capacidade: { resultado: "ELEGIVEL", motivos: [] }, composicao: { resultado: "ELEGIVEL", motivos: [] }, roles: [{ id: 3, codigo: "R", nome: "Membro", ordem: 0, quantidade_estrutural: 2, concede_registro_presenca: false, trabalhos: ["alocado", "trabalhou", "faltou", "retirado", "aguardando_alocacao"].map((status, index) => ({ id: index + 1, pessoa_id: index + 1, pessoa_nome: `Pessoa ${index}`, status })) }] };
+  vi.mocked(siaFetch).mockImplementation(async (path) => {
+    const url = String(path);
+    if (url.endsWith("workspace/equipes/")) return Response.json([team]);
+    if (url.endsWith("workspace/")) return lifecycle === "erro" ? Response.json({}, { status: 500 }) : Response.json(lifecycle === null ? { ...summary, lifecycle: undefined } : { ...summary, lifecycle });
+    if (url.startsWith("/convites-encontros/") || url.startsWith("/alpinistas/")) return Response.json({ count: 0, next: null, previous: null, results: [] });
+    throw new Error(url);
+  });
+  render(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={{ modelo_equipes: "CANONICO", quantidade_equipes: 1 }} />);
+  await screen.findByText("Pessoa 0 — Alocado");
+  await vi.waitFor(() => expect(vi.mocked(siaFetch).mock.calls.some(([path]) => String(path).endsWith("workspace/"))).toBe(true));
+  if (withdrawal) await screen.findByRole("button", { name: "Substituir" });
+  else expect(screen.queryByRole("button", { name: "Substituir" })).toBeNull();
+  expect(Boolean(screen.queryByRole("button", { name: "Registrar resultado" }))).toBe(result);
+  expect(Boolean(screen.queryByRole("button", { name: "Retirar" }))).toBe(withdrawal);
+  for (const label of ["Pessoa 1 — Trabalhou", "Pessoa 2 — Faltou", "Pessoa 3 — Retirado", "Pessoa 4 — Aguardando alocação"]) expect(screen.getByText(label)).toBeTruthy();
+});
+it("integra substituição com trabalhos da página de convites e recarrega a equipe", async () => {
+  auth.active = true;
+  const team = { id: 1, encontro_id: 37, codigo: "A", nome: "Apoio", ordem: 0, capacidade_minima_recomendada: null, capacidade_maxima_recomendada: null, capacidade: { resultado: "ELEGIVEL", motivos: [] }, composicao: { resultado: "ELEGIVEL", motivos: [] }, roles: [{ id: 3, codigo: "R", nome: "Membro", ordem: 0, quantidade_estrutural: 2, concede_registro_presenca: false, trabalhos: [{ id: 7, pessoa_id: 2, pessoa_nome: "Ana", status: "alocado" }] }] };
+  const invite = { id: 4, pessoa_id: 5, pessoa_nome: "Bia", encontro_id: 37, finalidade: "trabalhar", status: "confirmado", role_trabalho_proposta_id: null, trabalho_id: 8, trabalho_status: "aguardando_alocacao", criado_em: "2026" };
+  const work = { id: 7, pessoa_id: 2, encontro_id: 37, convite_id: 3, role_equipe_id: 3, status: "retirado" };
+  vi.mocked(siaFetch).mockImplementation(async (path, init) => {
+    const url = String(path);
+    if (init?.method === "POST") return Response.json({ anterior: work, novo: { ...work, id: 8, status: "alocado" } });
+    if (url.endsWith("workspace/equipes/")) return Response.json([team]);
+    if (url.endsWith("workspace/")) return Response.json({ ...summary, lifecycle: "em_preparacao" });
+    if (url.startsWith("/convites-encontros/")) return Response.json({ count: 1, next: null, previous: null, results: [invite] });
+    if (url.startsWith("/alpinistas/")) return Response.json({ count: 0, next: null, previous: null, results: [] });
+    throw new Error(url);
+  });
+  const user = userEvent.setup(); render(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={{ modelo_equipes: "CANONICO", quantidade_equipes: 1 }} />);
+  const button = await screen.findByRole("button", { name: "Substituir" }); await vi.waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+  await user.click(button); await user.selectOptions(screen.getByLabelText("Substituto"), "8"); expect(screen.getByText(/De Ana para Bia/)).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Confirmar" }));
+  await vi.waitFor(() => expect(vi.mocked(siaFetch).mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1));
+  const call = vi.mocked(siaFetch).mock.calls.find(([, init]) => init?.method === "POST")!;
+  expect(call[0]).toBe("/trabalhos-encontros/7/substituir/"); expect(JSON.parse(String(call[1]?.body))).toEqual({ role_equipe_id: 3, trabalho_novo_id: 8 });
+  await vi.waitFor(() => expect(vi.mocked(siaFetch).mock.calls.filter(([path]) => String(path).endsWith("workspace/equipes/")).length).toBeGreaterThan(1));
+});
 it("injeta a consulta somente ao abrir a aba de equipe", async () => {
   vi.mocked(siaFetch).mockImplementation(async (path) => {
     const url = String(path);
@@ -179,7 +224,7 @@ it("mantém dados e ações bloqueadas até as duas respostas da atualização",
   const user = userEvent.setup(); render(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={{ modelo_equipes: "CANONICO", quantidade_equipes: 1 }} />);
   const button = await screen.findByRole("button", { name: "Desalocar" }); await vi.waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
   await user.click(button); await user.click(screen.getByRole("button", { name: "Confirmar" })); await screen.findByText("Atualizando...");
-  expect(screen.getByText("Pessoa — alocado")).toBeTruthy(); expect((screen.getByRole("button", { name: "Desalocar" }) as HTMLButtonElement).disabled).toBe(true);
+  expect(screen.getByText("Pessoa — Alocado")).toBeTruthy(); expect((screen.getByRole("button", { name: "Desalocar" }) as HTMLButtonElement).disabled).toBe(true);
   resolveInvites(Response.json(listing)); await vi.waitFor(() => expect(resolveTeams).toBeDefined());
   expect((screen.getByRole("button", { name: "Desalocar" }) as HTMLButtonElement).disabled).toBe(true);
   resolveTeams(Response.json([team])); await vi.waitFor(() => expect((screen.getByRole("button", { name: "Desalocar" }) as HTMLButtonElement).disabled).toBe(false));
@@ -190,7 +235,7 @@ it("Coordenação Geral com acesso contextual vê composição sem controles de 
   const team = { id: 1, encontro_id: 37, codigo: "A", nome: "Apoio", ordem: 0, capacidade_minima_recomendada: null, capacidade_maxima_recomendada: null, capacidade: { resultado: "ELEGIVEL", motivos: [] }, composicao: { resultado: "ELEGIVEL", motivos: [] }, roles: [{ id: 3, codigo: "M", nome: "Membro", ordem: 0, quantidade_estrutural: 2, concede_registro_presenca: false, trabalhos: [{ id: 7, pessoa_id: 2, pessoa_nome: "Pessoa", status: "alocado" }] }] };
   vi.mocked(siaFetch).mockResolvedValue(Response.json([team]));
   render(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={{ modelo_equipes: "CANONICO", quantidade_equipes: 1 }} />);
-  await screen.findByText("Pessoa — alocado");
+  await screen.findByText("Pessoa — Alocado");
   for (const label of ["Alocar", "Realocar", "Desalocar", "Iniciar trabalho", "Preparar equipes"]) expect(screen.queryByRole("button", { name: label })).toBeNull();
 });
 
@@ -224,13 +269,13 @@ it("descarta respostas antigas após retry concorrente e mantém bloqueio enquan
   await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
   await vi.waitFor(() => { expect(teamCalls).toBe(3); expect(inviteCalls).toBe(3); });
   await act(async () => newTeams.resolve(Response.json([r1Team("Atual", "Pessoa atual", 4)])));
-  expect(await screen.findByText("Pessoa atual — alocado")).toBeTruthy();
+  expect(await screen.findByText("Pessoa atual — Alocado")).toBeTruthy();
   expect((screen.getByRole("button", { name: "Desalocar" }) as HTMLButtonElement).disabled).toBe(true);
   await act(async () => newInvites.resolve(Response.json(r1Page("Convite atual"))));
   await screen.findByText("Convite atual — Confirmado");
   await vi.waitFor(() => expect((screen.getByRole("button", { name: "Alocar" }) as HTMLButtonElement).disabled).toBe(false));
   await act(async () => oldTeams.resolve(Response.json([r1Team("Antiga", "Pessoa antiga", 99)])));
-  expect(screen.queryByText("Pessoa antiga — alocado")).toBeNull(); expect(screen.getByText("Pessoa atual — alocado")).toBeTruthy();
+  expect(screen.queryByText("Pessoa antiga — Alocado")).toBeNull(); expect(screen.getByText("Pessoa atual — Alocado")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Alocar" }));
   expect(within(screen.getByRole("dialog")).getByRole("option", { name: /Atual — Membro.*ocupação: 1.*4/ })).toBeTruthy();
   expect(screen.getByText("Convite atual — Confirmado")).toBeTruthy();
@@ -283,10 +328,10 @@ it("descarta contexto e resultados tardios ao trocar Encontro e revogar acesso d
   const user = userEvent.setup(); const view = render(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={r1Summary} />);
   await r1Desalocar(user); expect(r1Posts()).toHaveLength(1);
   view.rerender(<EncounterTeamPanel encontroId={38} capabilities={caps} equipes={r1Summary} />);
-  expect(screen.queryByRole("dialog")).toBeNull(); await screen.findByText("Pessoa nova — alocado"); expect(screen.queryByText("Pessoa antiga — alocado")).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull(); await screen.findByText("Pessoa nova — Alocado"); expect(screen.queryByText("Pessoa antiga — Alocado")).toBeNull();
   view.rerender(<EncounterTeamPanel encontroId={38} capabilities={{ ...caps, acessar_equipes: false }} equipes={r1Summary} />);
-  expect(screen.queryByText("Pessoa nova — alocado")).toBeNull(); expect(screen.queryByRole("button", { name: "Desalocar" })).toBeNull();
-  await act(async () => post.resolve(Response.json({}))); expect(screen.queryByText("Pessoa antiga — alocado")).toBeNull();
+  expect(screen.queryByText("Pessoa nova — Alocado")).toBeNull(); expect(screen.queryByRole("button", { name: "Desalocar" })).toBeNull();
+  await act(async () => post.resolve(Response.json({}))); expect(screen.queryByText("Pessoa antiga — Alocado")).toBeNull();
   expect(screen.queryByRole("button", { name: "Desalocar" })).toBeNull(); expect(r1Posts()).toHaveLength(1); expect(refreshCount).toBe(2);
 });
 
@@ -325,8 +370,8 @@ it("revoga gestão durante recarga e ignora respostas antigas sem restaurar escr
   await r1Desalocar(user); await screen.findByText("Atualizando...");
   auth.active = false; view.rerender(<EncounterTeamPanel encontroId={37} capabilities={caps} equipes={r1Summary} />);
   expect(screen.queryByText("Protegido — Confirmado")).toBeNull(); expect(screen.queryByRole("dialog")).toBeNull();
-  await screen.findByText("Pessoa atual — alocado");
+  await screen.findByText("Pessoa atual — Alocado");
   await act(async () => { oldTeams.resolve(Response.json([r1Team("Antiga", "Pessoa antiga")])); oldInvites.resolve(Response.json(r1Page("Antigo"))); });
-  expect(screen.queryByText("Pessoa antiga — alocado")).toBeNull(); expect(screen.queryByText("Antigo — Confirmado")).toBeNull();
+  expect(screen.queryByText("Pessoa antiga — Alocado")).toBeNull(); expect(screen.queryByText("Antigo — Confirmado")).toBeNull();
   expect(screen.queryByRole("button", { name: "Desalocar" })).toBeNull(); expect(screen.queryByRole("button", { name: "Alocar" })).toBeNull(); expect(r1Posts()).toHaveLength(1);
 });

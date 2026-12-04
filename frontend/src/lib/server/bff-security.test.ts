@@ -582,6 +582,17 @@ describe("referências retornadas pelo Django", () => {
 });
 
 describe("ações GE-2B-2 no proxy", () => {
+  it.each([
+    ["retirar", "{}", ['{"extra":1}', '[]', '']],
+    ["resultado", '{"status":"faltou"}', ['{}', '{"status":"alocado"}', '{"status":"trabalhou","extra":1}']],
+    ["substituir", '{"trabalho_novo_id":5,"role_equipe_id":2}', ['{}', '{"trabalho_novo_id":"5","role_equipe_id":2}', '{"trabalho_novo_id":5,"role_equipe_id":2,"extra":1}']],
+  ])("protege a ação %s e valida o corpo antes do backend", async (action, valid, invalid) => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({}));
+    const path = ["trabalhos-encontros", "4", action]; const url = `/api/sia/trabalhos-encontros/4/${action}/`;
+    expect((await proxySiaRequest(mutationRequest(url, { method: "POST", body: valid }), path)).status).toBe(200);
+    for (const body of invalid) { const count = fetchMock.mock.calls.length; expect((await proxySiaRequest(mutationRequest(url, { method: "POST", body }), path)).status).toBe(400); expect(fetchMock).toHaveBeenCalledTimes(count); }
+    expect((await proxySiaRequest(mutationRequest(`${url}?x=1`, { method: "POST", body: valid }), path)).status).toBe(400);
+  });
   it.each(["alocar", "realocar", "desalocar"])("valida e normaliza %s antes do backend", async (action) => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({}));
     const path = ["trabalhos-encontros", "4", action]; const url = `/api/sia/trabalhos-encontros/4/${action}/`;
@@ -602,7 +613,7 @@ describe("ações GE-2B-2 no proxy", () => {
   });
   it("rejeita caminhos e consultas antes de contatar o backend", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
-    for (const path of [["trabalhos-encontros", "0", "alocar"], ["trabalhos-encontros", "-1", "alocar"], ["trabalhos-encontros", "abc", "alocar"], ["trabalhos-encontros", "1.5", "alocar"], ["trabalhos-encontros", "", "alocar"], ["trabalhos-encontros", "1", "retirar"], ["trabalhos-encontros", "1", "substituir"], ["trabalhos-encontros", "1", "resultado"], ["trabalhos-encontros", "1", "alocar", "extra"]]) {
+    for (const path of [["trabalhos-encontros", "0", "alocar"], ["trabalhos-encontros", "-1", "alocar"], ["trabalhos-encontros", "abc", "alocar"], ["trabalhos-encontros", "1.5", "alocar"], ["trabalhos-encontros", "", "alocar"], ["trabalhos-encontros", "1", "outra"], ["trabalhos-encontros", "1", "alocar", "extra"]]) {
       const response = await proxySiaRequest(mutationRequest("/api/sia/trabalhos-encontros/1/alocar/", { method: "POST", body: "{}" }), path);
       expect(response.status).toBe(400);
     }

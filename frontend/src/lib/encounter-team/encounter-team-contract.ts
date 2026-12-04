@@ -42,15 +42,23 @@ export function buildEncounterTeamPath(encontroId: number): string {
   return `/encontros/${encontroId}/workspace/equipes/`;
 }
 
-export type WorkAction = "alocar" | "realocar" | "desalocar";
+export type WorkAction = "alocar" | "realocar" | "desalocar" | "retirar" | "resultado" | "substituir";
 export function buildWorkActionPath(id: number, action: WorkAction): string {
-  if (!Number.isSafeInteger(id) || id <= 0 || !["alocar", "realocar", "desalocar"].includes(action)) throw new Error("Trabalho inválido.");
+  if (!Number.isSafeInteger(id) || id <= 0 || !["alocar", "realocar", "desalocar", "retirar", "resultado", "substituir"].includes(action)) throw new Error("Trabalho inválido.");
   return `/trabalhos-encontros/${id}/${action}/`;
 }
-export function buildWorkActionBody(action: WorkAction, roleId?: number, confirmWarnings = false): Record<string, number | boolean> {
-  if (action === "desalocar") return {};
+export function buildWorkActionBody(action: WorkAction, roleId?: number, confirmWarnings = false, workId?: number, status?: "trabalhou" | "faltou"): Record<string, number | boolean | string> {
+  if (action === "desalocar" || action === "retirar") return {};
+  if (action === "resultado") { if (status !== "trabalhou" && status !== "faltou") throw new Error("Resultado inválido."); return { status }; }
   if (!Number.isSafeInteger(roleId) || (roleId as number) <= 0) throw new Error("Função inválida.");
-  return { role_equipe_id: roleId as number, ...(confirmWarnings ? { confirmar_avisos: true } : {}) };
+  if (action === "substituir" && (!Number.isSafeInteger(workId) || (workId as number) <= 0)) throw new Error("Trabalho substituto inválido.");
+  return { role_equipe_id: roleId as number, ...(action === "substituir" ? { trabalho_novo_id: workId as number } : {}), ...(confirmWarnings ? { confirmar_avisos: true } : {}) };
+}
+
+export function parseWorkSubstitution(value: unknown) {
+  const root = record(value);
+  const work = (value: unknown) => { const r = record(value); return { id: integer(r.id), pessoa_id: integer(r.pessoa_id), encontro_id: integer(r.encontro_id), convite_id: integer(r.convite_id), role_equipe_id: nullableInteger(r.role_equipe_id), status: enumeration(r.status, STATUSES) }; };
+  return { anterior: work(root.anterior), novo: work(root.novo) };
 }
 
 export function parseReadiness(value: unknown) {

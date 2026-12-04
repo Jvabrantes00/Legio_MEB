@@ -18,6 +18,10 @@
   retirada definitiva. A interface oferece Alocar quando aguardando e
   Realocar/Desalocar quando alocado. Suporte, Diretoria e Fichas operam;
   Coordenação Geral contextual apenas consulta.
+- GE-3: retirar, substituir e registrar resultado estão expostos no BFF e na
+  interface. A interface limita sua disponibilidade pelo status do Encontro;
+  em Encontro finalizado, identifica a operação como correção controlada com
+  auditoria. Resultado é final, e apenas `trabalhou` conta no histórico.
 
 Pessoas montam as equipes manualmente; o SIA não escolhe, distribui, substitui
 nem realoca sozinho. A atualização automática na tela apenas sincroniza dados.
@@ -32,8 +36,9 @@ Fichas. **REGISTRADO pelo ARCH:** GE-2B-1, 61/61. **RELATADO por pessoas:**
 validação visual GE-2B-2 em nove cenários. **NÃO VERIFICADO:** idempotência de
 `iniciar_trabalho_confirmado`, suspeita não reproduzida.
 
-Pendências: catálogo real de equipes e funções não aprovado; retirar,
-substituir e registrar resultado não expostos no BFF; auditoria redundante
+Pendências: catálogo real de equipes e funções não aprovado; o backend não
+restringe retirar, substituir e registrar resultado pelo status do Encontro
+(a restrição existe apenas na interface); auditoria redundante
 aceita; entrega externa de convites (C5): fora do escopo do GE-2; ver o bloco abaixo.
 
 ## Entrega externa de convites e o worker existente (fora do escopo do GE-2)
