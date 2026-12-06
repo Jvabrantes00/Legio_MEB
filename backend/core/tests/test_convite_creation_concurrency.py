@@ -230,6 +230,8 @@ class ConviteCreationConcurrencyTests(TransactionTestCase):
             confirmar_avisos=True,
         )
         novo = trabalhos[1]
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
 
         def substituir():
             retirado, alocado = substituir_trabalho(

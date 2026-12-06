@@ -87,11 +87,13 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
   disponibilização operacional em produção. Catálogo real de equipes e funções
   não aprovado; demonstração usa fixtures.
 - Pendências do GE-3 (G3-P1 a G3-P7; situação CONCLUÍDO COM RESSALVAS):
-  - G3-P1 (ALTA): a restrição por status do Encontro existe só na interface; o
-    backend não a aplica e aceita retirar, resultado e substituir em qualquer
-    status (retirada e resultado são finais). Deve ser resolvida no backend,
-    com testes de API e nova homologação, antes da disponibilização
-    operacional das funcionalidades afetadas.
+  - G3-P1 (ALTA; resolvida no backend por GE-3B, com ressalvas): retirar,
+    registrar resultado e substituir trabalho validam no serviço o status do
+    Encontro (retirar e substituir: em preparação, em andamento e finalizado;
+    resultado: em andamento e finalizado). Evidências: testes focados em
+    SQLite executados pelo humano e revisão independente do QA. Permanecem
+    pendentes a nova homologação funcional, a validação em PostgreSQL e a
+    disponibilização operacional.
   - G3-P2 (ALTA antes de publicação operacional): build de produção
     inconclusivo; a falha ocorreu em `next/font/google` (Inter) com fonte
     simulada e é provável artefato da simulação, não provado. Um build de

@@ -169,6 +169,8 @@ class EncounterWorkCommandApiTests(AuthenticatedAPITestCase):
         )
 
     def test_preparacao_consulta_e_writes_delegam_aos_services(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         with patch(
             'core.views.trabalho_services.preparar_equipes_encontro',
             wraps=trabalho_services.preparar_equipes_encontro,
@@ -227,6 +229,8 @@ class EncounterWorkCommandApiTests(AuthenticatedAPITestCase):
         self.assertFalse(Frequencia.objects.exists())
 
     def test_realocacao_desalocacao_retirada_e_substituicao_usam_comandos(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role_a = self._preparar_role()
         template_b = TemplateEquipeEncontro.objects.create(
             tipo_encontro=Encontro.Tipo.ESCALADA,
@@ -339,3 +343,88 @@ class EncounterWorkCommandApiTests(AuthenticatedAPITestCase):
 
         self.assertFalse(TrabalhoEncontro.objects.filter(convite=convite).exists())
         self.assertFalse(Frequencia.objects.exists())
+
+    def test_matriz_status_encontro_na_api_sem_efeitos_em_negacoes(self):
+        role = self._preparar_role()
+        anterior = self._iniciar(Pessoa.objects.create(nome='API matriz anterior'), role=role)
+        novo = self._iniciar(Pessoa.objects.create(nome='API matriz substituto'))
+        movimentos = {
+            Encontro.Status.EM_PREPARACAO, Encontro.Status.EM_ANDAMENTO,
+            Encontro.Status.FINALIZADO,
+        }
+        resultados = {Encontro.Status.EM_ANDAMENTO, Encontro.Status.FINALIZADO}
+        casos = (
+            ('retirar', TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO, {}),
+            ('retirar', TrabalhoEncontro.Status.ALOCADO, {}),
+            ('resultado', TrabalhoEncontro.Status.ALOCADO,
+             {'status': TrabalhoEncontro.Status.TRABALHOU}),
+            ('resultado', TrabalhoEncontro.Status.ALOCADO,
+             {'status': TrabalhoEncontro.Status.FALTOU}),
+            ('substituir', TrabalhoEncontro.Status.ALOCADO,
+             {'trabalho_novo_id': novo.pk, 'role_equipe_id': role.pk,
+              'confirmar_avisos': True}),
+        )
+        for status_encontro in Encontro.Status.values:
+            for acao, estado, payload in casos:
+                with self.subTest(status=status_encontro, acao=acao, estado=estado, payload=payload):
+                    TrabalhoEncontro.objects.filter(pk=anterior.pk).update(
+                        status=estado,
+                        role_equipe=None if estado == TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO else role,
+                        resultado_registrado_em=None,
+                    )
+                    TrabalhoEncontro.objects.filter(pk=novo.pk).update(
+                        status=TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO,
+                        role_equipe=None, resultado_registrado_em=None,
+                    )
+                    Encontro.objects.filter(pk=self.encontro.pk).update(status=status_encontro)
+                    antes = list(TrabalhoEncontro.objects.order_by('pk').values())
+                    convites = list(ConviteEncontro.objects.order_by('pk').values())
+                    logs = LogSistema.objects.count()
+                    response = self.client.post(
+                        f'/api/trabalhos-encontros/{anterior.pk}/{acao}/',
+                        payload, format='json',
+                    )
+                    permitido = status_encontro in (resultados if acao == 'resultado' else movimentos)
+                    self.assertEqual(
+                        response.status_code,
+                        status.HTTP_200_OK if permitido else status.HTTP_400_BAD_REQUEST,
+                    )
+                    if not permitido:
+                        self.assertIn('Encontro neste status', str(response.data))
+                        self.assertEqual(list(TrabalhoEncontro.objects.order_by('pk').values()), antes)
+                        self.assertEqual(list(ConviteEncontro.objects.order_by('pk').values()), convites)
+                        self.assertEqual(LogSistema.objects.count(), logs)
+                        self.assertFalse(Frequencia.objects.exists())
+
+    def test_autorizacao_precede_validacao_de_status_nas_tres_operacoes(self):
+        role = self._preparar_role()
+        anterior = self._iniciar(Pessoa.objects.create(nome='API autorização anterior'), role=role)
+        novo = self._iniciar(Pessoa.objects.create(nome='API autorização substituto'))
+        usuario = get_user_model().objects.create_user(username='sem-permissao-matriz')
+        casos = (
+            ('retirar', {}),
+            ('resultado', {'status': TrabalhoEncontro.Status.TRABALHOU}),
+            ('substituir', {'trabalho_novo_id': novo.pk, 'role_equipe_id': role.pk,
+                            'confirmar_avisos': True}),
+        )
+        for status_encontro in Encontro.Status.values:
+            Encontro.objects.filter(pk=self.encontro.pk).update(status=status_encontro)
+            for acao, payload in casos:
+                with self.subTest(status=status_encontro, acao=acao):
+                    antes = list(TrabalhoEncontro.objects.order_by('pk').values())
+                    logs = LogSistema.objects.count()
+                    self.client.force_authenticate(user=usuario)
+                    url = f'/api/trabalhos-encontros/{anterior.pk}/{acao}/'
+                    response = self.client.post(url, payload, format='json')
+                    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+                    proibido = status_encontro in {
+                        Encontro.Status.EM_AGENDAMENTO, Encontro.Status.AGENDADO,
+                        Encontro.Status.ADIADO, Encontro.Status.CANCELADO,
+                    } or (acao == 'resultado' and status_encontro == Encontro.Status.EM_PREPARACAO)
+                    if proibido:
+                        self.client.force_authenticate(user=self.user)
+                        response = self.client.post(url, payload, format='json')
+                        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                        self.assertIn('Encontro neste status', str(response.data))
+                    self.assertEqual(list(TrabalhoEncontro.objects.order_by('pk').values()), antes)
+                    self.assertEqual(LogSistema.objects.count(), logs)

@@ -363,6 +363,8 @@ class EncounterWorkServiceTests(TestCase):
         )
 
     def test_retirada_e_idempotente_e_nao_conta_como_trabalho(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role = self._preparar_role()
         trabalho = self._trabalho('Pessoa retirada', role=role)
 
@@ -379,6 +381,8 @@ class EncounterWorkServiceTests(TestCase):
         )
 
     def test_resultado_distingue_trabalhou_de_faltou_e_bloqueia_reabertura(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role = self._preparar_role()
         trabalhou = registrar_resultado_trabalho(
             self._trabalho('Pessoa trabalhou', role=role),
@@ -406,6 +410,8 @@ class EncounterWorkServiceTests(TestCase):
             alocar_trabalho(trabalhou, role)
 
     def test_substitui_na_mesma_posicao_sem_vinculo_especifico(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role = self._preparar_role()
         anterior = self._trabalho('Pessoa anterior', role=role)
         novo = self._trabalho('Pessoa substituta')
@@ -433,6 +439,8 @@ class EncounterWorkServiceTests(TestCase):
         )
 
     def test_substituicao_faz_rollback_integral_em_falha_intermediaria(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role = self._preparar_role()
         anterior = self._trabalho('Pessoa anterior rollback', role=role)
         novo = self._trabalho('Pessoa nova rollback')
@@ -462,6 +470,8 @@ class EncounterWorkServiceTests(TestCase):
         self.assertIsNone(novo.role_equipe)
 
     def test_fluxos_nao_criam_frequencia(self):
+        self.encontro.status = Encontro.Status.EM_ANDAMENTO
+        self.encontro.save(update_fields=['status'])
         role = self._preparar_role()
         trabalho = self._trabalho('Pessoa sem frequência', role=role)
         registrar_resultado_trabalho(
@@ -470,6 +480,98 @@ class EncounterWorkServiceTests(TestCase):
         )
 
         self.assertFalse(Frequencia.objects.exists())
+
+    def test_repeticoes_legitimas_preservam_todos_os_campos_em_status_negado(self):
+        role = self._preparar_role()
+        retirado = self._trabalho('Repetição de retirada', role=role)
+        resultado = self._trabalho('Repetição de resultado', role=role)
+        Encontro.objects.filter(pk=self.encontro.pk).update(
+            status=Encontro.Status.EM_ANDAMENTO,
+        )
+        retirar_trabalho(retirado)
+        registrar_resultado_trabalho(resultado, status=TrabalhoEncontro.Status.FALTOU)
+
+        for status_encontro in (
+            Encontro.Status.EM_AGENDAMENTO, Encontro.Status.AGENDADO,
+            Encontro.Status.ADIADO, Encontro.Status.CANCELADO,
+            Encontro.Status.EM_PREPARACAO,
+        ):
+            with self.subTest(status=status_encontro):
+                Encontro.objects.filter(pk=self.encontro.pk).update(status=status_encontro)
+                antes = list(TrabalhoEncontro.objects.order_by('pk').values())
+                convites = list(ConviteEncontro.objects.order_by('pk').values())
+                self.assertEqual(retirar_trabalho(retirado).pk, retirado.pk)
+                self.assertEqual(
+                    registrar_resultado_trabalho(
+                        resultado, status=TrabalhoEncontro.Status.FALTOU,
+                    ).pk,
+                    resultado.pk,
+                )
+                self.assertEqual(list(TrabalhoEncontro.objects.order_by('pk').values()), antes)
+                self.assertEqual(list(ConviteEncontro.objects.order_by('pk').values()), convites)
+                self.assertFalse(Frequencia.objects.exists())
+
+    def test_matriz_status_encontro_nos_estados_aplicaveis_do_trabalho(self):
+        role = self._preparar_role()
+        anterior = self._trabalho('Matriz anterior', role=role)
+        novo = self._trabalho('Matriz substituto')
+        movimentos = {
+            Encontro.Status.EM_PREPARACAO, Encontro.Status.EM_ANDAMENTO,
+            Encontro.Status.FINALIZADO,
+        }
+        resultados = {Encontro.Status.EM_ANDAMENTO, Encontro.Status.FINALIZADO}
+        casos = (
+            ('retirar_aguardando', TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO),
+            ('retirar_alocado', TrabalhoEncontro.Status.ALOCADO),
+            ('resultado_trabalhou', TrabalhoEncontro.Status.TRABALHOU),
+            ('resultado_faltou', TrabalhoEncontro.Status.FALTOU),
+            ('substituir', TrabalhoEncontro.Status.ALOCADO),
+        )
+        for status_encontro in Encontro.Status.values:
+            for operacao, estado in casos:
+                with self.subTest(status=status_encontro, operacao=operacao):
+                    aguardando = operacao == 'retirar_aguardando'
+                    TrabalhoEncontro.objects.filter(pk=anterior.pk).update(
+                        status=(TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO
+                                if aguardando else TrabalhoEncontro.Status.ALOCADO),
+                        role_equipe=None if aguardando else role,
+                        resultado_registrado_em=None,
+                    )
+                    TrabalhoEncontro.objects.filter(pk=novo.pk).update(
+                        status=TrabalhoEncontro.Status.AGUARDANDO_ALOCACAO,
+                        role_equipe=None, resultado_registrado_em=None,
+                    )
+                    Encontro.objects.filter(pk=self.encontro.pk).update(status=status_encontro)
+                    antes = list(TrabalhoEncontro.objects.order_by('pk').values())
+                    convites = list(ConviteEncontro.objects.order_by('pk').values())
+
+                    def executar():
+                        if operacao.startswith('retirar'):
+                            return retirar_trabalho(anterior)
+                        if operacao.startswith('resultado'):
+                            return registrar_resultado_trabalho(anterior, status=estado)
+                        return substituir_trabalho(anterior, novo, role, confirmar_avisos=True)
+
+                    permitido = status_encontro in (
+                        resultados if operacao.startswith('resultado') else movimentos
+                    )
+                    if permitido:
+                        executar()
+                        anterior.refresh_from_db()
+                        self.assertEqual(
+                            anterior.status,
+                            estado if operacao.startswith('resultado')
+                            else TrabalhoEncontro.Status.RETIRADO,
+                        )
+                        if operacao == 'substituir':
+                            novo.refresh_from_db()
+                            self.assertEqual(novo.status, TrabalhoEncontro.Status.ALOCADO)
+                    else:
+                        with self.assertRaisesMessage(ValidationError, 'Encontro neste status'):
+                            executar()
+                        self.assertEqual(list(TrabalhoEncontro.objects.order_by('pk').values()), antes)
+                        self.assertEqual(list(ConviteEncontro.objects.order_by('pk').values()), convites)
+                        self.assertFalse(Frequencia.objects.exists())
 
 
 @skipUnless(connection.vendor == 'postgresql', 'exige PostgreSQL')
@@ -618,7 +720,7 @@ class EncounterWorkConcurrencyTests(TransactionTestCase):
         self.assertEqual(TrabalhoEncontro.objects.count(), 1)
 
     def test_resultados_concorrentes_mantem_um_estado_final(self):
-        encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+        encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
         criar_template(quantidade=None)
         role = preparar_equipes_encontro(encontro)[0].roles.get()
         pessoa = Pessoa.objects.create(nome='Pessoa resultado concorrente')

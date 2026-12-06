@@ -439,7 +439,7 @@ class EncounterFormationServiceTests(TestCase):
         )
 
     def test_avc_impede_perder_trabalho_enquanto_for_palestrante(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         trabalho = self._trabalho_avc(pessoa=self.pessoa, encontro=avc)
         sessao = self._sessao(
             encontro=avc,
@@ -459,7 +459,7 @@ class EncounterFormationServiceTests(TestCase):
         self.assertEqual(trabalho.status, TrabalhoEncontro.Status.ALOCADO)
 
     def test_avc_permite_resultado_trabalhou_e_revalida_na_realizacao(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         trabalho = self._trabalho_avc(pessoa=self.pessoa, encontro=avc)
         sessao = self._sessao(
             encontro=avc,

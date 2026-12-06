@@ -29,6 +29,23 @@ STATUS_FINAIS = {
     TrabalhoEncontro.Status.RETIRADO,
 }
 
+STATUS_ENCONTRO_MOVIMENTACAO = {
+    Encontro.Status.EM_PREPARACAO,
+    Encontro.Status.EM_ANDAMENTO,
+    Encontro.Status.FINALIZADO,
+}
+STATUS_ENCONTRO_RESULTADO = {
+    Encontro.Status.EM_ANDAMENTO,
+    Encontro.Status.FINALIZADO,
+}
+
+
+def _validar_status_encontro(encontro, permitidos, operacao):
+    if encontro.status not in permitidos:
+        raise ValidationError(
+            f'Não é possível {operacao} com o Encontro neste status.'
+        )
+
 
 def _validar_avaliacao_trabalho(avaliacao, *, confirmar_avisos):
     if avaliacao.bloqueios:
@@ -452,6 +469,7 @@ def retirar_trabalho(trabalho):
     exigir_canonico(encontro)
     if trabalho_bloqueado.status == TrabalhoEncontro.Status.RETIRADO:
         return trabalho_bloqueado
+    _validar_status_encontro(encontro, STATUS_ENCONTRO_MOVIMENTACAO, 'retirar trabalho')
     if trabalho_bloqueado.status in {
         TrabalhoEncontro.Status.TRABALHOU,
         TrabalhoEncontro.Status.FALTOU,
@@ -473,16 +491,17 @@ def retirar_trabalho(trabalho):
 
 @transaction.atomic
 def registrar_resultado_trabalho(trabalho, *, status, momento=None):
-    if status not in {
-        TrabalhoEncontro.Status.TRABALHOU,
-        TrabalhoEncontro.Status.FALTOU,
-    }:
-        raise ValidationError('Resultado de trabalho inválido.')
-
     trabalho_bloqueado, _, encontro, _ = _bloquear_contexto_trabalho(trabalho)
     exigir_canonico(encontro)
-    if trabalho_bloqueado.status == status:
+    resultados_validos = {
+        TrabalhoEncontro.Status.TRABALHOU,
+        TrabalhoEncontro.Status.FALTOU,
+    }
+    if status in resultados_validos and trabalho_bloqueado.status == status:
         return trabalho_bloqueado
+    _validar_status_encontro(encontro, STATUS_ENCONTRO_RESULTADO, 'registrar resultado')
+    if status not in resultados_validos:
+        raise ValidationError('Resultado de trabalho inválido.')
     if trabalho_bloqueado.status in STATUS_FINAIS:
         raise ValidationError('O trabalho já possui estado final.')
     if trabalho_bloqueado.status != TrabalhoEncontro.Status.ALOCADO:
@@ -530,6 +549,7 @@ def substituir_trabalho(
         raise ValidationError('Encontro não encontrado.') from error
 
     exigir_canonico(encontro)
+    _validar_status_encontro(encontro, STATUS_ENCONTRO_MOVIMENTACAO, 'substituir trabalho')
     pessoa_ids = sorted({
         trabalho_anterior.pessoa_id,
         trabalho_novo.pessoa_id,
