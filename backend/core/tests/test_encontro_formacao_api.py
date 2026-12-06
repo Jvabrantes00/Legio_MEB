@@ -1,5 +1,8 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+from django.utils import timezone
 from rest_framework import status
 
 from core.models import (
@@ -17,6 +20,7 @@ from core.models import (
     TemplateEquipeEncontro,
     TemplateRoleEquipe,
     TrabalhoEncontro,
+    VinculoUsuarioPessoa,
 )
 from core.roles import SiaRole
 from core.tests.base import AuthenticatedAPITestCase
@@ -27,6 +31,170 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
     def setUp(self):
         super().setUp()
         self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
+
+    def _seletor(self, **params):
+        return self.client.get('/api/sessoes-formativas/seletor-palestrantes/', params)
+
+    def _perfil_seletor(self, nome):
+        return PerfilAlpinista.objects.create(pessoa=Pessoa.objects.create(nome=nome))
+
+    def test_seletor_autorizacao_papeis(self):
+        for indice, role in enumerate((SiaRole.FORMACAO, SiaRole.DIRETORIA, SiaRole.SUPORTE,
+                                        SiaRole.FICHAS, SiaRole.MME)):
+            with self.subTest(role=role):
+                self._authenticate_role(role, username=f'seletor-papel-{indice}')
+                self.assertEqual(self._seletor(encontro=self.encontro.pk).status_code,
+                                 200 if indice < 3 else 403)
+        root = get_user_model().objects.create_superuser('seletor-root', password='senha')
+        self.client.force_authenticate(user=root)
+        self.assertEqual(self._seletor(encontro=self.encontro.pk).status_code, 200)
+        self.client.force_authenticate(user=None)
+        self.assertEqual(self._seletor(encontro=self.encontro.pk).status_code, 401)
+
+    def test_seletor_nega_coordenacao_geral_contextual(self):
+        pessoa = Pessoa.objects.create(nome='Coordenador')
+        usuario = get_user_model().objects.create_user('seletor-coordenador')
+        VinculoUsuarioPessoa.objects.create(usuario=usuario, pessoa=pessoa)
+        template = TemplateEquipeEncontro.objects.create(
+            tipo_encontro=self.encontro.tipo, codigo='coordenacao-geral', nome='Coordenação Geral')
+        template_role = TemplateRoleEquipe.objects.create(
+            template_equipe=template, codigo='adulto-geral', nome='Adulto Geral',
+            concede_registro_presenca=True)
+        equipe = EquipeEncontro.objects.create(
+            encontro=self.encontro, template_origem=template, codigo=template.codigo, nome=template.nome)
+        role = RoleEquipeEncontro.objects.create(
+            equipe_encontro=equipe, template_origem=template_role, codigo=template_role.codigo,
+            nome=template_role.nome, concede_registro_presenca=True)
+        convite = ConviteEncontro.objects.create(
+            pessoa=pessoa, encontro=self.encontro, finalidade=ConviteEncontro.Finalidade.TRABALHAR,
+            status=ConviteEncontro.Status.CONFIRMADO)
+        TrabalhoEncontro.objects.create(pessoa=pessoa, encontro=self.encontro, convite=convite,
+                                         role_equipe=role, status=TrabalhoEncontro.Status.ALOCADO)
+        self.client.force_authenticate(user=usuario)
+        self.assertEqual(self._seletor(encontro=self.encontro.pk).status_code, 403)
+
+    def test_seletor_encontro_obrigatorio(self):
+        resposta = self._seletor()
+        self.assertEqual(resposta.status_code, 400)
+        self.assertEqual(resposta.json(), {'encontro': ['Este filtro é obrigatório.']})
+
+    def test_seletor_encontro_invalido(self):
+        for valor in ('abc', '0', '-1', '1.5'):
+            with self.subTest(valor=valor):
+                resposta = self._seletor(encontro=valor)
+                self.assertEqual(resposta.status_code, 400)
+                self.assertIn('encontro', resposta.json())
+
+    def test_seletor_encontro_inexistente(self):
+        self.assertEqual(self._seletor(encontro=99999999).status_code, 404)
+
+    def test_seletor_busca_aparada_e_insensivel_a_caixa(self):
+        perfil = self._perfil_seletor('Maria Formacao')
+        self._perfil_seletor('Outra Pessoa')
+        resposta = self._seletor(encontro=self.encontro.pk, search='  mARIA  ')
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual([item['perfil_alpinista_id'] for item in resposta.json()['results']], [perfil.pk])
+        self.assertEqual(self._seletor(encontro=self.encontro.pk, search='   ').json()['count'], 2)
+
+    def test_seletor_busca_longa_ou_sem_resultado(self):
+        resposta = self._seletor(encontro=self.encontro.pk, search='x' * 101)
+        self.assertEqual(resposta.status_code, 400)
+        self.assertIn('search', resposta.json())
+        self.assertEqual(self._seletor(encontro=self.encontro.pk, search='inexistente').json()['results'], [])
+
+    def test_seletor_paginacao_e_parametros_ignorados(self):
+        # Máximo de 12 perfis criados neste teste.
+        for indice in range(12):
+            self._perfil_seletor(f'Pessoa {indice:02d}')
+        primeira = self._seletor(encontro=self.encontro.pk, page_size=1, ordering='-id').json()
+        segunda = self._seletor(encontro=self.encontro.pk, page=2).json()
+        self.assertEqual(set(primeira), {'count', 'next', 'previous', 'results'})
+        self.assertEqual(primeira['count'], 12)
+        self.assertEqual(len(primeira['results']), 10)
+        self.assertEqual(len(segunda['results']), 2)
+        self.assertIsNotNone(primeira['next'])
+        self.assertIsNotNone(segunda['previous'])
+        self.assertEqual(self._seletor(encontro=self.encontro.pk, page=3).status_code, 404)
+
+    def test_seletor_chaves_e_id_do_perfil(self):
+        Pessoa.objects.create(nome='Sem perfil')
+        perfil = self._perfil_seletor('Pessoa com perfil')
+        self.assertNotEqual(perfil.pk, perfil.pessoa_id)
+        item = self._seletor(encontro=self.encontro.pk).json()['results'][0]
+        self.assertEqual(item, {'perfil_alpinista_id': perfil.pk, 'nome': 'Pessoa com perfil'})
+
+    def test_seletor_round_trip_adicionar_palestrante(self):
+        perfil = self._perfil_seletor('Palestrante')
+        _, sessao = self._criar_sessao()
+        item = self._seletor(encontro=self.encontro.pk).json()['results'][0]
+        resposta = self.client.post(f'/api/sessoes-formativas/{sessao.pk}/adicionar-palestrante/',
+                                    {'perfil_alpinista_id': item['perfil_alpinista_id']}, format='json')
+        self.assertEqual(resposta.status_code, 201)
+        self.assertEqual(resposta.json()['perfil_alpinista_id'], perfil.pk)
+
+    def test_seletor_avc_filtra_status_e_encontro(self):
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
+        outro = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
+        alocado = self._perfil_seletor('Alocado')
+        trabalhou = self._perfil_seletor('Trabalhou')
+        faltou = self._perfil_seletor('Faltou')
+        somente_outro = self._perfil_seletor('Outro encontro')
+        self._perfil_seletor('Sem trabalho')
+        trabalho = self._trabalho_avc(pessoa=alocado.pessoa, encontro=avc)
+        for perfil, estado in ((trabalhou, TrabalhoEncontro.Status.TRABALHOU),
+                               (faltou, TrabalhoEncontro.Status.FALTOU)):
+            convite = ConviteEncontro.objects.create(
+                pessoa=perfil.pessoa, encontro=avc, finalidade=ConviteEncontro.Finalidade.TRABALHAR,
+                status=ConviteEncontro.Status.CONFIRMADO)
+            TrabalhoEncontro.objects.create(pessoa=perfil.pessoa, encontro=avc, convite=convite,
+                                             role_equipe=trabalho.role_equipe, status=estado,
+                                             resultado_registrado_em=timezone.now())
+        self._trabalho_avc(pessoa=somente_outro.pessoa, encontro=outro)
+        resposta = self._seletor(encontro=avc.pk)
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual({item['perfil_alpinista_id'] for item in resposta.json()['results']},
+                         {alocado.pk, trabalhou.pk})
+
+    def test_seletor_nao_avc_inclui_sem_trabalho(self):
+        perfil = self._perfil_seletor('Sem trabalho')
+        self.assertEqual(self._seletor(encontro=self.encontro.pk).json()['results'],
+                         [{'perfil_alpinista_id': perfil.pk, 'nome': 'Sem trabalho'}])
+
+    def test_seletor_avc_comando_recusa_nao_elegivel(self):
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
+        perfil = self._perfil_seletor('Sem trabalho AVC')
+        _, sessao = self._criar_sessao(encontro=avc, tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM')
+        self.assertEqual(self._seletor(encontro=avc.pk).json()['results'], [])
+        resposta = self.client.post(f'/api/sessoes-formativas/{sessao.pk}/adicionar-palestrante/',
+                                    {'perfil_alpinista_id': perfil.pk}, format='json')
+        self.assertEqual(resposta.status_code, 400)
+
+    def test_seletor_ordenacao_nome_e_id(self):
+        ultimo = self._perfil_seletor('Z')
+        primeiro = self._perfil_seletor('A')
+        segundo = self._perfil_seletor('A')
+        ids = [item['perfil_alpinista_id'] for item in self._seletor(encontro=self.encontro.pk).json()['results']]
+        self.assertEqual(ids, [primeiro.pk, segundo.pk, ultimo.pk])
+
+    def test_seletor_limite_consultas(self):
+        # Máximo de 10 perfis criados neste teste.
+        for indice in range(10):
+            self._perfil_seletor(f'Pessoa {indice}')
+        with CaptureQueriesContext(connection) as consultas:
+            resposta = self._seletor(encontro=self.encontro.pk)
+        self.assertEqual(resposta.status_code, 200)
+        self.assertLessEqual(len(consultas), 5)
+
+    def test_seletor_independente_do_status_do_encontro(self):
+        perfil = self._perfil_seletor('Pessoa')
+        # O conjunto de estados é limitado pelas choices do modelo.
+        self.assertEqual(len(Encontro.Status), 7)
+        for estado in Encontro.Status:
+            with self.subTest(estado=estado):
+                Encontro.objects.filter(pk=self.encontro.pk).update(status=estado)
+                resposta = self._seletor(encontro=self.encontro.pk)
+                self.assertEqual(resposta.status_code, 200)
+                self.assertEqual(resposta.json()['results'][0]['perfil_alpinista_id'], perfil.pk)
 
     def _authenticate_role(self, role, *, username):
         user = get_user_model().objects.create_user(

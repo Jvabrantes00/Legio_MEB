@@ -1129,6 +1129,16 @@ class TemaFormativoSerializer(serializers.Serializer):
     bloco = serializers.CharField(read_only=True)
 
 
+class SeletorPalestranteFormacaoSerializer(serializers.ModelSerializer):
+    perfil_alpinista_id = serializers.IntegerField(source='pk', read_only=True)
+    nome = serializers.CharField(source='pessoa.nome', read_only=True)
+
+    class Meta:
+        model = PerfilAlpinista
+        fields = ('perfil_alpinista_id', 'nome')
+        read_only_fields = fields
+
+
 class PalestranteSessaoSerializer(serializers.ModelSerializer):
     perfil_alpinista_id = serializers.IntegerField(read_only=True)
     nome_alpinista = serializers.CharField(

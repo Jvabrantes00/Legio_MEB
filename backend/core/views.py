@@ -80,6 +80,7 @@ from .serializers import (
     ResultadoComandoCalendarioSerializer,
     RealizacaoSessaoCommandSerializer,
     RemocaoPalestranteCommandSerializer,
+    SeletorPalestranteFormacaoSerializer,
     SessaoFormativaSerializer,
     TemaFormativoSerializer,
     AproveitamentoPropostaVioleirosCommandSerializer,
@@ -3571,6 +3572,7 @@ class SessaoFormativaCommandViewSet(
     write_roles = FORMATION_MANAGEMENT_ROLES
     action_roles = {
         'palestrantes': FORMATION_HISTORY_ROLES,
+        'seletor_palestrantes': FORMATION_MANAGEMENT_ROLES,
         'alterar_tema': FORMATION_MANAGEMENT_ROLES,
         'cancelar': FORMATION_MANAGEMENT_ROLES,
         'adicionar_palestrante': FORMATION_MANAGEMENT_ROLES,
@@ -3578,6 +3580,38 @@ class SessaoFormativaCommandViewSet(
         'realizar': FORMATION_MANAGEMENT_ROLES,
     }
     pagination_class = None
+
+    @action(detail=False, methods=['get'], url_path='seletor-palestrantes')
+    def seletor_palestrantes(self, request):
+        encontro_id = request.query_params.get('encontro')
+        if not encontro_id:
+            raise ValidationError({'encontro': ['Este filtro é obrigatório.']})
+        try:
+            encontro_id = int(encontro_id)
+            if encontro_id <= 0:
+                raise ValueError
+        except ValueError:
+            raise ValidationError({'encontro': ['Informe um inteiro positivo.']})
+        encontro = get_object_or_404(Encontro, pk=encontro_id)
+        search = request.query_params.get('search', '').strip()
+        if len(search) > 100:
+            raise ValidationError({'search': ['Use no máximo 100 caracteres.']})
+
+        queryset = PerfilAlpinista.objects.select_related('pessoa')
+        if encontro.tipo == Encontro.Tipo.AVC:
+            trabalhos = TrabalhoEncontro.objects.filter(
+                encontro=encontro,
+                status__in=formacao_services.STATUS_TRABALHO_COMPATIVEIS_AVC,
+            ).values('pessoa_id')
+            queryset = queryset.filter(pessoa_id__in=trabalhos)
+        if search:
+            queryset = queryset.filter(pessoa__nome__icontains=search)
+        queryset = queryset.order_by('pessoa__nome', 'id')
+        paginator = PageNumberPagination()
+        pagina = paginator.paginate_queryset(queryset, request, view=self)
+        return paginator.get_paginated_response(
+            SeletorPalestranteFormacaoSerializer(pagina, many=True).data,
+        )
 
     def get_queryset(self):
         queryset = (
