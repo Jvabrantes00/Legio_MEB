@@ -86,14 +86,15 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
   desenvolvimento `sia/gestao-encontros`). Publicar essa branch não é
   disponibilização operacional em produção. Catálogo real de equipes e funções
   não aprovado; demonstração usa fixtures.
-- Pendências do GE-3 (G3-P1 a G3-P7; situação CONCLUÍDO COM RESSALVAS):
+- Pendências do GE-3 (G3-P1 a G3-P7 e G3-P11; situação CONCLUÍDO COM RESSALVAS):
   - G3-P1 (ALTA; resolvida no backend por GE-3B, com ressalvas): retirar,
     registrar resultado e substituir trabalho validam no serviço o status do
     Encontro (retirar e substituir: em preparação, em andamento e finalizado;
     resultado: em andamento e finalizado). Evidências: testes focados em
-    SQLite executados pelo humano e revisão independente do QA. Permanecem
-    pendentes a nova homologação funcional, a validação em PostgreSQL e a
-    disponibilização operacional.
+    SQLite executados pelo humano, revisão independente do QA e, em
+    PostgreSQL descartável, os testes antes pulados e os focados (G3-P11).
+    Permanecem pendentes a nova homologação funcional e a disponibilização
+    operacional.
   - G3-P2 (ALTA antes de publicação operacional): build de produção
     inconclusivo; a falha ocorreu em `next/font/google` (Inter) com fonte
     simulada e é provável artefato da simulação, não provado. Um build de
@@ -117,6 +118,15 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
   - G3-P7 (BAIXA): dois warnings de ESLint preexistentes em
     `frontend/src/app/(painel)/alpinistas/page.tsx` (uso de `<img>`), fora do
     GE-3.
+  - G3-P11 (MÉDIA; gate obrigatório antes da disponibilização operacional;
+    validação em PostgreSQL, parcial): o PG-CKPT-1 (HEAD `7b34b46`,
+    PostgreSQL 16.15 descartável, só socket Unix, sem rede) executou os 15
+    testes antes pulados no GE-3B (5 de trabalho, 2 de formação e 8 de
+    concorrência de convite) e os 63 focados: todos aprovados, sem pulos. Não
+    cobre a suíte PostgreSQL completa (ver "Pendências conhecidas": 27 falhas
+    no baseline `8f98fdd6`, não verificadas no HEAD), o build (G3-P2), a
+    homologação funcional (G3-P5) nem a disponibilização operacional.
+    Evidências no AUT-LEDGER (entradas 967 e 968).
   - G3-P8 a G3-P10 são registros de coordenação (retificação do ledger,
     controle de escrita cooperativo sem trava técnica, publicação da branch,
     já concluída e conferida), mantidos no AUT-LEDGER (entradas 910 a 914) e
