@@ -1,5 +1,18 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-06 (pós-GE-4A)
+
+- **VERIFICADO pelo ARCH (leitura):** branch `sia/gestao-encontros`, HEAD
+  `644024c3f44a0ba20b1b81b0f57cda8a5b28dfc4`; o GE-4A (backend da Formação) está
+  publicado na branch de desenvolvimento, sem merge na main nem implantação em
+  produção. O GE-3 e o GE-3B também estão publicados nessa branch.
+- Pendências, ressalvas e evidências do GE-3, do GE-3B e do GE-4A estão no
+  [Handoff](HANDOFF.md). O GE-4B (interface da Formação) está liberado para
+  planejamento e não foi iniciado; depois dele vêm os dados canônicos
+  (DADOS-CAN). O Quadrante (GE-5) permanece só especificado.
+- As seções abaixo registram o estado verificado em 2026-11-24 como histórico:
+  não foram reconferidas nesta atualização e não citam GE-3 nem GE-4.
+
 ## Estado verificado em 2026-11-24
 
 - **VERIFICADO:** branch `sia/roadmap-rebaseline`, HEAD

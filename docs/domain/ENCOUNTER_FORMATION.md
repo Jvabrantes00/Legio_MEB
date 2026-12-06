@@ -96,6 +96,31 @@ progresso e histórico da Fase 1B.3D.4 pertencem ao
 - A visualização continua seguindo a matriz geral de autorização.
 - O superuser permanece como bypass técnico separado e não se torna papel de
   negócio.
+- O workspace do Encontro expõe `gerenciar_formacao` (gestão: Formação,
+  Diretoria, Suporte e superuser) separada de `acessar_formacao` (consulta).
+  A autorização (403) é avaliada antes do status do Encontro (400).
+
+## Restrição por status do Encontro
+
+Os services validam o status do Encontro antes da primeira escrita, depois das
+validações de domínio e dos retornos idempotentes já existentes, sobre o
+Encontro já bloqueado (sem novo lock). A mensagem é "Não é possível <operação>
+com o Encontro neste status." Não há comportamento idempotente novo.
+
+| Status do Encontro | Planejar ou editar | Cancelar sessão | Registrar realização |
+|---|---|---|---|
+| Em agendamento | não | não | não |
+| Agendado | sim | sim | não |
+| Em preparação | sim | sim | não |
+| Em andamento | sim | sim | sim |
+| Finalizado | não | não | sim |
+| Adiado | não | não | não |
+| Cancelado | não | não | não |
+
+"Planejar ou editar" cobre criar sessão, alterar tema, adicionar palestrante
+Alpinista, adicionar palestrante externo e remover palestrante. As restrições
+por tipo de Encontro e a invariante do AVC continuam valendo e não são
+alteradas por esta tabela.
 
 ## Separação de domínios
 

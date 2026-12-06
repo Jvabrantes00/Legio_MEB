@@ -1,6 +1,6 @@
 # Handoff 
 
-Conferência: 2026-12-04. HEAD `5fa3d1decfa4e999e36b84f48567b60e45e4635e`.
+Conferência: 2026-12-06. HEAD `644024c3f44a0ba20b1b81b0f57cda8a5b28dfc4` (GE-4A).
 
 ## O que é
 
@@ -131,6 +131,38 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
     controle de escrita cooperativo sem trava técnica, publicação da branch,
     já concluída e conferida), mantidos no AUT-LEDGER (entradas 910 a 914) e
     não duplicados aqui.
+- GE-4A (backend da Formação; situação CONCLUÍDO COM RESSALVAS): commit
+  `644024c3f44a0ba20b1b81b0f57cda8a5b28dfc4` (pai `ec34539`), publicado na
+  branch de desenvolvimento `sia/gestao-encontros`; isso não é
+  disponibilização operacional.
+  - Sete operações de escrita da Formação passam a validar o status do
+    Encontro no service. Criar sessão, alterar tema, adicionar palestrante
+    Alpinista, adicionar palestrante externo, remover palestrante e cancelar
+    sessão exigem Encontro agendado, em preparação ou em andamento; registrar
+    realização exige Encontro em andamento ou finalizado. Encontro em
+    agendamento, adiado e cancelado nega as sete. Detalhes em
+    [Formação](domain/ENCOUNTER_FORMATION.md).
+  - As idempotências já existentes foram preservadas e nenhuma nova foi criada.
+  - O workspace expõe a capability `gerenciar_formacao`, separada de
+    `acessar_formacao`: Formação, Diretoria, Suporte e superuser gerenciam;
+    Fichas só consulta. `roles.py`, `views.py`, models e migrations não foram
+    alterados.
+  - Evidências: testes focados em SQLite executados pelo humano (137 aprovados;
+    7 pulos preexistentes, exclusivos de PostgreSQL); em PostgreSQL descartável,
+    s1 com 15 testes e s1b com 137, todos aprovados, sem pulos e sem regressão
+    em relação ao baseline derivado (129 + 8 testes novos); revisão independente
+    do QA APROVADA na primeira rodada, sem defeitos. Registros no AUT-LEDGER
+    (entradas 976 a 986).
+  - Ressalvas: a validação em PostgreSQL cobre só os 11 módulos focados e não
+    encerra o G3-P11 (suíte completa e as 27 falhas do baseline `8f98fdd6`
+    continuam não verificadas); build (G3-P2) e homologação funcional (G3-P5)
+    não foram feitos; a interface da Formação ainda não aplica as restrições
+    (GE-4B, liberado para planejamento e não iniciado); a evidência humana da
+    L-14 (saneamento anterior) é relato não verificado de forma independente;
+    o controle de escrita foi cooperativo, sem trava técnica de exclusividade;
+    o detector de alterações do pacote não acusa a troca de um arquivo da
+    allowlist por symlink (mitigado por auditoria manual; correção prevista
+    antes de qualquer novo perfil gravável do DEV).
 - Entrega externa de convites (C5): só o B1 (schema) está implementado e não está ativado. Risco identificado por análise estática, não reproduzido: o worker já existente de entrega de convites para participar (`core.processar_outbox_convite`) chama o provedor dentro de uma transação; uma falha entre a aceitação externa e a gravação poderia duplicar o envio. Não afeta o GE-2, cujo contato é externo ao SIA.
 
 ## Como rodar e validar
