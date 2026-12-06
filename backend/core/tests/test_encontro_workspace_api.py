@@ -33,6 +33,7 @@ from core.models import (
     VinculoUsuarioPessoa,
 )
 from core.roles import SiaRole
+from core.services.encontro_workspace import projetar_capabilities
 from core.tests.factories import make_encontro
 
 
@@ -324,6 +325,32 @@ class EncontroWorkspaceApiTests(TestCase):
         self.assertTrue(fichas['configurar_inscricoes'])
         self._auth(self.superuser)
         self.assertTrue(all(self.client.get(self._url('capabilities/')).data.values()))
+
+    def test_capabilities_formacao_por_papel_e_status(self):
+        formacao = self._usuario('workspace-formacao', SiaRole.FORMACAO)
+        casos = (
+            (formacao, True, True), (self.suporte, True, True),
+            (self.diretoria, True, True), (self.fichas, True, False),
+            (self.comunicacao, False, False), (self.sem_papel, False, False),
+            (self.superuser, True, True),
+        )
+        for estado in (Encontro.Status.EM_ANDAMENTO, Encontro.Status.CANCELADO):
+            self.encontro.status = estado
+            self.encontro.save(update_fields=['status'])
+            for usuario, acessar, gerenciar in casos:
+                with self.subTest(usuario=usuario.username, status=estado):
+                    projecao = projetar_capabilities(usuario=usuario, encontro=self.encontro)
+                    self.assertEqual(projecao['acessar_formacao'], acessar)
+                    self.assertEqual(projecao['gerenciar_formacao'], gerenciar)
+                    self.assertFalse(gerenciar and not acessar)
+                    self._auth(usuario)
+                    resposta = self.client.get(self._url('capabilities/'))
+                    if usuario == self.sem_papel:
+                        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+                    else:
+                        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+                        self.assertEqual(resposta.data['acessar_formacao'], acessar)
+                        self.assertEqual(resposta.data['gerenciar_formacao'], gerenciar)
 
     def test_coordenacao_contextual_nao_vaza_para_outro_encontro(self):
         coordenador = self._criar_coordenador_contextual()

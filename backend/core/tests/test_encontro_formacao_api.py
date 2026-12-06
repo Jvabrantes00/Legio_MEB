@@ -26,7 +26,7 @@ from core.tests.factories import make_alpinista, make_encontro
 class EncounterFormationApiTests(AuthenticatedAPITestCase):
     def setUp(self):
         super().setUp()
-        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
 
     def _authenticate_role(self, role, *, username):
         user = get_user_model().objects.create_user(
@@ -107,6 +107,130 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
             role_equipe=role,
             status=TrabalhoEncontro.Status.ALOCADO,
         )
+
+    def _comandos_matriz(self, sessao, palestrante, perfil):
+        base = f'/api/sessoes-formativas/{sessao.pk}/'
+        return {
+            'criar': ('post', '/api/sessoes-formativas/', {
+                'encontro_id': self.encontro.pk, 'tema_codigo': 'PALESTRA_SER_PESSOA',
+            }, 201),
+            'alterar': ('patch', base + 'alterar-tema/', {'tema_codigo': 'PALESTRA_AMOR_DE_DEUS'}, 200),
+            'interno': ('post', base + 'adicionar-palestrante/', {'perfil_alpinista_id': perfil.pk}, 201),
+            'externo': ('post', base + 'adicionar-palestrante/', {'nome_externo': 'Novo'}, 201),
+            'remover': ('post', base + 'remover-palestrante/', {'palestrante_id': palestrante.pk}, 204),
+            'cancelar': ('post', base + 'cancelar/', {}, 200),
+            'realizar': ('post', base + 'realizar/', {'resultados': [
+                {'palestrante_id': palestrante.pk, 'status': PalestranteSessao.Status.MINISTROU},
+            ]}, 200),
+        }
+
+    def _estado_formacao(self):
+        return (list(SessaoFormativa.objects.order_by('pk').values()),
+                list(PalestranteSessao.objects.order_by('pk').values()))
+
+    def _contexto_matriz(self):
+        sessao = SessaoFormativa.objects.create(
+            encontro=self.encontro, tema_codigo='PALESTRA_SER_PESSOA',
+            tipo_conteudo='palestra', titulo_snapshot='Ser Pessoa',
+        )
+        palestrante = PalestranteSessao.objects.create(sessao_formativa=sessao, nome_externo='Previsto')
+        perfil = PerfilAlpinista.objects.create(pessoa=Pessoa.objects.create(nome='Interno'))
+        return self._comandos_matriz(sessao, palestrante, perfil)
+
+    def test_matriz_status_por_operacao_api(self):
+        planejamento = {Encontro.Status.AGENDADO, Encontro.Status.EM_PREPARACAO, Encontro.Status.EM_ANDAMENTO}
+        realizacao = {Encontro.Status.EM_ANDAMENTO, Encontro.Status.FINALIZADO}
+        operacoes = ('criar', 'alterar', 'interno', 'externo', 'remover', 'cancelar', 'realizar')
+        # No máximo 49 contextos e uma sessão adicional por operação permitida.
+        self.assertEqual(len(Encontro.Status) * len(operacoes), 49)
+        for estado in Encontro.Status:
+            for operacao in operacoes:
+                with self.subTest(status=estado, operacao=operacao):
+                    comandos = self._contexto_matriz()
+                    Encontro.objects.filter(pk=self.encontro.pk).update(status=estado)
+                    antes = self._estado_formacao()
+                    metodo, url, dados, sucesso = comandos[operacao]
+                    resposta = getattr(self.client, metodo)(url, dados, format='json')
+                    permitido = estado in (realizacao if operacao == 'realizar' else planejamento)
+                    self.assertEqual(resposta.status_code, sucesso if permitido else 400)
+                    if permitido:
+                        self.assertNotEqual(self._estado_formacao(), antes)
+                    else:
+                        self.assertEqual(self._estado_formacao(), antes)
+
+    def test_autorizacao_precede_status_nas_acoes_de_escrita(self):
+        usuarios = [
+            self._authenticate_role(SiaRole.FICHAS, username='matriz-fichas'),
+            self._authenticate_role(SiaRole.COMUNICACAO, username='matriz-comunicacao'),
+            get_user_model().objects.create_user('matriz-sem-papel'),
+            self._authenticate_role(SiaRole.FORMACAO, username='matriz-formacao'),
+            self._authenticate_role(SiaRole.DIRETORIA, username='matriz-diretoria'),
+            self._authenticate_role(SiaRole.SUPORTE, username='matriz-suporte'),
+            get_user_model().objects.create_superuser('matriz-root', password='senha'),
+        ]
+        # No máximo 70 contextos: três usuários em dois status e quatro em um.
+        self.assertEqual((3 * 2 + len(usuarios) - 3) * 7, 70)
+        for indice, usuario in enumerate(usuarios):
+            for estado in (Encontro.Status.EM_ANDAMENTO, Encontro.Status.CANCELADO):
+                if indice >= 3 and estado != Encontro.Status.CANCELADO:
+                    continue
+                for operacao in ('criar', 'alterar', 'interno', 'externo', 'remover', 'cancelar', 'realizar'):
+                    with self.subTest(usuario=usuario.username, status=estado, operacao=operacao):
+                        comandos = self._contexto_matriz()
+                        Encontro.objects.filter(pk=self.encontro.pk).update(status=estado)
+                        self.client.force_authenticate(user=usuario)
+                        antes = self._estado_formacao()
+                        metodo, url, dados, _ = comandos[operacao]
+                        resposta = getattr(self.client, metodo)(url, dados, format='json')
+                        self.assertEqual(resposta.status_code, 403 if indice < 3 else 400)
+                        self.assertEqual(self._estado_formacao(), antes)
+
+    def test_avc_palestrante_valido_e_negado_pelo_status(self):
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
+        _, sessao = self._criar_sessao(encontro=avc, tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM')
+        pessoa = Pessoa.objects.create(nome='Trabalhador AVC')
+        perfil = PerfilAlpinista.objects.create(pessoa=pessoa)
+        self._trabalho_avc(pessoa=pessoa, encontro=avc)
+        Encontro.objects.filter(pk=avc.pk).update(status=Encontro.Status.CANCELADO)
+        antes = self._estado_formacao()
+        resposta = self.client.post(
+            f'/api/sessoes-formativas/{sessao.pk}/adicionar-palestrante/',
+            {'perfil_alpinista_id': perfil.pk}, format='json',
+        )
+        self.assertEqual(resposta.status_code, 400)
+        self.assertIn('com o Encontro neste status', str(resposta.data))
+        self.assertEqual(self._estado_formacao(), antes)
+
+    def test_idempotencia_api_em_status_negado(self):
+        _, sessao = self._criar_sessao()
+        perfil = PerfilAlpinista.objects.create(pessoa=Pessoa.objects.create(nome='Idempotente'))
+        interno = self._adicionar_interno(sessao, perfil)
+        _, cancelada = self._criar_sessao()
+        self.assertEqual(self.client.post(
+            f'/api/sessoes-formativas/{cancelada.pk}/cancelar/', {}, format='json',
+        ).status_code, 200)
+        _, realizada = self._criar_sessao()
+        palestrante = self._adicionar_externo(realizada).json()
+        dados = {'resultados': [{'palestrante_id': palestrante['id'],
+                                 'status': PalestranteSessao.Status.MINISTROU}]}
+        self.assertEqual(self.client.post(
+            f'/api/sessoes-formativas/{realizada.pk}/realizar/', dados, format='json',
+        ).status_code, 200)
+        Encontro.objects.filter(pk=self.encontro.pk).update(status=Encontro.Status.CANCELADO)
+        antes = self._estado_formacao()
+        repetido = self.client.post(
+            f'/api/sessoes-formativas/{sessao.pk}/adicionar-palestrante/',
+            {'perfil_alpinista_id': perfil.pk}, format='json',
+        )
+        self.assertEqual(repetido.status_code, 201)
+        self.assertEqual(repetido.json()['id'], interno.pk)
+        self.assertEqual(self.client.post(
+            f'/api/sessoes-formativas/{cancelada.pk}/cancelar/', {}, format='json',
+        ).status_code, 200)
+        self.assertEqual(self.client.post(
+            f'/api/sessoes-formativas/{realizada.pk}/realizar/', dados, format='json',
+        ).status_code, 200)
+        self.assertEqual(self._estado_formacao(), antes)
 
     def test_catalogo_por_tipo_e_estruturado(self):
         esppa = make_encontro(tipo=Encontro.Tipo.ESPPA)
@@ -196,7 +320,7 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
         for indice, role in enumerate(casos):
             with self.subTest(role=role.value):
                 self._authenticate_role(role, username=f'gestao-formacao-{indice}')
-                encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+                encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
                 response = self.client.post(
                     '/api/sessoes-formativas/',
                     {
@@ -212,7 +336,7 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
             password='senha-exclusiva-de-teste',
         )
         self.client.force_authenticate(user=superuser)
-        encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+        encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
         response = self.client.post(
             '/api/sessoes-formativas/',
             {
@@ -334,7 +458,7 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
         perfis_antes = PerfilAlpinista.objects.count()
         for tipo in (Encontro.Tipo.ESCALADA, Encontro.Tipo.ESPPA):
             with self.subTest(tipo=tipo):
-                encontro = make_encontro(tipo=tipo)
+                encontro = make_encontro(tipo=tipo, status=Encontro.Status.EM_ANDAMENTO)
                 _, sessao = self._criar_sessao(encontro=encontro)
                 response = self._adicionar_externo(
                     sessao,
@@ -348,7 +472,7 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
         self.assertFalse(Frequencia.objects.exists())
 
     def test_avc_delega_bloqueios_e_aceita_trabalhador_valido(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         _, sessao = self._criar_sessao(
             encontro=avc,
             tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM',

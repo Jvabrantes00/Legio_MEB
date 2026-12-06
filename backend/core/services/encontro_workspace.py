@@ -20,6 +20,7 @@ from core.permissions import (
     pode_acessar_agenda_workspace,
     pode_acessar_equipes_workspace,
     pode_acessar_formacao_workspace,
+    pode_gerenciar_formacao_workspace,
     pode_consultar_contato_workspace,
     pode_consultar_configuracao_encontristas,
     pode_consultar_encontristas_workspace,
@@ -90,6 +91,7 @@ def projetar_capabilities(*, usuario, encontro):
         ),
         'acessar_equipes': pode_acessar_equipes_workspace(usuario, encontro),
         'acessar_formacao': pode_acessar_formacao_workspace(usuario, encontro),
+        'gerenciar_formacao': pode_gerenciar_formacao_workspace(usuario, encontro),
         'acessar_agenda': pode_acessar_agenda_workspace(usuario, encontro),
         'consultar_inscricoes': pode_consultar_configuracao_encontristas(
             usuario,

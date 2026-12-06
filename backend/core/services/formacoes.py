@@ -24,10 +24,27 @@ TIPO_CONTEUDO_POR_ENCONTRO = {
     Encontro.Tipo.AVC: TipoConteudoFormativo.BATE_PAPO,
 }
 
+STATUS_ENCONTRO_PLANEJAMENTO = {
+    Encontro.Status.AGENDADO,
+    Encontro.Status.EM_PREPARACAO,
+    Encontro.Status.EM_ANDAMENTO,
+}
+STATUS_ENCONTRO_REALIZACAO = {
+    Encontro.Status.EM_ANDAMENTO,
+    Encontro.Status.FINALIZADO,
+}
+
 STATUS_TRABALHO_COMPATIVEIS_AVC = {
     TrabalhoEncontro.Status.ALOCADO,
     TrabalhoEncontro.Status.TRABALHOU,
 }
+
+
+def _validar_status_encontro(encontro, permitidos, operacao):
+    if encontro.status not in permitidos:
+        raise ValidationError(
+            f'Não é possível {operacao} com o Encontro neste status.'
+        )
 
 
 def _pk(instance, nome):
@@ -159,6 +176,9 @@ def criar_sessao_formativa(*, encontro, tema_codigo):
         tipo_conteudo,
         encontro_bloqueado,
     )
+    _validar_status_encontro(
+        encontro_bloqueado, STATUS_ENCONTRO_PLANEJAMENTO, 'criar sessão formativa',
+    )
     return SessaoFormativa.objects.create(
         encontro=encontro_bloqueado,
         tema_codigo=tema.codigo,
@@ -174,6 +194,9 @@ def alterar_tema_sessao(sessao, *, tema_codigo):
     sessao_bloqueada = _bloquear_sessao(sessao, encontro)
     _validar_sessao_planejada(sessao_bloqueada)
     _validar_tema_para_encontro(tema, tipo_conteudo, encontro)
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_PLANEJAMENTO, 'alterar o tema da sessão',
+    )
 
     sessao_bloqueada.tema_codigo = tema.codigo
     sessao_bloqueada.tipo_conteudo = tipo_conteudo.value
@@ -211,6 +234,9 @@ def adicionar_palestrante_alpinista(sessao, perfil_alpinista):
     if existente is not None:
         return existente
 
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_PLANEJAMENTO, 'adicionar palestrante',
+    )
     try:
         with transaction.atomic():
             return PalestranteSessao.objects.create(
@@ -236,6 +262,9 @@ def adicionar_palestrante_externo(sessao, *, nome_externo):
     if encontro.tipo == Encontro.Tipo.AVC:
         raise ValidationError('AVC não permite palestrante externo.')
 
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_PLANEJAMENTO, 'adicionar palestrante',
+    )
     return PalestranteSessao.objects.create(
         sessao_formativa=sessao_bloqueada,
         nome_externo=nome_normalizado,
@@ -262,6 +291,9 @@ def remover_palestrante(palestrante):
         raise ValidationError('Palestrante da sessão não encontrado.') from error
     if palestrante_bloqueado.status != PalestranteSessao.Status.PREVISTO:
         raise ValidationError('Atuação já registrada não pode ser removida.')
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_PLANEJAMENTO, 'remover palestrante',
+    )
     palestrante_bloqueado.delete()
 
 
@@ -273,6 +305,9 @@ def cancelar_sessao_formativa(sessao):
         return sessao_bloqueada
     if sessao_bloqueada.status == SessaoFormativa.Status.REALIZADA:
         raise ValidationError('Sessão realizada não pode ser cancelada.')
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_PLANEJAMENTO, 'cancelar sessão formativa',
+    )
     sessao_bloqueada.status = SessaoFormativa.Status.CANCELADA
     sessao_bloqueada.realizada_em = None
     sessao_bloqueada.save(
@@ -412,6 +447,9 @@ def registrar_realizacao_sessao(sessao, *, resultados, momento=None):
     ):
         raise ValidationError('AVC não permite palestrante externo.')
 
+    _validar_status_encontro(
+        encontro, STATUS_ENCONTRO_REALIZACAO, 'registrar realização da sessão',
+    )
     instante = momento or timezone.now()
     for palestrante in palestrantes:
         palestrante.status = resultados_normalizados[palestrante.pk]

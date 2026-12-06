@@ -96,6 +96,7 @@ class WorkspaceCapabilitiesSerializer(serializers.Serializer):
     acessar_pre_encontro = serializers.BooleanField(read_only=True)
     acessar_equipes = serializers.BooleanField(read_only=True)
     acessar_formacao = serializers.BooleanField(read_only=True)
+    gerenciar_formacao = serializers.BooleanField(read_only=True)
     acessar_agenda = serializers.BooleanField(read_only=True)
     consultar_inscricoes = serializers.BooleanField(read_only=True)
     configurar_inscricoes = serializers.BooleanField(read_only=True)

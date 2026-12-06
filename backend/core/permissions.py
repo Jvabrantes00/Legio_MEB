@@ -12,6 +12,7 @@ from .models import (
 from .roles import (
     FICHAS_MANAGEMENT_ROLES,
     FORMATION_HISTORY_ROLES,
+    FORMATION_MANAGEMENT_ROLES,
     FULL_ADMIN_ROLES,
     INSTITUTIONAL_CALENDAR_READ_ROLES,
     SiaRole,
@@ -305,6 +306,17 @@ def pode_acessar_formacao_workspace(user, encontro):
         and (
             user.is_superuser
             or user_has_any_role(user, *FORMATION_HISTORY_ROLES)
+        )
+    )
+
+
+def pode_gerenciar_formacao_workspace(user, encontro):
+    del encontro
+    return bool(
+        _usuario_ativo(user)
+        and (
+            user.is_superuser
+            or user_has_any_role(user, *FORMATION_MANAGEMENT_ROLES)
         )
     )
 

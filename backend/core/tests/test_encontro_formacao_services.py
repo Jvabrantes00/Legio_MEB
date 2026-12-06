@@ -51,7 +51,7 @@ from core.tests.factories import make_encontro_canonico as make_encontro
 
 class EncounterFormationServiceTests(TestCase):
     def setUp(self):
-        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
         self.pessoa = Pessoa.objects.create(nome='Palestrante interno')
         self.perfil = PerfilAlpinista.objects.create(pessoa=self.pessoa)
 
@@ -65,6 +65,74 @@ class EncounterFormationServiceTests(TestCase):
             encontro=encontro or self.encontro,
             tema_codigo=tema_codigo,
         )
+
+    def test_matriz_status_operacoes(self):
+        planejamento = {
+            Encontro.Status.AGENDADO, Encontro.Status.EM_PREPARACAO,
+            Encontro.Status.EM_ANDAMENTO,
+        }
+        realizacao = {Encontro.Status.EM_ANDAMENTO, Encontro.Status.FINALIZADO}
+        operacoes = ('criar', 'alterar', 'interno', 'externo', 'remover', 'cancelar', 'realizar')
+        # No máximo 49 contextos e uma sessão adicional por operação permitida.
+        self.assertEqual(len(Encontro.Status) * len(operacoes), 49)
+        for estado in Encontro.Status:
+            for operacao in operacoes:
+                with self.subTest(status=estado, operacao=operacao):
+                    Encontro.objects.filter(pk=self.encontro.pk).update(status=Encontro.Status.EM_ANDAMENTO)
+                    sessao = self._sessao()
+                    palestrante = adicionar_palestrante_externo(sessao, nome_externo='Previsto')
+                    Encontro.objects.filter(pk=self.encontro.pk).update(status=estado)
+                    antes = (
+                        list(SessaoFormativa.objects.order_by('pk').values()),
+                        list(PalestranteSessao.objects.order_by('pk').values()),
+                    )
+                    chamadas = {
+                        'criar': lambda: self._sessao(),
+                        'alterar': lambda: alterar_tema_sessao(sessao, tema_codigo='PALESTRA_AMOR_DE_DEUS'),
+                        'interno': lambda: adicionar_palestrante_alpinista(sessao, self.perfil),
+                        'externo': lambda: adicionar_palestrante_externo(sessao, nome_externo='Novo'),
+                        'remover': lambda: remover_palestrante(palestrante),
+                        'cancelar': lambda: cancelar_sessao_formativa(sessao),
+                        'realizar': lambda: registrar_realizacao_sessao(
+                            sessao, resultados={palestrante.pk: PalestranteSessao.Status.MINISTROU},
+                        ),
+                    }
+                    permitido = estado in (realizacao if operacao == 'realizar' else planejamento)
+                    if permitido:
+                        chamadas[operacao]()
+                        depois = (list(SessaoFormativa.objects.order_by('pk').values()),
+                                  list(PalestranteSessao.objects.order_by('pk').values()))
+                        self.assertNotEqual(antes, depois)
+                    else:
+                        with self.assertRaisesMessage(ValidationError, 'com o Encontro neste status'):
+                            chamadas[operacao]()
+                        self.assertEqual(antes, (
+                            list(SessaoFormativa.objects.order_by('pk').values()),
+                            list(PalestranteSessao.objects.order_by('pk').values()),
+                        ))
+
+    def test_idempotencia_preservada_em_status_negado(self):
+        sessao = self._sessao()
+        interno = adicionar_palestrante_alpinista(sessao, self.perfil)
+        cancelada = self._sessao()
+        cancelar_sessao_formativa(cancelada)
+        realizada = self._sessao()
+        palestrante = adicionar_palestrante_externo(realizada, nome_externo='Realizou')
+        resultados = {palestrante.pk: PalestranteSessao.Status.MINISTROU}
+        registrar_realizacao_sessao(realizada, resultados=resultados)
+        Encontro.objects.filter(pk=self.encontro.pk).update(status=Encontro.Status.CANCELADO)
+        self.assertEqual(adicionar_palestrante_alpinista(sessao, self.perfil).pk, interno.pk)
+        self.assertEqual(cancelar_sessao_formativa(cancelada).pk, cancelada.pk)
+        self.assertEqual(registrar_realizacao_sessao(realizada, resultados=resultados).pk, realizada.pk)
+
+    def test_avc_palestrante_valido_em_status_negado(self):
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
+        self._trabalho_avc(pessoa=self.pessoa, encontro=avc)
+        sessao = self._sessao(encontro=avc, tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM')
+        Encontro.objects.filter(pk=avc.pk).update(status=Encontro.Status.CANCELADO)
+        with self.assertRaisesMessage(ValidationError, 'com o Encontro neste status'):
+            adicionar_palestrante_alpinista(sessao, self.perfil)
+        self.assertFalse(sessao.palestrantes.exists())
 
     def _trabalho_avc(self, *, pessoa, encontro, status=None):
         codigo = f'equipe-avc-{encontro.pk}'
@@ -129,7 +197,7 @@ class EncounterFormationServiceTests(TestCase):
         with self.assertRaisesMessage(ValidationError, 'Tema formativo inválido'):
             self._sessao(tema_codigo='tema-inexistente')
 
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         with self.assertRaisesMessage(ValidationError, 'tipo de conteúdo'):
             self._sessao(encontro=avc, tema_codigo='PALESTRA_SER_PESSOA')
 
@@ -203,7 +271,7 @@ class EncounterFormationServiceTests(TestCase):
         }
         for tipo in (Encontro.Tipo.ESCALADA, Encontro.Tipo.ESPPA):
             with self.subTest(tipo=tipo):
-                encontro = make_encontro(tipo=tipo)
+                encontro = make_encontro(tipo=tipo, status=Encontro.Status.EM_ANDAMENTO)
                 sessao = self._sessao(encontro=encontro)
                 adicionar_palestrante_externo(
                     sessao,
@@ -226,7 +294,7 @@ class EncounterFormationServiceTests(TestCase):
         )
 
     def test_avc_bloqueia_externo(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         sessao = self._sessao(
             encontro=avc,
             tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM',
@@ -241,7 +309,7 @@ class EncounterFormationServiceTests(TestCase):
         self.assertFalse(sessao.palestrantes.exists())
 
     def test_avc_aceita_alpinista_trabalhando_no_mesmo_encontro(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         trabalho = self._trabalho_avc(pessoa=self.pessoa, encontro=avc)
         sessao = self._sessao(
             encontro=avc,
@@ -255,7 +323,7 @@ class EncounterFormationServiceTests(TestCase):
         self.assertEqual(trabalho.status, TrabalhoEncontro.Status.ALOCADO)
 
     def test_avc_bloqueia_alpinista_sem_trabalho_no_mesmo_encontro(self):
-        avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         sessao = self._sessao(
             encontro=avc,
             tema_codigo='BATE_PAPO_JESUS_DEUS_HOMEM',
@@ -264,13 +332,13 @@ class EncounterFormationServiceTests(TestCase):
         with self.assertRaisesMessage(ValidationError, 'mesmo Encontro'):
             adicionar_palestrante_alpinista(sessao, self.perfil)
 
-        outro_avc = make_encontro(tipo=Encontro.Tipo.AVC)
+        outro_avc = make_encontro(tipo=Encontro.Tipo.AVC, status=Encontro.Status.EM_ANDAMENTO)
         self._trabalho_avc(pessoa=self.pessoa, encontro=outro_avc)
         with self.assertRaisesMessage(ValidationError, 'mesmo Encontro'):
             adicionar_palestrante_alpinista(sessao, self.perfil)
 
     def test_acampamento_bloqueia_sessao_formativa(self):
-        acampamento = make_encontro(tipo=Encontro.Tipo.ACAMPAMENTO)
+        acampamento = make_encontro(tipo=Encontro.Tipo.ACAMPAMENTO, status=Encontro.Status.EM_ANDAMENTO)
 
         with self.assertRaisesMessage(ValidationError, 'Acampamento'):
             self._sessao(
@@ -523,7 +591,7 @@ class EncounterFormationServiceTests(TestCase):
 @skipUnless(connection.vendor == 'postgresql', 'Requer PostgreSQL real')
 class EncounterFormationConcurrencyTests(TransactionTestCase):
     def setUp(self):
-        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA)
+        self.encontro = make_encontro(tipo=Encontro.Tipo.ESCALADA, status=Encontro.Status.EM_ANDAMENTO)
         pessoa = Pessoa.objects.create(nome='Palestrante concorrente')
         self.perfil = PerfilAlpinista.objects.create(pessoa=pessoa)
         self.sessao = criar_sessao_formativa(
