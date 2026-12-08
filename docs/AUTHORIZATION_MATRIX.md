@@ -27,7 +27,7 @@ comandos explícitos sobre o domínio canônico de Encontros.
 | Diretoria | — | — | Full | RW | RW | RW | RW | RW | Full/RW | RW | RW | RW | RW | RW | R | R |
 | Fichas | — | — | Full | RW | RW | RW | R | R | Full/RW | R | — | RW | — | — | R | — |
 | MME | — | — | Summary | — | R | RW | RW | — | — | R | — | — | — | — | — | — |
-| Formação | — | — | Summary | — | R | — | — | RW | — | R | — | — | — | — | — | — |
+| Formação | — | — | Summary | — | R | — | — | RW | Summary/R | R | — | — | — | — | — | — |
 | Secretaria | — | — | Summary | — | R | — | — | — | — | R | — | — | — | RW | — | — |
 | Ação Social | — | — | Summary | — | R | — | — | — | — | R | — | — | — | — | — | — |
 | Liturgia | — | — | Summary | — | R | — | — | — | — | R | — | — | — | — | — | — |
@@ -163,6 +163,11 @@ comandos explícitos sobre o domínio canônico de Encontros.
   bypass técnico separado.
 - Fichas pode consultar catálogo, sessões, palestrantes e históricos, mas não
   recebe gestão. Os demais papéis permanecem negados por default.
+- O `seletor-palestrantes` é acessível a Formação, Diretoria e Suporte, com
+  bypass técnico do superuser; Fichas não acessa esse seletor.
+- Formação acessa a identificação resumida de Encontros e, no Workspace, as
+  capabilities e o contexto necessários à Formação. Isso não concede acesso
+  ao resumo operacional, encontristas ou equipes por esse papel isoladamente.
 - A gestão de Formação não concede escrita de Alpinista, TrabalhoEncontro,
   equipes, Frequência ou saúde. Regras por tipo e a invariante do AVC são
   aplicadas pelos services canônicos.

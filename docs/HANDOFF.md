@@ -1,6 +1,33 @@
 # Handoff 
 
+## Atualização de 2026-12-08
+
+O estado e os commits posteriores ao GE-4A estão em [Estado](PROJECT_STATE.md).
+Segundo o humano/ARCH, houve testes automatizados executados pelo humano e
+revisão independente aprovada em cada pacote. No DADOS-CAN foram 104 testes
+focados, sem falhas, em SQLite (7 pulados) e PostgreSQL (2 pulados).
+Segundo o humano, a homologação manual da Formação para Escalada e ESPPA no
+banco descartável `sia_homolog` aprovou os itens 1 a 12; duas abas não foram
+testadas. Esses relatos não foram reexecutados nesta documentação.
+
+### Backlog de Formação
+
+- B1: na realização sem palestrante, a tela não explica por que Confirmar está desabilitado.
+- B2: o seletor de tema não ressincroniza alterações de outro usuário; pela
+  leitura do código, pode sobrescrevê-las sem aviso. Não testado.
+- B3: não há comando de API ou interface para iniciar preparação, iniciar e
+  finalizar Encontro; existem services usados pelos seeds.
+- B4: no AVC, o palestrante exige trabalho `ALOCADO`, que exige função de
+  equipe. Conforme informado, nenhum seed cria modelo de equipe de AVC;
+  verificar como as equipes de AVC são cadastradas no uso real.
+
+### Teste futuro
+
+- T1: com o sistema pronto, usar duas abas na mesma sessão formativa e salvar
+  um tema desatualizado.
+
 Conferência: 2026-12-06. HEAD `644024c3f44a0ba20b1b81b0f57cda8a5b28dfc4` (GE-4A).
+O restante preserva a conferência histórica; a atualização acima prevalece.
 
 ## O que é
 
@@ -166,6 +193,10 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 - Entrega externa de convites (C5): só o B1 (schema) está implementado e não está ativado. Risco identificado por análise estática, não reproduzido: o worker já existente de entrega de convites para participar (`core.processar_outbox_convite`) chama o provedor dentro de uma transação; uma falha entre a aceitação externa e a gravação poderia duplicar o envio. Não afeta o GE-2, cujo contato é externo ao SIA.
 
 ## Como rodar e validar
+
+O endereço usado no navegador deve ser idêntico a `SIA_APP_ORIGIN` do
+frontend; caso contrário, a proteção CSRF recusa a requisição. Para dados de
+homologação, consulte [DEV_SEED](workplans/DEV_SEED.md).
 
 O caminho padrão com PostgreSQL não foi executado nesta revisão. Consulte o
 [README](../README.md) para preparo, configuração local e

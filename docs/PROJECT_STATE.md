@@ -1,5 +1,17 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-08 (pós-GE-4A)
+
+- HEAD `0bc71c8832fe7fdbc5fe6acb28144c694328e6b0` na branch
+  `sia/gestao-encontros`. Conforme informado pelo humano, os commits abaixo
+  estão publicados na branch, sem merge na main nem deploy.
+- GE-4A2 `0aaa33c` (06/12): seletor de palestrantes Alpinistas; GE-4C
+  `83df918`: acesso da Formação ao Workspace e validação do seletor; GE-4B
+  `12efaf5`: interface de gestão; GE-4D `4ff0ceb`: fechamento da busca e
+  ocultação de sessões canceladas; DADOS-CAN `0bc71c8`: `seed_formacao`.
+- Conforme decisão humana, Formação do AVC fica para depois e o próximo item
+  é GE-5b (grupos do Quadrante). Evidências e pendências no [Handoff](HANDOFF.md).
+
 ## Atualização de 2026-12-06 (pós-GE-4A)
 
 - **VERIFICADO pelo ARCH (leitura):** branch `sia/gestao-encontros`, HEAD

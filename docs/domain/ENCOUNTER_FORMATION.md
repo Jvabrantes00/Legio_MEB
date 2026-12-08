@@ -1,5 +1,13 @@
 # Formação em Encontros
 
+## Atualização de 2026-12-08
+
+A interface de gestão permite operar sessões e palestrantes no Workspace;
+o seletor busca Alpinistas, a lista de resultados oferece um botão para
+fechá-la e a lista de sessões oculta as canceladas. A homologação relatada e as pendências estão no
+[Handoff](../HANDOFF.md); permissões estão na
+[matriz de autorização](../AUTHORIZATION_MATRIX.md).
+
 Este documento registra as regras estáveis do domínio de palestras,
 bate-papos, sessões formativas e palestrantes em Encontros. Decisões técnicas,
 progresso e histórico da Fase 1B.3D.4 pertencem ao
