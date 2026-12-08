@@ -154,3 +154,51 @@ reset no `sia_dev` nem em outro banco operacional.
 
 A adição de papéis `demo-*` a um template real preexistente de Violeiros
 permanece como dívida técnica para outro pacote.
+
+## Homologação da Formação
+
+Use exclusivamente o banco PostgreSQL descartável `sia_homolog`. O comando
+`seed_formacao` acrescenta E5 (Escalada em andamento), E6 (Escalada finalizada
+com sessões e participações), E8 (Escalada adiada), E9 (Escalada cancelada) e
+E10 (Acampamento sem formação). Os cenários de ESPPA vêm do `seed_demo`; AVC
+fica para depois. As contas por papel são as descritas em **Contas**, incluindo
+`demo.formacao` para Formação e `demo.sem_papel` para a verificação de acesso.
+
+Crie o banco descartável `sia_homolog` e, na pasta `backend/`, execute:
+
+```bash
+POSTGRES_DB=sia_homolog DJANGO_DEBUG=True SIA_ENVIRONMENT=development ./.venv/bin/python manage.py migrate
+POSTGRES_DB=sia_homolog DJANGO_DEBUG=True SIA_ENVIRONMENT=development SIA_DEMO_PASSWORD='<senha-local>' ./.venv/bin/python manage.py seed_demo
+POSTGRES_DB=sia_homolog DJANGO_DEBUG=True SIA_ENVIRONMENT=development ./.venv/bin/python manage.py seed_formacao --confirmar-banco sia_homolog
+```
+
+As variáveis de ambiente prevalecem sobre o arquivo de ambiente. Nunca versione
+senhas. Pare o túnel:
+
+```bash
+sudo systemctl stop sia-tunnel
+```
+
+Crie o drop-in temporário `/etc/systemd/system/sia-backend.service.d/homolog.conf`:
+
+```ini
+[Service]
+Environment=POSTGRES_DB=sia_homolog
+```
+
+Recarregue as unidades, reinicie o backend e inicie o frontend:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart sia-backend
+sudo systemctl start sia-frontend
+```
+
+Ao terminar, remova o drop-in e restaure o backend:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart sia-backend
+```
+
+Não há reset para `seed_formacao`: para refazer, descarte o banco e crie outro.
