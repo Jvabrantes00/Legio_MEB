@@ -292,6 +292,30 @@ describe("login e logout", () => {
 });
 
 describe("proxy controlado", () => {
+  it("rejeita corpos inválidos de formação antes do backend", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const invalid: [string, string][] = [
+      ["adicionar-palestrante", "{}"],
+      ["adicionar-palestrante", '{"perfil_alpinista_id":1,"nome_externo":"Ana"}'],
+      ["adicionar-palestrante", '{"perfil_alpinista_id":0}'],
+      ["adicionar-palestrante", '{"perfil_alpinista_id":1,"extra":true}'],
+      ["realizar", '{"resultados":[]}'],
+      ["realizar", '{"resultados":[{"palestrante_id":1,"status":"previsto"}]}'],
+      ["realizar", '{"resultados":[{"palestrante_id":1,"status":"ministrou"},{"palestrante_id":1,"status":"nao_ministrou"}]}'],
+    ];
+    for (const [action, body] of invalid) {
+      const response = await proxySiaRequest(mutationRequest(`/api/sia/sessoes-formativas/1/${action}/`, { method: "POST", body }), ["sessoes-formativas", "1", action]);
+      expect(response.status).toBe(400);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("rejeita operações e consultas de formação fora da allowlist", () => {
+    for (const path of [["sessoes-formativas", "1"], ["sessoes-formativas", "..", "cancelar"], ["sessoes-formativas", "1/2", "palestrantes"], ["sessoes-formativas", "0", "palestrantes"], ["sessoes-formativas", "-1", "palestrantes"], ["sessoes-formativas", "x", "palestrantes"], ["sessoes-formativas", "1", "palestrantes", "extra"]]) expect(() => validateProxyPath(path, new URLSearchParams())).toThrow();
+    for (const query of ["", "encontro=0", "encontro=1&encontro=2", "encontro=1&extra=1"]) expect(() => validateProxyPath(["sessoes-formativas"], new URLSearchParams(query))).toThrow();
+    expect(() => validateProxyPath(["sessoes-formativas", "seletor-palestrantes"], new URLSearchParams("search=Ana"))).toThrow();
+    expect(() => validateProxyPath(["sessoes-formativas", "seletor-palestrantes"], new URLSearchParams(`encontro=1&search=${"a".repeat(101)}`))).toThrow();
+    expect(() => validateProxyPath(["sessoes-formativas", "1", "cancelar"], new URLSearchParams(), "DELETE")).toThrow();
+  });
   it("permite somente a raiz explícita do Calendário Institucional", () => {
     expect(() => validateProxyPath(
       ["calendario-institucional", "encontros", "7", "agenda"],

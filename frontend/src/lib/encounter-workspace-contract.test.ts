@@ -61,11 +61,15 @@ describe("contrato do Workspace do Encontro", () => {
       acessar_pre_encontro: true,
       acessar_equipes: false,
       acessar_formacao: false,
+      gerenciar_formacao: false,
       acessar_agenda: true,
       consultar_inscricoes: true,
       configurar_inscricoes: true,
     });
     expect(capabilities.consultar_contato).toBe(false);
+    expect(capabilities.gerenciar_formacao).toBe(false);
+    expect(() => parseEncounterWorkspaceCapabilities({ ...capabilities, gerenciar_formacao: undefined })).toThrow();
+    expect(() => parseEncounterWorkspaceCapabilities({ ...capabilities, gerenciar_formacao: "sim" })).toThrow();
     expect("roles" in capabilities).toBe(false);
   });
 

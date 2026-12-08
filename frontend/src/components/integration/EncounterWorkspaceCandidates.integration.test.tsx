@@ -16,7 +16,7 @@ const mockedFetch = vi.mocked(siaFetch);
 const base = "/encontros/37/workspace/";
 const capabilities = {
   consultar_resumo: true, consultar_encontristas: true, consultar_contato: false,
-  acessar_pre_encontro: false, acessar_equipes: false, acessar_formacao: false,
+  acessar_pre_encontro: false, acessar_equipes: false, acessar_formacao: false, gerenciar_formacao: false,
   acessar_agenda: false, consultar_inscricoes: false, configurar_inscricoes: false,
 };
 const summary = {

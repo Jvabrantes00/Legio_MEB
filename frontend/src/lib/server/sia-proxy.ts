@@ -6,6 +6,7 @@ import { backendApiUrl, getSiaServerConfig } from "./sia-config";
 import { isAllowedPreEncounterRequest } from "./pre-encounter-bff";
 import { isAllowedEncounterWorkspaceRequest } from "./encounter-workspace-bff";
 import { isAllowedEncounterTeamRequest, parseStartWorkBody, parseWorkActionBody } from "./encounter-team/encounter-team-bff";
+import { isAllowedEncounterFormationRequest, parseEncounterFormationBody } from "./encounter-formation/encounter-formation-bff";
 import {
   createPreEncounterMediaResponse,
   preEncounterMediaOperation,
@@ -50,7 +51,8 @@ export function validateProxyPath(
   const teamPath = path[0] === "convites-encontros" || path[0] === "trabalhos-encontros"
     || (path[0] === "alpinistas" && path[1] === "seletor-trabalho")
     || (path[0] === "encontros" && ["modelo-equipes", "preparar-equipes"].includes(path[2] ?? ""));
-  if (teamPath ? !isAllowedEncounterTeamRequest(method, path, searchParams) : !ALLOWED_RESOURCES.has(path[0])) {
+  const formationPath = ["sessoes-formativas", "catalogo-formacao"].includes(path[0]);
+  if (formationPath ? !isAllowedEncounterFormationRequest(method, path, searchParams) : teamPath ? !isAllowedEncounterTeamRequest(method, path, searchParams) : !ALLOWED_RESOURCES.has(path[0])) {
     throw new Error("Caminho de API não permitido.");
   }
   if (
@@ -181,6 +183,16 @@ export async function proxySiaRequest(
   const target = backendApiUrl(path, request.nextUrl.search);
   const canHaveBody = BODY_METHODS.has(request.method);
   let requestBody = canHaveBody ? await request.arrayBuffer() : undefined;
+  if (path[0] === "sessoes-formativas" && canHaveBody) {
+    try {
+      const bodyText = new TextDecoder().decode(requestBody);
+      const action = path.length === 1 ? "criar" : path[2];
+      const value = action === "cancelar" && !bodyText.trim() ? {} : JSON.parse(bodyText);
+      requestBody = new TextEncoder().encode(JSON.stringify(parseEncounterFormationBody(value, action))).buffer;
+    } catch {
+      return NextResponse.json({ detail: "Corpo inválido." }, { status: 400, headers: { "Cache-Control": "private, no-store" } });
+    }
+  }
   if (path[0] === "trabalhos-encontros") {
     try {
       const bodyText = new TextDecoder().decode(requestBody);
@@ -195,7 +207,7 @@ export async function proxySiaRequest(
   try {
     const result = await authenticatedDjangoRequest(request, (access) => {
       const headers = forwardedHeaders(request, access);
-      if (path[0] === "trabalhos-encontros") headers.set("Content-Type", "application/json");
+      if (path[0] === "trabalhos-encontros" || (path[0] === "sessoes-formativas" && canHaveBody)) headers.set("Content-Type", "application/json");
       const init: RequestInit = {
         method: request.method,
         headers,

@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({
   id: "37",
   equipes: { modelo_equipes: "CANONICO", quantidade_equipes: 0 } as { modelo_equipes: "CANONICO" | "LEGADO"; quantidade_equipes: number } | null,
   resumoErro: null as string | null,
+  context: { tipo: "ESCALADA", lifecycle: "em_andamento" } as { tipo: string; lifecycle: string } | null,
   session: null as null | {
     id: number;
     username: string;
@@ -25,6 +26,7 @@ const state = vi.hoisted(() => ({
     acessar_pre_encontro: true,
     acessar_equipes: false,
     acessar_formacao: false,
+    gerenciar_formacao: false,
     acessar_agenda: true,
     consultar_inscricoes: false,
     configurar_inscricoes: false,
@@ -46,10 +48,10 @@ vi.mock("../../../../components/EncounterWorkspace", () => ({
     renderEncontristas, renderTeam,
   }: {
     renderEncontristas?: (capabilities: typeof state.capabilities) => ReactNode;
-    renderTeam?: (capabilities: typeof state.capabilities, equipes: typeof state.equipes, erro: string | null) => ReactNode;
+    renderTeam?: (capabilities: typeof state.capabilities, equipes: typeof state.equipes, erro: string | null, context: typeof state.context) => ReactNode;
   }) => (
     <div data-testid="workspace">
-      {state.capabilities.acessar_equipes ? renderTeam?.(state.capabilities, state.equipes, state.resumoErro) : null}
+      {state.capabilities.acessar_equipes || state.capabilities.acessar_formacao ? renderTeam?.(state.capabilities, state.equipes, state.resumoErro, state.context) : null}
       {state.capabilities.consultar_encontristas
         ? renderEncontristas?.(state.capabilities)
         : null}
@@ -72,6 +74,11 @@ vi.mock("../../../../components/EncounterCandidatesPanel", () => ({
 vi.mock("../../../../components/EncounterRegistrationConfigCard", () => ({
   EncounterRegistrationConfigCard: () => <div data-testid="registration-config">Configuração</div>,
 }));
+vi.mock("../../../../components/encounter-formation/EncounterFormationSection", () => ({
+  EncounterFormationSection: ({ encontroId, gerenciar, context }: { encontroId: number; gerenciar: boolean; context: typeof state.context }) => (
+    <div data-testid="formation-section">{encontroId}:{String(gerenciar)}:{context ? `${context.tipo}:${context.lifecycle}` : "sem contexto"}</div>
+  ),
+}));
 vi.mock("../../../../components/PreEncounterCheckin", () => ({
   PreEncounterCheckin: () => <div>Pré-Encontro</div>,
 }));
@@ -93,7 +100,10 @@ describe("integração de Encontristas no Workspace", () => {
     state.id = "37";
     state.equipes = { modelo_equipes: "CANONICO", quantidade_equipes: 0 };
     state.resumoErro = null;
+    state.context = { tipo: "ESCALADA", lifecycle: "em_andamento" };
     state.capabilities.acessar_equipes = false;
+    state.capabilities.acessar_formacao = false;
+    state.capabilities.gerenciar_formacao = false;
     mockedFetch.mockReset();
     mockedFetch.mockResolvedValue(json({}));
     state.session = {
@@ -109,6 +119,39 @@ describe("integração de Encontristas no Workspace", () => {
   });
 
   afterEach(() => cleanup());
+
+  it.each([["resumida", "Comunicação"], ["gerenciada", "Fichas"]])("monta formação sem equipes na variante %s e repassa contexto e permissão", async (_variant, role) => {
+    state.session = { id: 3, username: "teste", roles: [role], superuser: false };
+    state.equipes = null;
+    state.capabilities.acessar_formacao = true;
+    state.capabilities.gerenciar_formacao = true;
+    const view = render(<DetalhesEncontro />);
+    expect((await screen.findByTestId("formation-section")).textContent).toBe("37:true:ESCALADA:em_andamento");
+    expect(screen.queryByText("Carregando resumo de equipes...")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Visão de equipes" })).toBeNull();
+    state.capabilities.gerenciar_formacao = false;
+    state.context = null;
+    view.rerender(<DetalhesEncontro />);
+    expect(screen.getByTestId("formation-section").textContent).toBe("37:false:sem contexto");
+    state.capabilities.acessar_formacao = false;
+    state.capabilities.acessar_equipes = true;
+    view.rerender(<DetalhesEncontro />);
+    expect(screen.queryByTestId("formation-section")).toBeNull();
+  });
+
+  it("mantém formação visível nas duas visões gerenciadas de equipes", async () => {
+    state.session = { id: 2, username: "fichas", roles: ["Fichas"], superuser: false };
+    state.equipes = { modelo_equipes: "LEGADO", quantidade_equipes: 0 };
+    state.capabilities.acessar_equipes = true;
+    state.capabilities.acessar_formacao = true;
+    render(<DetalhesEncontro />);
+    expect(await screen.findByTestId("formation-section")).toBeTruthy();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Visão canônica" }));
+    expect(screen.getByTestId("formation-section").closest("[hidden]")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Matriz legada" }));
+    expect(screen.getByTestId("formation-section").closest("[hidden]")).toBeNull();
+  });
 
   it("oferece a projeção summary para Comunicação sem operações legadas", async () => {
     render(<DetalhesEncontro />);

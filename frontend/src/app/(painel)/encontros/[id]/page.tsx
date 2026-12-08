@@ -10,6 +10,7 @@ import { ConfirmedAlpinistasTable } from "../../../../components/ConfirmedAlpini
 import { EncounterCandidatesPanel } from "../../../../components/EncounterCandidatesPanel";
 import { EncounterTeamPanel } from "../../../../components/encounter-team/EncounterTeamPanel";
 import { EncounterTeamSetup } from "../../../../components/encounter-team/EncounterTeamSetup";
+import { EncounterFormationSection } from "../../../../components/encounter-formation/EncounterFormationSection";
 import { PreEncounterCheckin } from "../../../../components/PreEncounterCheckin";
 import { EncounterRegistrationConfigCard } from "../../../../components/EncounterRegistrationConfigCard";
 import {
@@ -95,8 +96,11 @@ function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onRelo
             renderPreEncounter={() => (
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
-            renderTeam={(capabilities, equipes, resumoErro) => (
-                <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />
+            renderTeam={(capabilities, equipes, resumoErro, context) => (
+                <>
+                    {capabilities.acessar_equipes && <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />}
+                    {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
+                </>
             )}
         />
     );
@@ -394,9 +398,9 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
             renderPreEncounter={() => (
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
-            renderTeam={(capabilities, equipes, resumoErro) => (
+            renderTeam={(capabilities, equipes, resumoErro, context) => (
                 <>
-                    {(() => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return <>
+                    {capabilities.acessar_equipes && (() => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return <>
                     <div role="group" aria-label="Visão de equipes" className="flex flex-wrap gap-2 mb-4">
                         <button type="button" aria-pressed={visaoEfetiva === "legada"} onClick={() => setVisaoEquipe({ encontroId, visao: "legada" })} className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 ${visaoEfetiva === "legada" ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>Matriz legada</button>
                         <button type="button" aria-pressed={visaoEfetiva === "canonica"} onClick={() => setVisaoEquipe({ encontroId, visao: "canonica" })} className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 ${visaoEfetiva === "canonica" ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>Visão canônica</button>
@@ -572,6 +576,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                 </div>
                     </div>
                     </>; })()}
+                    {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
                 </>
             )}
             renderEncontristas={(workspaceCapabilities) => (

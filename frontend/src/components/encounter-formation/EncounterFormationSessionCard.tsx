@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { siaFetch } from "../../lib/sia-api";
+import { readApiError } from "../../lib/form-api-error";
+import { parseFormationSelector, type FormationSession, type FormationTheme, type FormationSelector } from "../../lib/encounter-formation/encounter-formation-contract";
+
+const buttonStyle = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50";
+const fieldStyle = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600";
+const sessionLabels = { planejada: "Planejada", realizada: "Realizada", cancelada: "Cancelada" };
+const speakerLabels = { previsto: "Previsto", ministrou: "Ministrou", nao_ministrou: "Não ministrou" };
+
+export function EncounterFormationSessionCard({ session, themes, encontroId, tipo, canPlan, canRealize, busy, action }: { session: FormationSession; themes: FormationTheme[]; encontroId: number; tipo: string | null; canPlan: boolean; canRealize: boolean; busy: boolean; action: (path: string, method: string, body: unknown, inDialog?: boolean) => Promise<string | null> }) {
+  const [theme, setTheme] = useState(session.tema_codigo);
+  const [search, setSearch] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
+  const [external, setExternal] = useState("");
+  const [results, setResults] = useState<FormationSelector["results"]>([]);
+  const [page, setPage] = useState(1);
+  const [more, setMore] = useState(false);
+  const [error, setError] = useState("");
+  const [dialog, setDialog] = useState<"cancelar" | "realizar" | null>(null);
+  const [dialogError, setDialogError] = useState("");
+  const [outcomes, setOutcomes] = useState<Record<number, string>>({});
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const base = `/sessoes-formativas/${session.id}/`;
+  const planned = session.status === "planejada";
+  useEffect(() => { if (dialog) dialogRef.current?.showModal(); }, [dialog]);
+  async function lookup(nextPage: number, term: string) {
+    setError("");
+    if (nextPage === 1) { setSubmittedSearch(term); setResults([]); setMore(false); setPage(1); }
+    try {
+      const params = new URLSearchParams({ encontro: String(encontroId), search: term, page: String(nextPage) });
+      const response = await siaFetch(`/sessoes-formativas/seletor-palestrantes/?${params}`);
+      if (!response.ok) throw new Error(await readApiError(response, "Não foi possível buscar palestrantes."));
+      const data = parseFormationSelector(await response.json());
+      setResults((previous) => nextPage === 1 ? data.results : [...previous, ...data.results]); setPage(nextPage); setMore(!!data.next);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "Não foi possível buscar palestrantes."); }
+  }
+  async function confirm() {
+    const body = dialog === "cancelar" ? {} : { resultados: session.palestrantes.map((speaker) => ({ palestrante_id: speaker.id, status: outcomes[speaker.id] })) };
+    setDialogError("");
+    const message = await action(`${base}${dialog}/`, "POST", body, true);
+    if (message) setDialogError(message);
+    else { dialogRef.current?.close(); setDialog(null); }
+  }
+  return <article className="space-y-3 rounded-xl border border-slate-200 p-4">
+    <h3 className="text-lg font-bold text-slate-900">{session.titulo_snapshot}</h3><p className="text-sm text-slate-600">Estado: {sessionLabels[session.status]}</p>
+    <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">{session.palestrantes.map((speaker) => <li className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm text-slate-700" key={speaker.id}>{speaker.nome_alpinista || speaker.nome_externo} — {speakerLabels[speaker.status]} {planned && canPlan && <button className={buttonStyle} type="button" disabled={busy} onClick={() => void action(`${base}remover-palestrante/`, "POST", { palestrante_id: speaker.id })}>Remover palestrante</button>}</li>)}</ul>
+    {!session.palestrantes.length && <p>Nenhum palestrante.</p>}
+    {planned && (canPlan || canRealize) && <>
+      {canPlan && <><div className="flex flex-wrap items-center gap-2"><label className="text-sm font-semibold">Alterar tema <select className={fieldStyle} value={theme} onChange={(e) => setTheme(e.target.value)}>{themes.map((item) => <option key={item.tema_codigo} value={item.tema_codigo}>{item.titulo}</option>)}</select></label><button className={buttonStyle} type="button" disabled={busy || !theme} onClick={() => void action(`${base}alterar-tema/`, "PATCH", { tema_codigo: theme })}>Alterar tema</button></div>
+        <div className="space-y-2"><label className="text-sm font-semibold">Buscar Alpinista <input className={fieldStyle} value={search} maxLength={100} onChange={(e) => setSearch(e.target.value)} /></label> <button className={buttonStyle} type="button" disabled={busy} onClick={() => void lookup(1, search.trim())}>Buscar</button>{error && <p role="alert" className="text-red-700">{error}</p>}<ul className="divide-y divide-slate-200">{results.map((person) => <li className="flex items-center justify-between gap-2 py-2" key={person.perfil_alpinista_id}>{person.nome} <button className={buttonStyle} type="button" disabled={busy} onClick={() => void action(`${base}adicionar-palestrante/`, "POST", { perfil_alpinista_id: person.perfil_alpinista_id })}>Adicionar</button></li>)}</ul>{more && <button className={buttonStyle} type="button" onClick={() => void lookup(page + 1, submittedSearch)}>Mais resultados</button>}</div>
+        {tipo !== "AVC" && <div className="flex flex-wrap items-center gap-2"><label className="text-sm font-semibold">Nome externo <input className={fieldStyle} value={external} maxLength={255} onChange={(e) => setExternal(e.target.value)} /></label><button className={buttonStyle} type="button" disabled={busy || !external.trim()} onClick={() => void action(`${base}adicionar-palestrante/`, "POST", { nome_externo: external.trim() })}>Adicionar externo</button></div>}
+        <button className={buttonStyle} type="button" disabled={busy} onClick={() => { setDialogError(""); setDialog("cancelar"); }}>Cancelar sessão</button></>}
+      {canRealize && <button className={buttonStyle} type="button" disabled={busy} onClick={() => { setDialogError(""); setDialog("realizar"); }}>Registrar realização</button>}
+    </>}
+    {planned && !canPlan && <p>Planejamento e palestrantes indisponíveis nesta etapa.</p>}
+    {planned && !canRealize && <p>Realização indisponível nesta etapa.</p>}
+    {dialog && <dialog className="w-full max-w-lg space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl backdrop:bg-slate-950/60" ref={dialogRef} onCancel={() => setDialog(null)} aria-labelledby={`formation-dialog-${session.id}`}><h4 className="text-lg font-bold text-slate-900" id={`formation-dialog-${session.id}`}>{dialog === "cancelar" ? "Confirmar cancelamento" : "Confirmar realização"}</h4>{dialogError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">{dialogError}</p>}{dialog === "realizar" && session.palestrantes.map((speaker) => <label className="flex flex-wrap items-center gap-2 text-sm font-semibold" key={speaker.id}>{speaker.nome_alpinista || speaker.nome_externo}<select className={fieldStyle} value={outcomes[speaker.id] ?? ""} onChange={(e) => setOutcomes({ ...outcomes, [speaker.id]: e.target.value })}><option value="">Selecione o resultado</option><option value="ministrou">Ministrou</option><option value="nao_ministrou">Não ministrou</option></select></label>)}<div className="flex flex-wrap gap-2"><button className={buttonStyle} type="button" onClick={() => { dialogRef.current?.close(); setDialog(null); }}>Voltar</button><button className={buttonStyle} type="button" disabled={busy || (dialog === "realizar" && (!session.palestrantes.length || session.palestrantes.some((speaker) => !outcomes[speaker.id])))} onClick={() => void confirm()}>Confirmar</button></div></dialog>}
+  </article>;
+}

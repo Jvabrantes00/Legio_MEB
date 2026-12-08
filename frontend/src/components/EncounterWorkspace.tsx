@@ -35,7 +35,7 @@ type EncounterWorkspaceProps = {
   onTabChange: (tab: EncounterWorkspaceTab) => void;
   renderEncontristas?: (capabilities: EncounterWorkspaceCapabilities) => ReactNode;
   renderPreEncounter?: () => ReactNode;
-  renderTeam?: (capabilities: EncounterWorkspaceCapabilities, equipes: EncounterWorkspaceSummary["equipes"] | null, resumoErro: string | null) => ReactNode;
+  renderTeam?: (capabilities: EncounterWorkspaceCapabilities, equipes: EncounterWorkspaceSummary["equipes"] | null, resumoErro: string | null, context: { tipo: string; lifecycle: string } | null) => ReactNode;
 };
 
 type WorkspaceTabDefinition = {
@@ -264,8 +264,8 @@ export function EncounterWorkspace({
       capabilities.acessar_pre_encontro && renderPreEncounter
         ? { id: "pre-encontro", label: "Pré-Encontro", icon: ShieldCheck }
         : null,
-      capabilities.acessar_equipes && renderTeam
-        ? { id: "equipe", label: "Equipe", icon: Briefcase }
+      (capabilities.acessar_equipes || capabilities.acessar_formacao) && renderTeam
+        ? { id: "equipe", label: capabilities.acessar_formacao ? "Equipe e Formação" : "Equipe", icon: Briefcase }
         : null,
     ].filter((tab): tab is WorkspaceTabDefinition => tab !== null);
   }, [capabilities, renderEncontristas, renderPreEncounter, renderTeam]);
@@ -344,7 +344,7 @@ export function EncounterWorkspace({
               : <p className="rounded-xl border bg-white p-6 text-slate-500">Visão geral indisponível.</p>
         ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
-            : activeTab === "equipe" && capabilities.acessar_equipes ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError)
+            : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
               : null}
       </main>
     </div>

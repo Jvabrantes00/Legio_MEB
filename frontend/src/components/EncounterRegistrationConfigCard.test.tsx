@@ -19,6 +19,7 @@ const capabilities = {
   acessar_pre_encontro: true,
   acessar_equipes: true,
   acessar_formacao: true,
+  gerenciar_formacao: true,
   acessar_agenda: true,
   consultar_inscricoes: true,
   configurar_inscricoes: true,
