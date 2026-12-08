@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterFormationSessionCard } from "./EncounterFormationSessionCard";
@@ -76,5 +76,47 @@ describe("cartão de sessão formativa", () => {
     await user.click(screen.getByRole("button", { name: "Buscar" }));
     expect(new URLSearchParams(String(fetchMock.mock.calls[2][0]).split("?")[1]).get("search")).toBe("Outro");
     expect(screen.queryByText("Anita")).toBeNull();
+  });
+  it("fecha a lista, limpa erro, preserva o texto e permite nova busca", async () => {
+    vi.mocked(siaFetch).mockImplementation(async (path) => new URLSearchParams(String(path).split("?")[1]).get("page") === "2"
+      ? Response.json({ detail: "Erro na busca" }, { status: 400 })
+      : Response.json({ count: 2, next: "?page=2", previous: null, results: [{ perfil_alpinista_id: 5, nome: "Anita" }] }));
+    render(<EncounterFormationSessionCard session={session} themes={[]} encontroId={2} tipo="ESCALADA" canPlan canRealize={false} busy={false} action={vi.fn()} />);
+    const user = userEvent.setup();
+    const field = screen.getByLabelText("Buscar Alpinista") as HTMLInputElement;
+    await user.type(field, "Anita");
+    await user.click(screen.getByRole("button", { name: "Buscar" }));
+    await user.click(await screen.findByRole("button", { name: "Mais resultados" }));
+    await screen.findByRole("alert");
+    await user.click(screen.getByRole("button", { name: "Fechar lista" }));
+    expect(screen.queryByText("Anita")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Mais resultados" })).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(field.value).toBe("Anita");
+    expect(document.activeElement).toBe(field);
+    await user.click(screen.getByRole("button", { name: "Buscar" }));
+    expect(await screen.findByText("Anita")).toBeTruthy();
+  });
+  it.each(["fechamento", "nova busca"])("ignora resposta atrasada após %s", async (operation) => {
+    let release: ((response: Response) => void) | undefined;
+    vi.mocked(siaFetch).mockImplementation(async (path) => {
+      const params = new URLSearchParams(String(path).split("?")[1]);
+      if (params.get("page") === "2") return new Promise<Response>((resolve) => { release = resolve; });
+      return Response.json({ count: 2, next: "?page=2", previous: null, results: [{ perfil_alpinista_id: 5, nome: params.get("search") === "Nova" ? "Nova pessoa" : "Primeira pessoa" }] });
+    });
+    render(<EncounterFormationSessionCard session={session} themes={[]} encontroId={2} tipo="ESCALADA" canPlan canRealize={false} busy={false} action={vi.fn()} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Buscar" }));
+    await user.click(await screen.findByRole("button", { name: "Mais resultados" }));
+    if (operation === "fechamento") await user.click(screen.getByRole("button", { name: "Fechar lista" }));
+    else {
+      await user.type(screen.getByLabelText("Buscar Alpinista"), "Nova");
+      await user.click(screen.getByRole("button", { name: "Buscar" }));
+      await screen.findByText("Nova pessoa");
+    }
+    await act(async () => { release?.(Response.json({ count: 2, next: "?page=3", previous: null, results: [{ perfil_alpinista_id: 6, nome: "Resposta antiga" }] })); });
+    expect(screen.queryByText("Resposta antiga")).toBeNull();
+    if (operation === "fechamento") expect(screen.queryByRole("button", { name: "Mais resultados" })).toBeNull();
+    else expect(screen.getByText("Nova pessoa")).toBeTruthy();
   });
 });

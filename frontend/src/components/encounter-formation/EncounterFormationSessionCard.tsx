@@ -23,10 +23,13 @@ export function EncounterFormationSessionCard({ session, themes, encontroId, tip
   const [dialogError, setDialogError] = useState("");
   const [outcomes, setOutcomes] = useState<Record<number, string>>({});
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const searchGeneration = useRef(0);
   const base = `/sessoes-formativas/${session.id}/`;
   const planned = session.status === "planejada";
   useEffect(() => { if (dialog) dialogRef.current?.showModal(); }, [dialog]);
   async function lookup(nextPage: number, term: string) {
+    const generation = nextPage === 1 ? ++searchGeneration.current : searchGeneration.current;
     setError("");
     if (nextPage === 1) { setSubmittedSearch(term); setResults([]); setMore(false); setPage(1); }
     try {
@@ -34,8 +37,9 @@ export function EncounterFormationSessionCard({ session, themes, encontroId, tip
       const response = await siaFetch(`/sessoes-formativas/seletor-palestrantes/?${params}`);
       if (!response.ok) throw new Error(await readApiError(response, "Não foi possível buscar palestrantes."));
       const data = parseFormationSelector(await response.json());
+      if (generation !== searchGeneration.current) return;
       setResults((previous) => nextPage === 1 ? data.results : [...previous, ...data.results]); setPage(nextPage); setMore(!!data.next);
-    } catch (caught) { setError(caught instanceof Error ? caught.message : "Não foi possível buscar palestrantes."); }
+    } catch (caught) { if (generation === searchGeneration.current) setError(caught instanceof Error ? caught.message : "Não foi possível buscar palestrantes."); }
   }
   async function confirm() {
     const body = dialog === "cancelar" ? {} : { resultados: session.palestrantes.map((speaker) => ({ palestrante_id: speaker.id, status: outcomes[speaker.id] })) };
@@ -50,7 +54,7 @@ export function EncounterFormationSessionCard({ session, themes, encontroId, tip
     {!session.palestrantes.length && <p>Nenhum palestrante.</p>}
     {planned && (canPlan || canRealize) && <>
       {canPlan && <><div className="flex flex-wrap items-center gap-2"><label className="text-sm font-semibold">Alterar tema <select className={fieldStyle} value={theme} onChange={(e) => setTheme(e.target.value)}>{themes.map((item) => <option key={item.tema_codigo} value={item.tema_codigo}>{item.titulo}</option>)}</select></label><button className={buttonStyle} type="button" disabled={busy || !theme} onClick={() => void action(`${base}alterar-tema/`, "PATCH", { tema_codigo: theme })}>Alterar tema</button></div>
-        <div className="space-y-2"><label className="text-sm font-semibold">Buscar Alpinista <input className={fieldStyle} value={search} maxLength={100} onChange={(e) => setSearch(e.target.value)} /></label> <button className={buttonStyle} type="button" disabled={busy} onClick={() => void lookup(1, search.trim())}>Buscar</button>{error && <p role="alert" className="text-red-700">{error}</p>}<ul className="divide-y divide-slate-200">{results.map((person) => <li className="flex items-center justify-between gap-2 py-2" key={person.perfil_alpinista_id}>{person.nome} <button className={buttonStyle} type="button" disabled={busy} onClick={() => void action(`${base}adicionar-palestrante/`, "POST", { perfil_alpinista_id: person.perfil_alpinista_id })}>Adicionar</button></li>)}</ul>{more && <button className={buttonStyle} type="button" onClick={() => void lookup(page + 1, submittedSearch)}>Mais resultados</button>}</div>
+        <div className="space-y-2"><label className="text-sm font-semibold">Buscar Alpinista <input ref={searchRef} className={fieldStyle} value={search} maxLength={100} onChange={(e) => setSearch(e.target.value)} /></label> <button className={buttonStyle} type="button" disabled={busy} onClick={() => void lookup(1, search.trim())}>Buscar</button>{error && <p role="alert" className="text-red-700">{error}</p>}<ul className="divide-y divide-slate-200">{results.map((person) => <li className="flex items-center justify-between gap-2 py-2" key={person.perfil_alpinista_id}>{person.nome} <button className={buttonStyle} type="button" disabled={busy} onClick={() => void action(`${base}adicionar-palestrante/`, "POST", { perfil_alpinista_id: person.perfil_alpinista_id })}>Adicionar</button></li>)}</ul>{more && <button className={buttonStyle} type="button" onClick={() => void lookup(page + 1, submittedSearch)}>Mais resultados</button>}{results.length > 0 && <button className={buttonStyle} type="button" onClick={() => { searchGeneration.current += 1; setResults([]); setMore(false); setError(""); searchRef.current?.focus(); }}>Fechar lista</button>}</div>
         {tipo !== "AVC" && <div className="flex flex-wrap items-center gap-2"><label className="text-sm font-semibold">Nome externo <input className={fieldStyle} value={external} maxLength={255} onChange={(e) => setExternal(e.target.value)} /></label><button className={buttonStyle} type="button" disabled={busy || !external.trim()} onClick={() => void action(`${base}adicionar-palestrante/`, "POST", { nome_externo: external.trim() })}>Adicionar externo</button></div>}
         <button className={buttonStyle} type="button" disabled={busy} onClick={() => { setDialogError(""); setDialog("cancelar"); }}>Cancelar sessão</button></>}
       {canRealize && <button className={buttonStyle} type="button" disabled={busy} onClick={() => { setDialogError(""); setDialog("realizar"); }}>Registrar realização</button>}

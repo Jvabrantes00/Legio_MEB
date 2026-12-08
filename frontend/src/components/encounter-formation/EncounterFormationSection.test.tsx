@@ -25,6 +25,20 @@ describe("seção de formação", () => {
     expect(await screen.findByText(/Consulta disponível/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Planejar sessão" })).toBeNull();
   });
+  it.each([false, true])("oculta sessões canceladas (somente canceladas: %s)", async (onlyCancelled) => {
+    fetchMock.mockImplementation(async (path) => Response.json(String(path).includes("catalogo") ? [] : [
+      { ...session, id: 2, titulo_snapshot: "Sessão cancelada", status: "cancelada" },
+      ...(onlyCancelled ? [] : [session, { ...session, id: 3, titulo_snapshot: "Sessão realizada", status: "realizada" }]),
+    ]));
+    render(<EncounterFormationSection encontroId={2} gerenciar context={{ tipo: "ESCALADA", lifecycle: "agendado" }} />);
+    if (onlyCancelled) expect(await screen.findByText("Nenhuma sessão formativa cadastrada.")).toBeTruthy();
+    else {
+      expect(await screen.findByText("Estado: Planejada")).toBeTruthy();
+      expect(screen.getByText("Estado: Realizada")).toBeTruthy();
+    }
+    expect(screen.queryByText("Sessão cancelada")).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("operações da formação", () => {
@@ -118,5 +132,32 @@ describe("operações da formação", () => {
     await waitFor(() => expect(screen.queryByText("Atualizando formação...")).toBeNull());
     expect(screen.getByLabelText("Buscar Alpinista")).toBe(search);
     expect(document.activeElement).toBe(search);
+  });
+  it.each([true, false])("cancelamento com sucesso %s preserva foco e diálogo conforme resultado", async (success) => {
+    let cancelled = false;
+    fetchMock.mockImplementation(async (path, init) => {
+      if (init?.method === "POST") {
+        if (!success) return Response.json({ detail: "Cancelamento negado" }, { status: 400 });
+        cancelled = true;
+        return Response.json({});
+      }
+      return Response.json(String(path).includes("catalogo-formacao") ? [theme] : [{ ...session, status: cancelled ? "cancelada" : "planejada" }]);
+    });
+    render(<EncounterFormationSection encontroId={2} gerenciar context={{ tipo: "ESCALADA", lifecycle: "agendado" }} />);
+    await screen.findByText("Estado: Planejada");
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Cancelar sessão" }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Confirmar" }));
+    if (success) {
+      await screen.findByText("Nenhuma sessão formativa cadastrada.");
+      expect(screen.queryByText("Estado: Planejada")).toBeNull();
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Formação" }));
+    } else {
+      const alert = await screen.findByRole("alert");
+      expect(alert.textContent).toBe("Cancelamento negado");
+      expect(screen.getByRole("dialog").contains(alert)).toBe(true);
+      expect(screen.getByText("Estado: Planejada")).toBeTruthy();
+    }
   });
 });
