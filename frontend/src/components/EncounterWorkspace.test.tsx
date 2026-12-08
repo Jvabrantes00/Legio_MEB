@@ -126,6 +126,31 @@ describe("Workspace canônico do Encontro", () => {
   });
   afterEach(() => cleanup());
 
+  it("mostra o contexto mínimo para Formação sem consultar resumo ou criar abas", async () => {
+    const formacao = Object.fromEntries(Object.keys(capabilities).map((key) => [key, key === "acessar_formacao"]));
+    mockedFetch.mockImplementation((path) => {
+      if (path === "/encontros/37/workspace/capabilities/") return Promise.resolve(json(formacao));
+      if (path === "/encontros/37/workspace/contexto/") return Promise.resolve(json({ encontro: { id: 37, nome: "Escalada Serra Azul", tipo: "ESCALADA" }, lifecycle: "ADIADO" }));
+      return Promise.reject(new Error(`Path inesperado: ${String(path)}`));
+    });
+    render(<WorkspaceHarness />);
+    expect(await screen.findByRole("heading", { name: "Escalada Serra Azul" })).toBeTruthy();
+    expect(screen.getByText("ESCALADA · adiado")).toBeTruthy();
+    expect(screen.queryByRole("tab")).toBeNull();
+    expect(screen.getByRole("status").textContent).toContain("Nenhuma área disponível para o seu papel neste Encontro.");
+    expect(mockedFetch.mock.calls.some(([path]) => path === "/encontros/37/workspace/")).toBe(false);
+  });
+
+  it("permite tentar novamente quando o contexto falha", async () => {
+    const formacao = Object.fromEntries(Object.keys(capabilities).map((key) => [key, key === "acessar_formacao"]));
+    mockedFetch.mockResolvedValueOnce(json(formacao)).mockResolvedValueOnce(json({}, 500))
+      .mockResolvedValueOnce(json({ encontro: { id: 37, nome: "Encontro recuperado", tipo: "ESCALADA" }, lifecycle: "ADIADO" }));
+    render(<WorkspaceHarness />);
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Tentar novamente" }));
+    expect(await screen.findByRole("heading", { name: "Encontro recuperado" })).toBeTruthy();
+  });
+
   it("exibe somente as quatro abas aprovadas e mantém o Calendário no topo", async () => {
     arrange();
     render(<WorkspaceHarness />);
@@ -140,6 +165,7 @@ describe("Workspace canônico do Encontro", () => {
     expect(screen.queryByRole("tab", { name: "Formação" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Calendário" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Formação" })).toBeNull();
+    expect(mockedFetch.mock.calls.some(([path]) => path === "/encontros/37/workspace/contexto/")).toBe(false);
     expect(screen.getByRole("tab", { name: "Equipe" })).toBeTruthy();
     const calendar = screen.getByTestId("calendar-top");
     const tabs = screen.getByTestId("workspace-tabs-scroll");

@@ -37,7 +37,15 @@ describe("capacidades visuais alinhadas às permissões backend", () => {
     expect(canViewInstitutionalCalendar(current)).toBe(true);
   });
 
-  it.each(["MME", "Formação", "Eventos", "Secretaria", "Ação Social", "Liturgia"])(
+  it("Formação vê Encontros sem gestão ou dashboard", () => {
+    const current = session("Formação");
+    expect(canViewEncontros(current)).toBe(true);
+    expect(canManageEncontros(current)).toBe(false);
+    expect(canViewFullEncontro(current)).toBe(false);
+    expect(canViewDashboard(current)).toBe(false);
+  });
+
+  it.each(["MME", "Eventos", "Secretaria", "Ação Social", "Liturgia"])(
     "%s lê resumo de Alpinista sem escrita ou Encontro", (role) => {
       const current = session(role);
       expect(canViewAlpinistas(current)).toBe(true);

@@ -13,8 +13,10 @@ import {
 
 import {
   parseEncounterWorkspaceCapabilities,
+  parseEncounterWorkspaceContext,
   parseEncounterWorkspaceSummary,
   type EncounterWorkspaceCapabilities,
+  type EncounterWorkspaceContext,
   type EncounterWorkspaceSummary,
 } from "../lib/encounter-workspace-contract";
 import { errorMessage, readApiError } from "../lib/form-api-error";
@@ -174,6 +176,8 @@ export function EncounterWorkspace({
 }: EncounterWorkspaceProps) {
   const [capabilities, setCapabilities] = useState<EncounterWorkspaceCapabilities | null>(null);
   const [summary, setSummary] = useState<EncounterWorkspaceSummary | null>(null);
+  const [context, setContext] = useState<EncounterWorkspaceContext | null>(null);
+  const [contextError, setContextError] = useState<string | null>(null);
   const [capabilitiesLoading, setCapabilitiesLoading] = useState(true);
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [capabilitiesError, setCapabilitiesError] = useState<string | null>(null);
@@ -197,6 +201,21 @@ export function EncounterWorkspace({
     }
   }, [encontroId]);
 
+  const loadContext = useCallback(async (signal?: AbortSignal) => {
+    setContextError(null);
+    try {
+      const response = await siaFetch(`/encontros/${encontroId}/workspace/contexto/`, { signal });
+      if (!response.ok) throw new Error(await responseError(response, "Não foi possível carregar o contexto do Encontro."));
+      const body = parseEncounterWorkspaceContext(await response.json());
+      if (!signal?.aborted) setContext(body);
+    } catch (caught: unknown) {
+      if (!signal?.aborted) {
+        setContext(null);
+        setContextError(errorMessage(caught, "Não foi possível carregar o contexto do Encontro."));
+      }
+    }
+  }, [encontroId]);
+
   const loadWorkspace = useCallback(async (signal?: AbortSignal) => {
     setCapabilitiesLoading(true);
     setCapabilitiesError(null);
@@ -206,10 +225,13 @@ export function EncounterWorkspace({
       const parsed = parseEncounterWorkspaceCapabilities(await response.json());
       if (signal?.aborted) return;
       setCapabilities(parsed);
+      setContext(null);
+      setContextError(null);
       if (parsed.consultar_resumo) await loadSummary(signal);
       else {
         setSummary(null);
         setSummaryLoading(false);
+        if (parsed.acessar_formacao) await loadContext(signal);
       }
     } catch (caught: unknown) {
       if (!signal?.aborted) {
@@ -219,7 +241,7 @@ export function EncounterWorkspace({
     } finally {
       if (!signal?.aborted) setCapabilitiesLoading(false);
     }
-  }, [encontroId, loadSummary]);
+  }, [encontroId, loadSummary, loadContext]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -273,8 +295,8 @@ export function EncounterWorkspace({
         </Link>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Workspace do Encontro</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">{summary?.encontro.nome || "Encontro"}</h1>
-          {summary ? <p className="mt-1 text-sm text-slate-500">{summary.encontro.tipo} · {lifecycleLabel(summary.lifecycle)}</p> : null}
+          <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">{(summary ?? context)?.encontro.nome || "Encontro"}</h1>
+          {summary ?? context ? <p className="mt-1 text-sm text-slate-500">{(summary ?? context)!.encontro.tipo} · {lifecycleLabel((summary ?? context)!.lifecycle)}</p> : null}
         </div>
       </header>
 
@@ -305,7 +327,13 @@ export function EncounterWorkspace({
       ) : null}
 
       <main>
-        {activeTab === "visao-geral" ? (
+        {contextError ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700" role="alert">
+            <p>{contextError}</p>
+            <button type="button" onClick={() => void loadContext()} className="mt-2 font-semibold underline">Tentar novamente</button>
+          </div>
+        ) : null}
+        {!tabs.length ? <p className="rounded-xl border bg-white p-6 text-slate-500" role="status">Nenhuma área disponível para o seu papel neste Encontro.</p> : activeTab === "visao-geral" ? (
           summaryLoading ? <p className="rounded-xl border bg-white p-6 text-slate-500" role="status">Carregando Visão geral...</p>
             : summaryError ? (
               <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700" role="alert">

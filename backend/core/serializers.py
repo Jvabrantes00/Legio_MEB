@@ -192,6 +192,17 @@ class WorkspaceAlertaSerializer(serializers.Serializer):
     mensagem = serializers.CharField(read_only=True)
 
 
+class WorkspaceEncontroContextoSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    nome = serializers.CharField(read_only=True)
+    tipo = serializers.CharField(read_only=True)
+
+
+class EncontroWorkspaceContextoSerializer(serializers.Serializer):
+    encontro = WorkspaceEncontroContextoSerializer(read_only=True)
+    lifecycle = serializers.CharField(read_only=True)
+
+
 class EncontroWorkspaceSummarySerializer(serializers.Serializer):
     encontro = WorkspaceEncontroSerializer(read_only=True)
     lifecycle = serializers.CharField(read_only=True)

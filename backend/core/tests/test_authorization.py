@@ -697,7 +697,7 @@ class AdministrativeRoleMatrixTests(SiaAuthorizationTestCase):
                 self.authenticate(self.make_user(f'nao-admin-{index}', role))
                 for url in restricted_urls:
                     expected_status = status.HTTP_403_FORBIDDEN
-                    if role == SiaRole.COMUNICACAO and url == '/api/encontros/':
+                    if role in (SiaRole.COMUNICACAO, SiaRole.FORMACAO) and url == '/api/encontros/':
                         expected_status = status.HTTP_200_OK
                     self.assertEqual(
                         self.client.get(url).status_code,

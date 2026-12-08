@@ -6,6 +6,23 @@ import { validateProxyPath } from "./sia-proxy";
 const base = ["encontros", "12", "workspace"] as const;
 
 describe("allowlist BFF do Workspace do Encontro", () => {
+  it("permite somente GET de contexto sem query e com identificador válido", () => {
+    const path = [...base, "contexto"];
+    expect(isAllowedEncounterWorkspaceRequest("GET", path)).toBe(true);
+    expect(() => validateProxyPath(path, new URLSearchParams(), "GET")).not.toThrow();
+    for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+      expect(isAllowedEncounterWorkspaceRequest(method, path)).toBe(false);
+      expect(() => validateProxyPath(path, new URLSearchParams(), method)).toThrow();
+    }
+    const params = new URLSearchParams("page=1");
+    expect(isAllowedEncounterWorkspaceRequest("GET", path, params)).toBe(false);
+    expect(() => validateProxyPath(path, params, "GET")).toThrow();
+    for (const id of ["0", "01", "-1", "abc", "1.5"]) {
+      const invalid = ["encontros", id, "workspace", "contexto"];
+      expect(isAllowedEncounterWorkspaceRequest("GET", invalid)).toBe(false);
+      expect(() => validateProxyPath(invalid, new URLSearchParams(), "GET")).toThrow();
+    }
+  });
   it("permite GET no recurso exato de equipes", () => {
     const path = [...base, "equipes"];
     expect(isAllowedEncounterWorkspaceRequest("GET", path)).toBe(true);

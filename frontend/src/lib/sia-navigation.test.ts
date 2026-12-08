@@ -7,6 +7,10 @@ function session(...roles: string[]): SiaSession {
 }
 
 describe("navegação para rotas existentes", () => {
+  it("Formação navega em Alpinistas, Encontros e Calendário", () => {
+    expect(siaNavigation(session("Formação")).map((item) => item.rota))
+      .toEqual(["/alpinistas", "/encontros", "/calendario"]);
+  });
   it("Fichas vê os módulos atuais", () => {
     expect(siaNavigation(session("Fichas")).map((item) => item.rota))
       .toEqual(["/", "/alpinistas", "/encontros", "/calendario"]);

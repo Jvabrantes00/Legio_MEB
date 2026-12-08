@@ -38,6 +38,26 @@ class EncounterFormationApiTests(AuthenticatedAPITestCase):
     def _perfil_seletor(self, nome):
         return PerfilAlpinista.objects.create(pessoa=Pessoa.objects.create(nome=nome))
 
+    def test_seletor_rejeita_nul_mas_aceita_outro_controle(self):
+        for busca in ('\x00', 'a\x00b', 'a\x00', ' \x00 '):
+            with self.subTest(busca=busca):
+                resposta = self._seletor(encontro=self.encontro.pk, search=busca)
+                self.assertEqual(resposta.status_code, 400)
+                self.assertIn('search', resposta.json())
+        self.assertEqual(self._seletor(encontro=self.encontro.pk, search='a\x01b').status_code, 200)
+        self.assertEqual(self._seletor(encontro=self.encontro.pk, search='a').status_code, 200)
+
+    def test_lista_valida_filtro_encontro(self):
+        url = '/api/sessoes-formativas/'
+        for valor in ('abc', '1.5', '1\x00', '9' * 4301, ''):
+            with self.subTest(valor=valor[:20]):
+                resposta = self.client.get(url, {'encontro': valor})
+                self.assertEqual(resposta.status_code, 400)
+                self.assertIn('encontro', resposta.json())
+        for valor in ('0', '-1', str(2**63), str(self.encontro.pk)):
+            with self.subTest(valor=valor):
+                self.assertEqual(self.client.get(url, {'encontro': valor}).status_code, 200)
+
     def test_seletor_autorizacao_papeis(self):
         for indice, role in enumerate((SiaRole.FORMACAO, SiaRole.DIRETORIA, SiaRole.SUPORTE,
                                         SiaRole.FICHAS, SiaRole.MME)):

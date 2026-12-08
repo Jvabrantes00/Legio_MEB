@@ -120,6 +120,7 @@ from .serializers import (
     InscricaoLookupPreEncontroSerializer,
     PessoaLookupPreEncontroSerializer,
     EncontroWorkspaceSummarySerializer,
+    EncontroWorkspaceContextoSerializer,
     WorkspaceCapabilitiesSerializer,
     WorkspaceCandidatoFullSerializer,
     WorkspaceCandidatoSummarySerializer,
@@ -147,6 +148,7 @@ from .permissions import (
     pode_resolver_vaga_pre_encontro,
     pode_consultar_encontristas_workspace,
     pode_acessar_equipes_workspace,
+    pode_acessar_formacao_workspace,
     pode_consultar_resumo_workspace_encontro,
     pode_consultar_configuracao_encontristas,
     pode_gerir_configuracao_encontristas,
@@ -206,6 +208,16 @@ from django_filters import rest_framework as django_filters
 
 public_registration_logger = logging.getLogger('core.public_registration')
 PUBLIC_REGISTRATION_NOT_FOUND = 'Recurso público não encontrado.'
+
+
+class EncontroWorkspaceContextoAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, encontro_id):
+        encontro = get_object_or_404(Encontro, pk=encontro_id)
+        _exigir_policy(pode_acessar_formacao_workspace(request.user, encontro))
+        resultado = encontro_workspace_services.projetar_contexto(encontro=encontro)
+        return Response(EncontroWorkspaceContextoSerializer(resultado).data)
 
 
 class EncontroWorkspaceSummaryAPIView(APIView):
@@ -1314,7 +1326,7 @@ class EncontroViewSet(viewsets.ModelViewSet):
     queryset = Encontro.objects.all().order_by('-data_referencia') 
     serializer_class = EncontroSerializer
     permission_classes = [HasAnySiaRole]
-    read_roles = ENCOUNTER_READ_ROLES
+    read_roles = (*ENCOUNTER_READ_ROLES, SiaRole.FORMACAO)
     write_roles = FICHAS_MANAGEMENT_ROLES
     action_roles = {
         'fotos': ENCOUNTER_PHOTO_MANAGEMENT_ROLES,
@@ -3594,6 +3606,8 @@ class SessaoFormativaCommandViewSet(
             raise ValidationError({'encontro': ['Informe um inteiro positivo.']})
         encontro = get_object_or_404(Encontro, pk=encontro_id)
         search = request.query_params.get('search', '').strip()
+        if '\x00' in search:
+            raise ValidationError({'search': ['Caracteres inválidos.']})
         if len(search) > 100:
             raise ValidationError({'search': ['Use no máximo 100 caracteres.']})
 
@@ -3626,7 +3640,14 @@ class SessaoFormativaCommandViewSet(
                 raise ValidationError({
                     'encontro': ['Este filtro é obrigatório.'],
                 })
-            queryset = queryset.filter(encontro_id=encontro_id)
+            try:
+                encontro_id = int(encontro_id)
+            except ValueError:
+                raise ValidationError({'encontro': ['Informe um inteiro positivo.']})
+            if -(2**63) <= encontro_id < 2**63:
+                queryset = queryset.filter(encontro_id=encontro_id)
+            else:
+                queryset = queryset.none()
         return queryset
 
     def get_serializer_class(self):

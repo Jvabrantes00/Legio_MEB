@@ -75,6 +75,13 @@ class CandidatoWorkspace:
     confirmado: bool
 
 
+def projetar_contexto(*, encontro):
+    return {
+        'encontro': {'id': encontro.pk, 'nome': encontro.encontro, 'tipo': encontro.tipo},
+        'lifecycle': encontro.status,
+    }
+
+
 def projetar_capabilities(*, usuario, encontro):
     return {
         'consultar_resumo': pode_consultar_resumo_workspace_encontro(

@@ -135,6 +135,73 @@ class EncontroWorkspaceApiTests(TestCase):
             registrado_por=self.fichas,
         )
 
+    def test_contexto_autorizacao_lifecycle_e_privacidade(self):
+        formacao = self._usuario('contexto-formacao', SiaRole.FORMACAO)
+        for lifecycle in (Encontro.Status.EM_PREPARACAO, Encontro.Status.CANCELADO, Encontro.Status.ADIADO):
+            self.encontro.status = lifecycle
+            self.encontro.save(update_fields=['status'])
+            for usuario in (self.superuser, self.suporte, self.diretoria, self.fichas, formacao):
+                with self.subTest(lifecycle=lifecycle, usuario=usuario.username):
+                    self._auth(usuario)
+                    resposta = self.client.get(self._url('contexto/'))
+                    self.assertEqual(resposta.status_code, 200)
+                    self.assertEqual(set(resposta.data), {'encontro', 'lifecycle'})
+                    self.assertEqual(set(resposta.data['encontro']), {'id', 'nome', 'tipo'})
+                    self.assertEqual(resposta.data['encontro'], {'id': self.encontro.pk, 'nome': self.encontro.encontro, 'tipo': self.encontro.tipo})
+                    self.assertEqual(resposta.data['lifecycle'], lifecycle)
+                    for campo in ('pessoa', 'contato', 'telefone', 'local', 'data', 'contagem', 'quantidade'):
+                        self.assertNotIn(campo, resposta.data)
+                        self.assertNotIn(campo, resposta.data['encontro'])
+                        self.assertNotIn(campo, str(resposta.data).lower())
+
+    def test_contexto_negacoes_metodos_e_formacao_isolada(self):
+        negados = [self.comunicacao, self.sem_papel, self._criar_coordenador_contextual()]
+        for role in (SiaRole.MME, SiaRole.SECRETARIA, SiaRole.ACAO_SOCIAL, SiaRole.LITURGIA, SiaRole.EVENTOS):
+            negados.append(self._usuario(f'contexto-{role.value}', role))
+        for usuario in negados:
+            with self.subTest(usuario=usuario.username):
+                self._auth(usuario)
+                self.assertEqual(self.client.get(self._url('contexto/')).status_code, 403)
+        self._auth(None)
+        self.assertEqual(self.client.get(self._url('contexto/')).status_code, 401)
+        formacao = self._usuario('contexto-isolado', SiaRole.FORMACAO)
+        self._auth(formacao)
+        self.assertEqual(self.client.get('/api/encontros/999999999/workspace/contexto/').status_code, 404)
+        for metodo in ('post', 'put', 'patch', 'delete'):
+            self.assertEqual(getattr(self.client, metodo)(self._url('contexto/')).status_code, 405)
+        for sufixo in ('', 'encontristas/', 'equipes/'):
+            self.assertEqual(self.client.get(self._url(sufixo)).status_code, 403)
+        self.assertEqual(self.client.get(self._url('capabilities/')).status_code, 200)
+
+    def test_formacao_lista_detalhe_e_acoes_de_encontros(self):
+        formacao = self._usuario('lista-formacao', SiaRole.FORMACAO)
+        cancelado = make_encontro(status=Encontro.Status.CANCELADO)
+        adiado = make_encontro(status=Encontro.Status.ADIADO)
+        self._auth(formacao)
+        resposta = self.client.get('/api/encontros/')
+        self.assertEqual(resposta.status_code, 200)
+        dados = resposta.data.get('results', resposta.data) if isinstance(resposta.data, dict) else resposta.data
+        self.assertTrue({cancelado.pk, adiado.pk}.issubset({item['id'] for item in dados}))
+        for item in dados:
+            self.assertEqual(set(item), {'id', 'encontro', 'tipo', 'data_referencia'})
+        for encontro in (self.encontro, cancelado, adiado):
+            detalhe = self.client.get(f'/api/encontros/{encontro.pk}/')
+            self.assertEqual(detalhe.status_code, 200)
+            self.assertEqual(set(detalhe.data), {'id', 'encontro', 'tipo', 'data_referencia'})
+        base = f'/api/encontros/{self.encontro.pk}/'
+        for metodo, url in (('post', '/api/encontros/'), ('patch', base), ('delete', base),
+                            ('get', base + 'modelo-equipes/'), ('post', base + 'modelo-equipes/'),
+                            ('post', base + 'preparar-equipes/'), ('get', base + 'fotos/'),
+                            ('post', base + 'fotos/'), ('patch', base + 'fotos/1/'),
+                            ('delete', base + 'fotos/1/'), ('get', base + 'fotos/1/arquivo/'),
+                            ('post', base + 'efetivar-encontristas/'), ('post', base + 'remover-encontristas/')):
+            with self.subTest(metodo=metodo, url=url):
+                self.assertEqual(getattr(self.client, metodo)(url).status_code, 403)
+        for usuario in (self.comunicacao, self.fichas, self.suporte, self.diretoria):
+            self._auth(usuario)
+            self.assertEqual(self.client.get('/api/encontros/').status_code, 200)
+            self.assertEqual(self.client.get(base).status_code, 200)
+
     def test_summary_autorizado_lifecycle_e_agregados_sem_pii(self):
         self._inscricao()
         self._auth(self.fichas)

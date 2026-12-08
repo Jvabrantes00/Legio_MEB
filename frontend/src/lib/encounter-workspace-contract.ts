@@ -12,6 +12,11 @@ export type EncounterWorkspaceAptitude =
   | "aguardando_decisao_diretoria"
   | null;
 
+export type EncounterWorkspaceContext = {
+  encontro: { id: number; nome: string; tipo: string };
+  lifecycle: string;
+};
+
 export type EncounterWorkspaceCapabilities = {
   consultar_resumo: boolean;
   consultar_encontristas: boolean;
@@ -188,6 +193,15 @@ export function parseEncounterWorkspaceCapabilities(value: unknown): EncounterWo
     acessar_agenda: bool(value, "acessar_agenda"),
     consultar_inscricoes: bool(value, "consultar_inscricoes"),
     configurar_inscricoes: bool(value, "configurar_inscricoes"),
+  };
+}
+
+export function parseEncounterWorkspaceContext(value: unknown): EncounterWorkspaceContext {
+  const root = record(value, "contexto");
+  const encontro = record(root.encontro, "encontro");
+  return {
+    encontro: { id: integer(encontro, "id") as number, nome: text(encontro, "nome"), tipo: text(encontro, "tipo") },
+    lifecycle: text(root, "lifecycle"),
   };
 }
 

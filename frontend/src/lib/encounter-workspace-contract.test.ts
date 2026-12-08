@@ -6,6 +6,7 @@ import {
   parseEncounterCandidateSummary,
   parseEncounterRegistrationConfig,
   parseEncounterWorkspaceCapabilities,
+  parseEncounterWorkspaceContext,
   parseEncounterWorkspaceSummary,
 } from "./encounter-workspace-contract";
 
@@ -20,6 +21,13 @@ const summary = {
 };
 
 describe("contrato do Workspace do Encontro", () => {
+  it("valida o contexto mínimo e rejeita campos ausentes ou inválidos", () => {
+    const contexto = { encontro: { id: 37, nome: "Encontro", tipo: "ESCALADA" }, lifecycle: "ADIADO" };
+    expect(parseEncounterWorkspaceContext(contexto)).toEqual(contexto);
+    expect(() => parseEncounterWorkspaceContext({ lifecycle: "ADIADO" })).toThrow();
+    expect(() => parseEncounterWorkspaceContext({ ...contexto, encontro: { ...contexto.encontro, id: "37" } })).toThrow();
+    expect(() => parseEncounterWorkspaceContext({ ...contexto, lifecycle: null })).toThrow();
+  });
   it("mantém summary sem contato ou dados sensíveis", () => {
     const parsed = parseEncounterCandidateSummary(summary);
     expect(parsed.situacao.codigo).toBe("INSCRITO");

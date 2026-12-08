@@ -42,6 +42,7 @@ from .views import (
     PdfOperacionalPreEncontroAPIView,
     PdfCuidadosPreEncontroAPIView,
     EncontroWorkspaceSummaryAPIView,
+    EncontroWorkspaceContextoAPIView,
     EncontroWorkspaceCapabilitiesAPIView,
     EncontroWorkspaceEncontristasAPIView,
     EncontroWorkspaceEquipesAPIView,
@@ -142,6 +143,11 @@ router.register(r'entregas-materiais', EntregaMaterialViewSet)
 
 # Exporta as rotas 
 urlpatterns = [
+    path(
+        'encontros/<int:encontro_id>/workspace/contexto/',
+        EncontroWorkspaceContextoAPIView.as_view(),
+        name='encontro-workspace-contexto',
+    ),
     path(
         'encontros/<int:encontro_id>/workspace/',
         EncontroWorkspaceSummaryAPIView.as_view(),

@@ -6,7 +6,7 @@ export interface SiaSession {
 }
 
 const ADMIN_ROLES = new Set(["Suporte", "Diretoria", "Fichas"]);
-const ENCOUNTER_READ_ROLES = new Set([...ADMIN_ROLES, "Comunicação"]);
+const ENCOUNTER_READ_ROLES = new Set([...ADMIN_ROLES, "Comunicação", "Formação"]);
 const RECOGNIZED_ROLES = new Set([
   "Suporte", "Diretoria", "Fichas", "MME", "Formação", "Secretaria",
   "Ação Social", "Liturgia", "Eventos", "Comunicação",
