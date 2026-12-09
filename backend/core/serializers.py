@@ -55,6 +55,23 @@ class StrictCommandSerializer(serializers.Serializer):
         return super().to_internal_value(data)
 
 
+class GrupoCorCriacaoSerializer(StrictCommandSerializer):
+    encontro_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    nome = serializers.CharField(max_length=40, trim_whitespace=False)
+    cor = serializers.RegexField(r'^#[0-9A-F]{6}$', max_length=7)
+
+
+class GrupoCorEdicaoSerializer(StrictCommandSerializer):
+    nome = serializers.CharField(max_length=40, trim_whitespace=False, required=False)
+    cor = serializers.RegexField(r'^#[0-9A-F]{6}$', max_length=7, required=False)
+
+
+class GrupoCorAtribuicaoSerializer(StrictCommandSerializer):
+    encontro_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    pessoa_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    grupo_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1, allow_null=True)
+
+
 class AtivacaoModeloEquipesSerializer(StrictCommandSerializer):
     confirmacao = serializers.BooleanField()
     justificativa = serializers.CharField(allow_blank=False, trim_whitespace=True)

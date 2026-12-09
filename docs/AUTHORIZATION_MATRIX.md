@@ -250,9 +250,10 @@ trabalho. O seletor de trabalho é restrito aos mesmos perfis e retorna somente
 `encontro` (ausente ou vazio: 405; não numérico: 400), limita a finalidade a `trabalhar` e é restrita aos mesmos perfis;
 Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 
-## Quadrante (decidido, não implementado)
+## Quadrante (grupos por cores implementados no backend)
 
-As regras a seguir foram homologadas em GE-5a e ainda não estão implementadas.
+Grupos por cores estão implementados no backend, sem tela. As demais regras
+homologadas em GE-5a ainda não estão implementadas.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
 | Ação | Fichas | Diretoria | Suporte | Demais papéis |
@@ -276,5 +277,5 @@ superuser à saúde permanecem pendentes (D-GE5A-01..04, SAN-Q-02).
 A policy de cuidados do Pré-Encontro em `permissions.py:267` é distinta: ela
 abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
 Não se aplica ao Quadrante; a policy própria do Quadrante é uma necessidade
-decidida, ainda não implementada. Ver
+decidida para o restante do Quadrante, ainda não implementada. Ver
 [especificação](domain/ENCOUNTER_QUADRANTE.md).

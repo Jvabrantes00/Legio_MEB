@@ -526,6 +526,36 @@ class Encontro(models.Model):
         return self.encontro
 
 
+class GrupoCorEncontro(models.Model):
+    encontro = models.ForeignKey(Encontro, on_delete=models.PROTECT)
+    nome = models.CharField(max_length=40)
+    cor = models.CharField(max_length=7, validators=[RegexValidator(r'^#[0-9A-F]{6}$')])
+    criado_em = models.DateTimeField(auto_now_add=True)
+    atualizado_em = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(models.functions.Lower('nome'), 'encontro', name='grupo_cor_nome_unico'),
+            models.UniqueConstraint(fields=['encontro', 'cor'], name='grupo_cor_valor_unico'),
+        ]
+
+    def clean(self):
+        super().clean()
+        if not self.nome or self.nome != self.nome.strip() or '\x00' in self.nome:
+            raise ValidationError({'nome': 'Nome inválido.'})
+
+
+class AtribuicaoGrupoCor(models.Model):
+    encontro = models.ForeignKey(Encontro, on_delete=models.PROTECT)
+    grupo = models.ForeignKey(GrupoCorEncontro, on_delete=models.PROTECT)
+    pessoa = models.ForeignKey(Pessoa, on_delete=models.PROTECT)
+    criado_em = models.DateTimeField(auto_now_add=True)
+    atualizado_em = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['encontro', 'pessoa'], name='grupo_cor_pessoa_unica')]
+
+
 class ConfiguracaoEncontristasEncontro(models.Model):
     public_id = models.UUIDField(
         default=uuid4,

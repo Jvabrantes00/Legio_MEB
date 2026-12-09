@@ -19,6 +19,7 @@ from .views import (
     PresencaPreparatoriaCommandViewSet,
     PropostaVioleirosViewSet,
     SessaoFormativaCommandViewSet,
+    GrupoCorEncontroViewSet,
     CalendarioEncontroCommandViewSet,
     AtendimentoPreEncontroFotoListaAPIView,
     AtendimentoPreEncontroListaAPIView,
@@ -126,6 +127,7 @@ router.register(
     SessaoFormativaCommandViewSet,
     basename='sessao-formativa',
 )
+router.register(r'grupos-cores', GrupoCorEncontroViewSet, basename='grupo-cor')
 router.register(
     r'propostas-violeiros',
     PropostaVioleirosViewSet,

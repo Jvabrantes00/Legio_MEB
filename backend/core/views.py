@@ -3573,6 +3573,102 @@ class PropostaVioleirosViewSet(
         )
 
 
+from .models import AtribuicaoGrupoCor, GrupoCorEncontro
+from .serializers import GrupoCorAtribuicaoSerializer, GrupoCorCriacaoSerializer, GrupoCorEdicaoSerializer
+from .services import grupos_cores as grupos_cores_services
+
+
+class GrupoCorEncontroViewSet(viewsets.GenericViewSet):
+    permission_classes = [HasAnySiaRole]
+    read_roles = (SiaRole.SUPORTE, SiaRole.DIRETORIA, SiaRole.FICHAS)
+    write_roles = (SiaRole.FICHAS,)
+    pagination_class = None
+
+    def _id(self, value):
+        try:
+            if not isinstance(value, (str, int)) or isinstance(value, bool):
+                raise ValueError
+            value = int(value)
+            if not 0 < value < 2**63:
+                raise ValueError
+            return value
+        except (ValueError, TypeError):
+            raise ValidationError('Informe um identificador válido.')
+
+    def _encontro(self, value):
+        encontro = get_object_or_404(Encontro, pk=self._id(value))
+        try:
+            grupos_cores_services.validar_encontro(encontro)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return encontro
+
+    def _grupo(self, pk):
+        return get_object_or_404(GrupoCorEncontro, pk=self._id(pk))
+
+    def _dados(self, grupo):
+        total = AtribuicaoGrupoCor.objects.filter(
+            grupo=grupo, pessoa__in=grupos_cores_services.elegiveis(grupo.encontro),
+        ).count()
+        return {'id': grupo.pk, 'encontro_id': grupo.encontro_id, 'nome': grupo.nome, 'cor': grupo.cor, 'total': total}
+
+    def list(self, request):
+        encontro = self._encontro(request.query_params.get('encontro'))
+        return Response([self._dados(grupo) for grupo in GrupoCorEncontro.objects.filter(encontro=encontro).select_related('encontro').order_by('pk')])
+
+    def create(self, request):
+        serializer = GrupoCorCriacaoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        dados = dict(serializer.validated_data)
+        encontro = self._encontro(dados.pop('encontro_id'))
+        try:
+            grupo = grupos_cores_services.criar(encontro, ator=request.user, **dados)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return Response(self._dados(grupo), status=status.HTTP_201_CREATED)
+
+    def partial_update(self, request, pk=None):
+        grupo = self._grupo(pk)
+        serializer = GrupoCorEdicaoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            grupo = grupos_cores_services.editar(grupo, ator=request.user, **serializer.validated_data)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return Response(self._dados(grupo))
+
+    def destroy(self, request, pk=None):
+        grupo = self._grupo(pk)
+        serializer = ComandoSemPayloadSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            grupos_cores_services.remover(grupo, ator=request.user)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(detail=False, methods=['get'])
+    def encontristas(self, request):
+        encontro = self._encontro(request.query_params.get('encontro'))
+        atribuicoes = dict(AtribuicaoGrupoCor.objects.filter(encontro=encontro).values_list('pessoa_id', 'grupo_id'))
+        pessoas = grupos_cores_services.elegiveis(encontro).order_by('nome', 'pk')
+        return Response([{'pessoa_id': pessoa.pk, 'nome': pessoa.nome, 'grupo_id': atribuicoes.get(pessoa.pk)} for pessoa in pessoas])
+
+    @action(detail=False, methods=['post'])
+    def atribuir(self, request):
+        serializer = GrupoCorAtribuicaoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        dados = serializer.validated_data
+        encontro = self._encontro(dados['encontro_id'])
+        pessoa = get_object_or_404(Pessoa, pk=dados['pessoa_id'])
+        grupo = self._grupo(dados['grupo_id']) if dados['grupo_id'] is not None else None
+        try:
+            grupos_cores_services.atribuir(encontro, pessoa, grupo, ator=request.user)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return Response({'pessoa_id': pessoa.pk, 'grupo_id': grupo.pk if grupo else None})
+
+
 class SessaoFormativaCommandViewSet(
     mixins.CreateModelMixin,
     mixins.ListModelMixin,
