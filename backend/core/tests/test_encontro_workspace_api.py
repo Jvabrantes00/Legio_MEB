@@ -419,6 +419,42 @@ class EncontroWorkspaceApiTests(TestCase):
                         self.assertEqual(resposta.data['acessar_formacao'], acessar)
                         self.assertEqual(resposta.data['gerenciar_formacao'], gerenciar)
 
+    def test_capabilities_grupos_cores_por_papel(self):
+        coordenador = self._criar_coordenador_contextual()
+        outros = [self._usuario(f'cor-{role.name}', role) for role in (
+            SiaRole.FORMACAO, SiaRole.MME, SiaRole.SECRETARIA,
+            SiaRole.ACAO_SOCIAL, SiaRole.LITURGIA, SiaRole.EVENTOS,
+        )]
+        casos = [(self.superuser, True, True), (self.suporte, True, True),
+                 (self.fichas, True, True), (self.diretoria, True, False)]
+        casos += [(user, False, False) for user in [self.comunicacao, self.sem_papel, coordenador, *outros]]
+        for usuario, acessar, gerenciar in casos:
+            with self.subTest(usuario=usuario.username):
+                projecao = projetar_capabilities(usuario=usuario, encontro=self.encontro)
+                self.assertEqual(projecao['acessar_grupos_cores'], acessar)
+                self.assertEqual(projecao['gerenciar_grupos_cores'], gerenciar)
+                self._auth(usuario)
+                resposta = self.client.get(self._url('capabilities/'))
+                if resposta.status_code == status.HTTP_200_OK:
+                    self.assertEqual(resposta.data['acessar_grupos_cores'], acessar)
+                    self.assertEqual(resposta.data['gerenciar_grupos_cores'], gerenciar)
+                else:
+                    self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+                    self.assertFalse(acessar)
+
+    def test_capabilities_chaves_exatas_e_anonimo(self):
+        self._auth(self.fichas)
+        resposta = self.client.get(self._url('capabilities/'))
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(set(resposta.data), {
+            'consultar_resumo', 'consultar_encontristas', 'consultar_contato',
+            'acessar_pre_encontro', 'acessar_equipes', 'acessar_formacao',
+            'gerenciar_formacao', 'acessar_grupos_cores', 'gerenciar_grupos_cores',
+            'acessar_agenda', 'consultar_inscricoes', 'configurar_inscricoes',
+        })
+        self.client.force_authenticate(user=None)
+        self.assertEqual(self.client.get(self._url('capabilities/')).status_code, status.HTTP_401_UNAUTHORIZED)
+
     def test_coordenacao_contextual_nao_vaza_para_outro_encontro(self):
         coordenador = self._criar_coordenador_contextual()
         self._auth(coordenador)

@@ -27,6 +27,8 @@ const state = vi.hoisted(() => ({
     acessar_equipes: false,
     acessar_formacao: false,
     gerenciar_formacao: false,
+    acessar_grupos_cores: false,
+    gerenciar_grupos_cores: false,
     acessar_agenda: true,
     consultar_inscricoes: false,
     configurar_inscricoes: false,
@@ -51,7 +53,7 @@ vi.mock("../../../../components/EncounterWorkspace", () => ({
     renderTeam?: (capabilities: typeof state.capabilities, equipes: typeof state.equipes, erro: string | null, context: typeof state.context) => ReactNode;
   }) => (
     <div data-testid="workspace">
-      {state.capabilities.acessar_equipes || state.capabilities.acessar_formacao ? renderTeam?.(state.capabilities, state.equipes, state.resumoErro, state.context) : null}
+      {state.capabilities.acessar_equipes || state.capabilities.acessar_formacao || state.capabilities.acessar_grupos_cores ? renderTeam?.(state.capabilities, state.equipes, state.resumoErro, state.context) : null}
       {state.capabilities.consultar_encontristas
         ? renderEncontristas?.(state.capabilities)
         : null}
@@ -79,6 +81,9 @@ vi.mock("../../../../components/encounter-formation/EncounterFormationSection", 
     <div data-testid="formation-section">{encontroId}:{String(gerenciar)}:{context ? `${context.tipo}:${context.lifecycle}` : "sem contexto"}</div>
   ),
 }));
+vi.mock("../../../../components/encounter-color-groups/EncounterColorGroupsSection", () => ({
+  EncounterColorGroupsSection: ({ encontroId, gerenciar }: { encontroId: number; gerenciar: boolean }) => <div data-testid="color-groups-section">{encontroId}:{String(gerenciar)}</div>,
+}));
 vi.mock("../../../../components/PreEncounterCheckin", () => ({
   PreEncounterCheckin: () => <div>Pré-Encontro</div>,
 }));
@@ -104,6 +109,8 @@ describe("integração de Encontristas no Workspace", () => {
     state.capabilities.acessar_equipes = false;
     state.capabilities.acessar_formacao = false;
     state.capabilities.gerenciar_formacao = false;
+    state.capabilities.acessar_grupos_cores = false;
+    state.capabilities.gerenciar_grupos_cores = false;
     mockedFetch.mockReset();
     mockedFetch.mockResolvedValue(json({}));
     state.session = {
@@ -119,6 +126,20 @@ describe("integração de Encontristas no Workspace", () => {
   });
 
   afterEach(() => cleanup());
+
+  it.each([["Comunicação"], ["Fichas"]])("exibe grupos somente com capability na variante %s", async (role) => {
+    state.session = { id: 3, username: "teste", roles: [role], superuser: false };
+    state.capabilities.acessar_equipes = true;
+    const view = render(<DetalhesEncontro />);
+    expect(screen.queryByTestId("color-groups-section")).toBeNull();
+    state.capabilities.acessar_grupos_cores = true;
+    state.capabilities.gerenciar_grupos_cores = true;
+    view.rerender(<DetalhesEncontro />);
+    expect((await screen.findByTestId("color-groups-section")).textContent).toBe("37:true");
+    state.capabilities.acessar_grupos_cores = false;
+    view.rerender(<DetalhesEncontro />);
+    expect(screen.queryByTestId("color-groups-section")).toBeNull();
+  });
 
   it.each([["resumida", "Comunicação"], ["gerenciada", "Fichas"]])("monta formação sem equipes na variante %s e repassa contexto e permissão", async (_variant, role) => {
     state.session = { id: 3, username: "teste", roles: [role], superuser: false };

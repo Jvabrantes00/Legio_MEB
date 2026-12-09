@@ -20,6 +20,8 @@ const summaryCapabilities: EncounterWorkspaceCapabilities = {
   acessar_equipes: false,
   acessar_formacao: false,
   gerenciar_formacao: false,
+  acessar_grupos_cores: false,
+  gerenciar_grupos_cores: false,
   acessar_agenda: true,
   consultar_inscricoes: false,
   configurar_inscricoes: false,

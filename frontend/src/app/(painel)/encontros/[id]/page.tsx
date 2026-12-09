@@ -11,6 +11,7 @@ import { EncounterCandidatesPanel } from "../../../../components/EncounterCandid
 import { EncounterTeamPanel } from "../../../../components/encounter-team/EncounterTeamPanel";
 import { EncounterTeamSetup } from "../../../../components/encounter-team/EncounterTeamSetup";
 import { EncounterFormationSection } from "../../../../components/encounter-formation/EncounterFormationSection";
+import { EncounterColorGroupsSection } from "../../../../components/encounter-color-groups/EncounterColorGroupsSection";
 import { PreEncounterCheckin } from "../../../../components/PreEncounterCheckin";
 import { EncounterRegistrationConfigCard } from "../../../../components/EncounterRegistrationConfigCard";
 import {
@@ -100,6 +101,7 @@ function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onRelo
                 <>
                     {capabilities.acessar_equipes && <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />}
                     {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
+                    {capabilities.acessar_grupos_cores && <EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} />}
                 </>
             )}
         />
@@ -577,6 +579,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                     </div>
                     </>; })()}
                     {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
+                    {capabilities.acessar_grupos_cores && <EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} />}
                 </>
             )}
             renderEncontristas={(workspaceCapabilities) => (

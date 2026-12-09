@@ -267,6 +267,10 @@ Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 | Editar snapshot ou excluir versão manualmente | Não | Não | Não | Não |
 | Administrar grupo de saúde | Não | Não | Sim | Não |
 
+No workspace, `acessar_grupos_cores` permite consulta a Fichas, Diretoria,
+Suporte e superuser; `gerenciar_grupos_cores` permite gestão a Fichas,
+Suporte e superuser, sujeita ao tipo e ao status do Encontro.
+
 O detalhado sem saúde inclui contato de emergência, dado pessoal protegido;
 saúde é omitida com aviso, sem dados omitidos embutidos. O grupo de saúde não
 substitui o papel nem amplia os elegíveis; cada consulta ou download de saúde

@@ -321,6 +321,22 @@ def pode_gerenciar_formacao_workspace(user, encontro):
     )
 
 
+def pode_acessar_grupos_cores_workspace(user, encontro):
+    del encontro
+    return bool(
+        _usuario_ativo(user)
+        and (user.is_superuser or user_has_any_role(user, *FICHAS_MANAGEMENT_ROLES))
+    )
+
+
+def pode_gerenciar_grupos_cores_workspace(user, encontro):
+    del encontro
+    return bool(
+        _usuario_ativo(user)
+        and (user.is_superuser or user_has_any_role(user, SiaRole.SUPORTE, SiaRole.FICHAS))
+    )
+
+
 def pode_acessar_agenda_workspace(user, encontro):
     return bool(
         _usuario_ativo(user)

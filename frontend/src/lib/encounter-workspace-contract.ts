@@ -25,6 +25,8 @@ export type EncounterWorkspaceCapabilities = {
   acessar_equipes: boolean;
   acessar_formacao: boolean;
   gerenciar_formacao: boolean;
+  acessar_grupos_cores: boolean;
+  gerenciar_grupos_cores: boolean;
   acessar_agenda: boolean;
   consultar_inscricoes: boolean;
   configurar_inscricoes: boolean;
@@ -192,6 +194,8 @@ export function parseEncounterWorkspaceCapabilities(value: unknown): EncounterWo
     acessar_equipes: bool(value, "acessar_equipes"),
     acessar_formacao: bool(value, "acessar_formacao"),
     gerenciar_formacao: bool(value, "gerenciar_formacao"),
+    acessar_grupos_cores: bool(value, "acessar_grupos_cores"),
+    gerenciar_grupos_cores: bool(value, "gerenciar_grupos_cores"),
     acessar_agenda: bool(value, "acessar_agenda"),
     consultar_inscricoes: bool(value, "consultar_inscricoes"),
     configurar_inscricoes: bool(value, "configurar_inscricoes"),

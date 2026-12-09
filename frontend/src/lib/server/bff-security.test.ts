@@ -292,6 +292,24 @@ describe("login e logout", () => {
 });
 
 describe("proxy controlado", () => {
+  it("restringe rotas de grupos por cores e rejeita PATCH vazio no proxy", async () => {
+    expect(() => validateProxyPath(["grupos-cores"], new URLSearchParams("encontro=1"), "GET")).not.toThrow();
+    expect(() => validateProxyPath(["grupos-cores", "atribuir"], new URLSearchParams(), "POST")).not.toThrow();
+    for (const [path, query, method] of [[['grupos-cores'], 'encontro=1&extra=1', 'GET'], [['grupos-cores', '..'], '', 'PATCH'], [['grupos-cores', '0'], '', 'PATCH'], [['grupos-cores', '1'], '', 'POST']] as [string[], string, string][]) expect(() => validateProxyPath(path, new URLSearchParams(query), method)).toThrow();
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const response = await proxySiaRequest(mutationRequest("/api/sia/grupos-cores/1/", { method: "PATCH", body: "{}" }), ["grupos-cores", "1"]);
+    expect(response.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("encaminha os três PATCHes válidos e normaliza DELETE vazio", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({}));
+    const path = ["grupos-cores", "1"];
+    for (const body of ['{"nome":"Azul"}', '{"cor":"#AABBCC"}', '{"nome":"Azul","cor":"#AABBCC"}']) {
+      expect((await proxySiaRequest(mutationRequest("/api/sia/grupos-cores/1/", { method: "PATCH", body }), path)).status).toBe(200);
+    }
+    expect((await proxySiaRequest(mutationRequest("/api/sia/grupos-cores/1/", { method: "DELETE" }), path)).status).toBe(200);
+    expect(await new Response(fetchMock.mock.calls.at(-1)?.[1]?.body).json()).toEqual({});
+  });
   it("rejeita corpos inválidos de formação antes do backend", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
     const invalid: [string, string][] = [

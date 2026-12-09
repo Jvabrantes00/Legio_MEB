@@ -20,6 +20,8 @@ const capabilities = {
   acessar_equipes: true,
   acessar_formacao: true,
   gerenciar_formacao: true,
+  acessar_grupos_cores: true,
+  gerenciar_grupos_cores: true,
   acessar_agenda: true,
   consultar_inscricoes: true,
   configurar_inscricoes: true,
