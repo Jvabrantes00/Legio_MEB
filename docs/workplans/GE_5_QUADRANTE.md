@@ -13,13 +13,11 @@ permite dois escritores simultâneos.
    banco exige autorização específica.
 3. GE-4: interface de Formação, sessões e palestrantes.
 4. GE-3B: restrição de status no backend, antes de GE-5c (G3-P1).
-5. GE-2C: **proposto, aguardando decisão humana**; atributo explícito de
-   coordenação, catálogo e migration expansiva. Pode ser fundido ao GE-5c
-   mediante decisão humana.
+5. GE-2C: **implementado**; atributo explícito de coordenação copiado do
+   template. Catálogo real e marcação de dados existentes permanecem pendentes.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
-7. GE-5c: **próximo, não iniciado nem autorizado**; backend, projeção, snapshots, retenção, autorizações, auditoria e
-   PDFs. Depende das decisões e pré-requisitos dos itens anteriores aplicáveis.
+7. GE-5c: **não iniciado nem autorizado**; dividido conforme decisões abaixo.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
@@ -27,14 +25,35 @@ permite dois escritores simultâneos.
 GE-7 relativo à MME está adiado, não cancelado, e não é dependência da
 primeira versão (D-GE5A-13). Cada pacote requer autorização própria.
 
+## Decisões humanas de 2026-12-10
+
+As decisões abaixo estão **DECIDIDAS e NÃO implementadas**, salvo GE-2C:
+
+- D1: sequência GE-2C, GE-5c1 (versões sem saúde, só API), GE-5c2
+  (PDF resumido e detalhado sem saúde), GE-5c3 (saúde), depois GE-6.
+- D2: primeiro Escalada e ESPPA.
+- D3: geração somente em agendado, em preparação, em andamento e finalizado;
+  consulta de versões em qualquer status.
+- D4: contato de emergência usa o responsável quando houver, identificado como
+  responsável, e “não informado” nos demais; coleta própria a decidir antes
+  do uso operacional.
+- D5: equipe inclui alocado e trabalhou; exclui aguardando alocação, faltou e
+  retirado.
+- D6: telefone, e-mail e endereço declarados na inscrição da edição; cadastro
+  como reserva.
+- D7: geração pelo Suporte exige justificativa.
+
 ## Gates
 
 - **Desenvolvimento:** antes da projeção, conferir confirmação e estados,
-  origem do contato de emergência e data de início; aplicar L-14 homologada.
-  O modelo de cores foi implementado em GE-5b; antes de GE-5c, resolver G3-P1, atributo e catálogo de
-  coordenação e allowlist de L-11. A policy de saúde depende de catálogo de
-  motivos e decisão sobre superuser. O limite de 300 caracteres de L-11
-  continua pendente de confirmação. Nenhuma dessas decisões autoriza execução.
+  aplicação do contato de emergência e data de início; aplicar L-14 homologada.
+  O modelo de cores foi implementado em GE-5b. G3-P1 foi resolvido no backend
+  por GE-3B, com ressalvas: permanecem pendentes a nova homologação funcional
+  e a disponibilização operacional. Antes de GE-5c3, resolver a allowlist e o
+  limite de L-11, o catálogo de motivos e a decisão sobre superuser; esses itens
+  não bloqueiam GE-5c1 ou GE-5c2. O catálogo real de equipes e funções não
+  bloqueia o desenvolvimento e é exigido antes da homologação operacional.
+  Nenhuma dessas decisões autoriza execução.
 - **Homologação:** dados canônicos fictícios nas três fases, catálogo real de
   equipes e funções para homologação operacional, layout dos PDFs e aceite
   humano por cenário; resolver G3-P1 e registrar cenários G3-P4/P5.

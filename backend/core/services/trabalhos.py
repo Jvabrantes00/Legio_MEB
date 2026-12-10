@@ -247,6 +247,7 @@ def preparar_equipes_encontro(encontro):
                 ordem=role.ordem,
                 quantidade_estrutural=role.quantidade_estrutural,
                 concede_registro_presenca=role.concede_registro_presenca,
+                eh_coordenacao=role.eh_coordenacao,
             )
             for role in roles
         ])

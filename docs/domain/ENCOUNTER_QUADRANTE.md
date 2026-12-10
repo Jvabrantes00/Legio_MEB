@@ -18,8 +18,9 @@ A fonte da confirmação e o mapeamento de estados dependem de conferência.
 
 Equipes, funções e coordenações vêm das alocações existentes, sem cadastro
 duplicado (Q-P6). D-GE5A-06 exige atributo explícito para identificar funções
-de coordenação, sem inferência pelo nome; catálogo, mapeamento e migration
-expansiva dependem de trabalho futuro.
+de coordenação, sem inferência pelo nome. O atributo existe no template e é
+copiado para a função do Encontro; catálogo real e marcação dos dados
+existentes permanecem pendentes.
 
 Q-P9 e L-14 opção A abrangem palestrantes internos e externos e sessões
 planejadas, realizadas e canceladas, com seus estados. Palestrantes previstos
@@ -95,8 +96,11 @@ ficam fora dos dois formatos e devem ser excluídos do snapshot.
 
 O contato de emergência é dado pessoal: nome, parentesco ou vínculo e
 telefone, somente no detalhado, inclusive para quem não tem permissão de
-saúde, desde que autorizado ao documento. O acesso é protegido e auditado;
-a origem e a identificação cadastral dependem de conferência (D-GE5A-02).
+saúde, desde que autorizado ao documento. O acesso é protegido e auditado
+(D-GE5A-02). A decisão humana de 2026-12-10 (D4 do [plano GE-5](../workplans/GE_5_QUADRANTE.md))
+determina usar o responsável quando houver, identificado como responsável, e
+informar “não informado” nos demais casos; coleta própria depende de decisão
+antes do uso operacional. Ainda não implementado.
 
 O resumido não contém saúde. No detalhado, saúde fica restrita a quem tem
 acesso autorizado: alergias, restrições alimentares, medicamentos de uso

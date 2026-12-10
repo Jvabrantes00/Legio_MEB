@@ -755,8 +755,8 @@ def _create_team_templates():
             '[DEMO] Coordenação Geral',
             1,
             (
-                ('demo-coordenador-geral', 'Coordenador Geral', 1, True),
-                ('demo-apoio-coordenacao', 'Apoio da Coordenação', 4, False),
+                ('demo-coordenador-geral', 'Coordenador Geral', 1, True, True),
+                ('demo-apoio-coordenacao', 'Apoio da Coordenação', 4, False, True),
             ),
         ),
         (
@@ -769,8 +769,9 @@ def _create_team_templates():
                     'Coordenador da Acolhida',
                     1,
                     False,
+                    True,
                 ),
-                ('demo-integrante-acolhida', 'Integrante da Acolhida', 4, False),
+                ('demo-integrante-acolhida', 'Integrante da Acolhida', 4, False, False),
             ),
         ),
         (
@@ -783,8 +784,9 @@ def _create_team_templates():
                     'Coordenador dos Violeiros',
                     1,
                     False,
+                    True,
                 ),
-                ('demo-violeiro', 'Violeiro', 4, False),
+                ('demo-violeiro', 'Violeiro', 4, False, False),
             ),
         ),
     )
@@ -800,7 +802,7 @@ def _create_team_templates():
                     'capacidade_maxima_recomendada': 5,
                 },
             )
-            for role_order, (role_code, role_name, quantity, attendance) in enumerate(
+            for role_order, (role_code, role_name, quantity, attendance, coordination) in enumerate(
                 roles,
                 start=1,
             ):
@@ -812,6 +814,7 @@ def _create_team_templates():
                         'ordem': role_order,
                         'quantidade_estrutural': quantity,
                         'concede_registro_presenca': attendance,
+                        'eh_coordenacao': coordination,
                     },
                 )
 

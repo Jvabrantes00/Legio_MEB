@@ -37,6 +37,7 @@ from core.models import (
     Pessoa,
     PropostaVioleiros,
     ReuniaoPreparatoriaEncontro,
+    RoleEquipeEncontro,
     TemplateEquipeEncontro,
     TemplateRoleEquipe,
     TrabalhoEncontro,
@@ -64,6 +65,23 @@ class SeedDemoCommandTests(TestCase):
         with patch.dict(os.environ, DEMO_ENV, clear=False):
             call_command('seed_demo', reset=True, stdout=output)
         return output.getvalue()
+
+    def test_roles_demo_identificam_coordenacao(self):
+        self.run_seed()
+        expected = {
+            'demo-coordenador-geral': True,
+            'demo-apoio-coordenacao': True,
+            'demo-coordenador-acolhida': True,
+            'demo-coordenador-violeiros': True,
+            'demo-integrante-acolhida': False,
+            'demo-violeiro': False,
+        }
+        templates = TemplateRoleEquipe.objects.filter(codigo__in=expected)
+        roles = RoleEquipeEncontro.objects.filter(codigo__in=expected)
+        self.assertEqual(templates.count(), 12)
+        self.assertEqual(roles.count(), 24)
+        for role in list(templates) + list(roles):
+            self.assertEqual(role.eh_coordenacao, expected[role.codigo])
 
     def test_command_is_fail_closed_outside_development(self):
         with override_settings(DEBUG=False), patch.dict(

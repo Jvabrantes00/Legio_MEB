@@ -1937,6 +1937,7 @@ class TemplateRoleEquipe(models.Model):
         blank=True,
     )
     concede_registro_presenca = models.BooleanField(default=False)
+    eh_coordenacao = models.BooleanField(default=False, db_default=False)
     ativo = models.BooleanField(default=True)
     criado_em = models.DateTimeField(auto_now_add=True)
     atualizado_em = models.DateTimeField(auto_now=True)
@@ -2042,6 +2043,7 @@ class RoleEquipeEncontro(models.Model):
         blank=True,
     )
     concede_registro_presenca = models.BooleanField(default=False)
+    eh_coordenacao = models.BooleanField(default=False, db_default=False)
     criado_em = models.DateTimeField(auto_now_add=True)
     atualizado_em = models.DateTimeField(auto_now=True)
 
