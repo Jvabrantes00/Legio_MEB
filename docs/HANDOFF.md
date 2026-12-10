@@ -1,5 +1,30 @@
 # Handoff 
 
+## Atualização de 2026-12-10
+
+GE-5b1 `d050585` e GE-5b2 `2fe9ef1`: grupos por cores implementados;
+contratos e regras no [domínio](domain/ENCOUNTER_QUADRANTE.md). Segundo
+humano/ARCH, estão publicados na branch, sem merge na main nem deploy; houve
+revisão independente aprovada em ambos. Evidências informadas, não reexecutadas:
+GE-5b1 backend SQLite 135 OK e PostgreSQL 174 sem falhas; GE-5b2 SQLite 137
+OK, PostgreSQL 176 sem falhas nem regressões, Vitest 42 arquivos/601 testes
+OK, tsc sem erros e eslint sem erros e com dois avisos. Build de produção não
+consta dessas evidências.
+
+Segundo o humano, a migration 0054 foi aplicada com backup prévio em
+`sia_homolog` e `sia_dev`; outros ambientes precisarão aplicá-la. Homologação
+manual em `sia_homolog`: itens 1 a 12 OK; item 13, concorrência opcional em
+duas abas, não exercitado. Em `sia_dev`, a seção apareceu na aba Equipe. Os
+backups pré-0054 dos dois bancos estão preservados e não devem ser apagados
+sem autorização.
+
+Pendências: concorrência não exercitada; revisão apontou, sem reproduzir, risco
+de remoção concorrente retornar 500 em vez de 404: o serviço volta a buscar o
+grupo após o bloqueio e a view não captura sua ausência nessa etapa. A aba
+Equipe só é montada com `acessar_equipes` ou `acessar_formacao`; sem impacto
+nos papéis atuais, revisar se futuro papel tiver apenas grupos. A divergência
+de Suporte consta da [matriz](AUTHORIZATION_MATRIX.md).
+
 ## Atualização de 2026-12-08
 
 O estado e os commits posteriores ao GE-4A estão em [Estado](PROJECT_STATE.md).
@@ -90,8 +115,8 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 ## Pendências conhecidas
 
-- O Quadrante foi especificado e homologado em GE-5a; suas capacidades não
-  estão implementadas. Permanecem pendentes limite de L-11, motivos de acesso,
+- O Quadrante foi especificado e homologado em GE-5a; além dos grupos por
+  cores, suas capacidades não estão implementadas. Permanecem pendentes limite de L-11, motivos de acesso,
   superuser, backup, validação institucional e jurídica, conferências técnicas
   e layout. Consulte [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
   [plano GE-5](workplans/GE_5_QUADRANTE.md).

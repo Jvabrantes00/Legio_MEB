@@ -250,9 +250,9 @@ trabalho. O seletor de trabalho é restrito aos mesmos perfis e retorna somente
 `encontro` (ausente ou vazio: 405; não numérico: 400), limita a finalidade a `trabalhar` e é restrita aos mesmos perfis;
 Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 
-## Quadrante (grupos por cores implementados no backend)
+## Quadrante (grupos por cores implementados)
 
-Grupos por cores estão implementados no backend, sem tela. As demais regras
+Grupos por cores estão implementados no backend e na tela. As demais regras
 homologadas em GE-5a ainda não estão implementadas.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
@@ -270,6 +270,10 @@ Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 No workspace, `acessar_grupos_cores` permite consulta a Fichas, Diretoria,
 Suporte e superuser; `gerenciar_grupos_cores` permite gestão a Fichas,
 Suporte e superuser, sujeita ao tipo e ao status do Encontro.
+Na API, Fichas, Diretoria e Suporte leem; Fichas e Suporte escrevem, assim
+como o superuser por bypass técnico. Os demais papéis são negados.
+**PENDÊNCIA:** a tabela decidida prevê Suporte excepcional para montar ou
+alterar grupos, mas a implementação permite sua escrita sem justificativa.
 
 O detalhado sem saúde inclui contato de emergência, dado pessoal protegido;
 saúde é omitida com aviso, sem dados omitidos embutidos. O grupo de saúde não

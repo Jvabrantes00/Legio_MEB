@@ -1,6 +1,7 @@
 # GE-5 — Plano do Quadrante
 
-GE-5a foi homologado; as capacidades do Quadrante estão **NÃO IMPLEMENTADAS**.
+GE-5a foi homologado; GE-5b implementou grupos por cores. Snapshots, PDFs e
+demais capacidades do Quadrante estão **NÃO IMPLEMENTADOS**.
 Este plano registra sequência recomendada e gates, sem autorizar pacotes
 futuros. Um escritor por vez; paralelismo exige autorização específica e não
 permite dois escritores simultâneos.
@@ -15,9 +16,9 @@ permite dois escritores simultâneos.
 5. GE-2C: **proposto, aguardando decisão humana**; atributo explícito de
    coordenação, catálogo e migration expansiva. Pode ser fundido ao GE-5c
    mediante decisão humana.
-6. GE-5b: grupos por cores configuráveis, com atribuição manual; preserva o
+6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
-7. GE-5c: backend, projeção, snapshots, retenção, autorizações, auditoria e
+7. GE-5c: **próximo, não iniciado nem autorizado**; backend, projeção, snapshots, retenção, autorizações, auditoria e
    PDFs. Depende das decisões e pré-requisitos dos itens anteriores aplicáveis.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
@@ -30,7 +31,7 @@ primeira versão (D-GE5A-13). Cada pacote requer autorização própria.
 
 - **Desenvolvimento:** antes da projeção, conferir confirmação e estados,
   origem do contato de emergência e data de início; aplicar L-14 homologada.
-  Antes de GE-5c, resolver G3-P1, modelo de cores, atributo e catálogo de
+  O modelo de cores foi implementado em GE-5b; antes de GE-5c, resolver G3-P1, atributo e catálogo de
   coordenação e allowlist de L-11. A policy de saúde depende de catálogo de
   motivos e decisão sobre superuser. O limite de 300 caracteres de L-11
   continua pendente de confirmação. Nenhuma dessas decisões autoriza execução.
@@ -62,7 +63,7 @@ primeira versão (D-GE5A-13). Cada pacote requer autorização própria.
 - CA-07: validação visual e funcional humana, conferência dos dois PDFs e
   aprovação expressa, abrangendo antes, durante e depois (D-GE5A-14).
 
-Esses critérios são requisitos futuros, não evidência de execução. Fontes e
+Esses critérios registram requisitos de aceite, não evidência de execução integral. Fontes e
 histórico detalhado constam dos registros GE-5a fora do repositório. Veja a
 [especificação](../domain/ENCOUNTER_QUADRANTE.md) e a
 [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md).

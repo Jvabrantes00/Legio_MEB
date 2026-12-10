@@ -1,5 +1,13 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-10 (pós-GE-5b)
+
+- GE-5b1 `d050585` e GE-5b2 `2fe9ef1` implementam grupos por cores;
+  publicação na branch sem merge na main nem deploy informada pelo humano/ARCH.
+  Evidências e pendências: [Handoff](HANDOFF.md); regras: [Quadrante](domain/ENCOUNTER_QUADRANTE.md).
+- Snapshots, PDFs e demais capacidades do Quadrante não estão implementados.
+  GE-5c é o próximo item, não iniciado nem autorizado.
+
 ## Atualização de 2026-12-08 (pós-GE-4A)
 
 - HEAD `0bc71c8832fe7fdbc5fe6acb28144c694328e6b0` na branch

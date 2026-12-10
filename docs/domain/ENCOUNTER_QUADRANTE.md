@@ -1,7 +1,9 @@
 # Quadrante de Encontro
 
-**Situação: decidido e homologado em GE-5a; NÃO IMPLEMENTADO.** Este
-documento registra decisões, não comprova funcionalidades ou verificações.
+**Situação:** grupos por cores implementados em GE-5b; snapshots, PDFs e
+demais capacidades do Quadrante seguem **NÃO IMPLEMENTADOS**.
+Para o que não está implementado, este documento registra decisões e não
+comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
 A primeira versão abrange somente Encontros canônicos; o legado pertence à
 frente posterior de migração (Q-P12). O uso previsto abrange antes, durante e
@@ -25,13 +27,63 @@ ou que não ministraram são identificados; somente «ministrou» em sessão
 «realizada» conta como experiência. Os estados são congelados no snapshot;
 mudanças posteriores exigem nova geração manual.
 
+## Grupos por cores (implementado)
+
 Q-P5 e D-GE5A-07 limitam os grupos do Quadrante às cores dos três dias, em
 quantidade e cores configuráveis por edição. Dirigentes dividem previamente;
 Fichas registra e ajusta manualmente, inclusive por ausências ou desistências;
-Suporte intervém excepcionalmente. Não há distribuição automática nem
-correspondência obrigatória entre agrupamentos independentes. Os grupos
-numerados permanecem no fluxo próprio do Pré-Encontro, cuja existência deve
-ser conferida; não integram o Quadrante.
+Suporte intervém excepcionalmente. A divergência na implementação está na
+[matriz](../AUTHORIZATION_MATRIX.md). Não há distribuição automática.
+Os grupos numerados do Pré-Encontro permanecem no fluxo próprio, cuja existência
+deve ser conferida; os grupos pós-Encontro pertencem a domínio ainda não
+implementado. Ambos ficam fora do Quadrante e não há correspondência
+obrigatória entre os três agrupamentos.
+
+`GrupoCorEncontro` referencia o Encontro com proteção contra exclusão, nome de
+até 40 caracteres sem espaços nas pontas e cor hexadecimal `#RRGGBB` em
+maiúsculas. Nome, sem distinguir maiúsculas de minúsculas, e cor são únicos
+por Encontro. `AtribuicaoGrupoCor` referencia Encontro, grupo e pessoa com
+proteção contra exclusão e limita a uma atribuição por pessoa e Encontro; o
+serviço verifica que o grupo pertence ao Encontro. Ambos registram criação e
+atualização. A migration aditiva `core 0054_grupos_cores_encontro` cria os
+modelos e restrições.
+
+O serviço aceita Encontros canônicos de Escalada e ESPPA; escrita exige status
+agendado, em preparação, em andamento ou finalizado. São elegíveis pessoas com
+convite para participar confirmado, exceto quem faltou ou desistiu, ou com
+participação concluída. Ao perder elegibilidade, a atribuição permanece, mas a
+pessoa deixa de aparecer na lista e na contagem; se voltar a ser elegível,
+ela reaparece com a atribuição. Pode-se criar, editar e remover grupos e
+atribuir, trocar ou retirar uma pessoa; a remoção é impedida se houver pessoa
+elegível e retira as atribuições restantes de pessoas inelegíveis.
+
+Em `core/views.py`, `GET /grupos-cores/?encontro=ID` lista grupos e totais
+e `GET /grupos-cores/encontristas/?encontro=ID` lista elegíveis e suas
+atribuições. `POST /grupos-cores/` recebe `encontro_id`, `nome` e `cor`;
+`PATCH /grupos-cores/ID/` altera nome ou cor, `DELETE` remove o grupo e
+`POST /grupos-cores/atribuir/` recebe `encontro_id`, `pessoa_id` e `grupo_id`
+(`null` retira). O BFF em `frontend/src/lib/server` restringe rotas, métodos,
+consulta e corpos, validando IDs, nome e cor antes do encaminhamento.
+Na API, o sucesso retorna 200 para consulta, edição e atribuição, 201 para
+criação e 204 para remoção; 400 indica dados ou operação inválidos, inclusive
+tipo sem grupos por cores também na leitura; 401 indica ausência de
+autenticação, 403 falta de permissão, 404 recurso inexistente e 409 Encontro
+não canônico.
+
+A auditoria registra `grupo_cor.criado`, `grupo_cor.editado`,
+`grupo_cor.removido`, `grupo_cor.atribuicao` e `grupo_cor.retirado`, com
+Encontro, ator, entidade, identificador e valores anterior e novo limitados a
+`grupo_id`, `pessoa_id`, `nome` e `cor`. Não há evento para alteração sem efeito.
+As capabilities `acessar_grupos_cores` e `gerenciar_grupos_cores` controlam a
+seção na aba Equipe, que apresenta grupos, contagens e encontristas e permite
+operações conforme o contexto. Autorização: [matriz](../AUTHORIZATION_MATRIX.md).
+
+Hoje nada lê grupos ou atribuições para gerar versão. Na integração futura,
+GE-5c deverá considerar os grupos por cores e seus encontristas elegíveis
+(D-GE5A-07, D-GE5A-05) e os espaços de anotação coletiva por grupo nos PDFs
+(Q-P8.4). As versões serão snapshots imutáveis, gerados manualmente, e
+alterações posteriores exigirão nova geração; retenção e PDFs seguem as decisões
+deste documento e da [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md).
 
 ## Campos e documentos
 
