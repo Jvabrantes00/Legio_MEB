@@ -50,6 +50,7 @@ from .views import (
     ConfiguracaoInscricoesWorkspaceAPIView,
 )
 from .views import dashboard_stats
+from .views import VersaoQuadranteViewSet
 from .views import current_user
 from .views import catalogo_formacao
 from .views import calendario_institucional
@@ -74,6 +75,7 @@ class SiaRouter(DefaultRouter):
 
 # Cria o roteador automativo
 router = SiaRouter()
+router.register(r'quadrante-versoes', VersaoQuadranteViewSet, basename='quadrante-versao')
 
 
 router.register(r'alpinistas', AlpinistaViewSet)

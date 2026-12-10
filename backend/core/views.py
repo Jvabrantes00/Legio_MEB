@@ -3576,6 +3576,75 @@ class PropostaVioleirosViewSet(
 from .models import AtribuicaoGrupoCor, GrupoCorEncontro
 from .serializers import GrupoCorAtribuicaoSerializer, GrupoCorCriacaoSerializer, GrupoCorEdicaoSerializer
 from .services import grupos_cores as grupos_cores_services
+from .services import quadrante as quadrante_services
+from .models import VersaoQuadrante
+from .serializers import VersaoQuadranteCriacaoSerializer
+
+
+class VersaoQuadranteViewSet(viewsets.GenericViewSet):
+    permission_classes = [HasAnySiaRole]
+    read_roles = (SiaRole.DIRETORIA, SiaRole.FICHAS)
+    write_roles = (SiaRole.FICHAS,)
+    pagination_class = None
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response['Cache-Control'] = 'no-store'
+        return response
+
+    def permission_denied(self, request, message=None, code=None):
+        if request.user.is_authenticated:
+            try:
+                from django.db import transaction
+                with transaction.atomic():
+                    pk = self.kwargs.get('pk')
+                    if pk and str(pk).isdigit():
+                        encontro_id = VersaoQuadrante.objects.filter(pk=pk).values_list('encontro_id', flat=True).first()
+                    else:
+                        encontro_id = request.query_params.get('encontro') if request.method in ('GET', 'HEAD') else request.data.get('encontro_id')
+                    if str(encontro_id).isdigit() and 0 < int(encontro_id) < 2**63:
+                        encontro = Encontro.objects.filter(pk=encontro_id).first()
+                        if encontro:
+                            quadrante_services.auditar(encontro, request.user, 'quadrante.acesso_negado', encontro.pk)
+            except Exception:
+                pass
+        return super().permission_denied(request, message=message, code=code)
+
+    def _id(self, value):
+        return GrupoCorEncontroViewSet._id(self, value)
+
+    def _queryset(self):
+        return VersaoQuadrante.objects.select_related('gerado_por').only('id', 'numero', 'encontro_id', 'gerado_em', 'gerado_por_id', 'gerado_por__username', 'gerado_por__first_name', 'gerado_por__last_name', 'schema_version')
+
+    def _dados(self, versao):
+        usuario = versao.gerado_por
+        atual = not VersaoQuadrante.objects.filter(encontro_id=versao.encontro_id, numero__gt=versao.numero).exists()
+        return {'id': versao.pk, 'numero': versao.numero, 'encontro_id': versao.encontro_id, 'gerado_em': versao.gerado_em, 'gerado_por': {'id': usuario.pk, 'nome': usuario.get_full_name() or usuario.username}, 'schema_version': versao.schema_version, 'atual': atual}
+
+    def list(self, request):
+        encontro = get_object_or_404(Encontro, pk=self._id(request.query_params.get('encontro')))
+        modelo_equipes_services.exigir_canonico(encontro)
+        return Response([self._dados(v) for v in self._queryset().filter(encontro=encontro).order_by('-numero')])
+
+    def retrieve(self, request, pk=None):
+        versao = get_object_or_404(self._queryset(), pk=self._id(pk))
+        encontro = get_object_or_404(Encontro, pk=versao.encontro_id)
+        modelo_equipes_services.exigir_canonico(encontro)
+        quadrante_services.auditar(encontro, request.user, 'quadrante.versao_consultada', versao.pk, novo={'numero': versao.numero, 'schema_version': versao.schema_version})
+        dados = self._dados(versao)
+        dados['snapshot'] = VersaoQuadrante.objects.filter(pk=versao.pk).values_list('snapshot', flat=True).get()
+        return Response(dados)
+
+    def create(self, request):
+        serializer = VersaoQuadranteCriacaoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        dados = dict(serializer.validated_data)
+        encontro = get_object_or_404(Encontro, pk=dados.pop('encontro_id'))
+        try:
+            versao = quadrante_services.gerar(encontro, request.user, **dados)
+        except django_core_validation_error as error:
+            _erro_de_dominio(error)
+        return Response(self._dados(versao), status=status.HTTP_201_CREATED)
 
 
 class GrupoCorEncontroViewSet(viewsets.GenericViewSet):

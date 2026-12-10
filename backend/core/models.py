@@ -22,6 +22,42 @@ def foto_pre_encontro_upload_to(instance, filename):
     del instance, filename
     return f'pre_encontros/fotos/{uuid4().hex}'
 
+
+class VersaoQuadranteQuerySet(models.QuerySet):
+    def update(self, **kwargs):
+        raise ValidationError('Versões do Quadrante são imutáveis.')
+
+    def delete(self):
+        raise ValidationError('Remoção permitida somente pela retenção.')
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError('Versões do Quadrante são imutáveis.')
+
+
+class VersaoQuadrante(models.Model):
+    encontro = models.ForeignKey('Encontro', on_delete=models.PROTECT)
+    numero = models.PositiveIntegerField()
+    gerado_em = models.DateTimeField(auto_now_add=True)
+    gerado_por = models.ForeignKey(User, on_delete=models.PROTECT)
+    schema_version = models.PositiveIntegerField()
+    snapshot = models.JSONField()
+    justificativa = models.TextField(blank=True, default='')
+    objects = VersaoQuadranteQuerySet.as_manager()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['encontro', 'numero'], name='quadrante_versao_unica'),
+            models.CheckConstraint(condition=models.Q(numero__gt=0), name='quadrante_numero_positivo'),
+        ]
+
+    def save(self, *args, **kwargs):
+        if self.pk and type(self).objects.filter(pk=self.pk).exists():
+            raise ValidationError('Versões do Quadrante são imutáveis.')
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError('Remoção permitida somente pela retenção.')
+
 class Pessoa(models.Model):
     class EstadoCivil(models.TextChoices):
         SOLTEIRO = 'solteiro', 'Solteiro'

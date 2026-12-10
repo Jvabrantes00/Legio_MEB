@@ -1,7 +1,7 @@
 # Quadrante de Encontro
 
-**Situação:** grupos por cores implementados em GE-5b; snapshots, PDFs e
-demais capacidades do Quadrante seguem **NÃO IMPLEMENTADOS**.
+**Situação:** grupos por cores e versões sem saúde da API implementados em
+GE-5b e GE-5c1; PDFs, saúde, interface e demais capacidades seguem **NÃO IMPLEMENTADOS**.
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
@@ -79,11 +79,10 @@ As capabilities `acessar_grupos_cores` e `gerenciar_grupos_cores` controlam a
 seção na aba Equipe, que apresenta grupos, contagens e encontristas e permite
 operações conforme o contexto. Autorização: [matriz](../AUTHORIZATION_MATRIX.md).
 
-Hoje nada lê grupos ou atribuições para gerar versão. Na integração futura,
-GE-5c deverá considerar os grupos por cores e seus encontristas elegíveis
-(D-GE5A-07, D-GE5A-05) e os espaços de anotação coletiva por grupo nos PDFs
-(Q-P8.4). As versões serão snapshots imutáveis, gerados manualmente, e
-alterações posteriores exigirão nova geração; retenção e PDFs seguem as decisões
+GE-5c1 considera os grupos por cores e seus encontristas elegíveis
+(D-GE5A-07, D-GE5A-05); os espaços de anotação coletiva por grupo nos PDFs
+(Q-P8.4) permanecem pendentes. As versões são snapshots imutáveis, gerados manualmente, e
+alterações posteriores exigem nova geração; retenção e PDFs seguem as decisões
 deste documento e da [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md).
 
 ## Campos e documentos
@@ -97,10 +96,35 @@ ficam fora dos dois formatos e devem ser excluídos do snapshot.
 O contato de emergência é dado pessoal: nome, parentesco ou vínculo e
 telefone, somente no detalhado, inclusive para quem não tem permissão de
 saúde, desde que autorizado ao documento. O acesso é protegido e auditado
-(D-GE5A-02). A decisão humana de 2026-12-10 (D4 do [plano GE-5](../workplans/GE_5_QUADRANTE.md))
-determina usar o responsável quando houver, identificado como responsável, e
-informar “não informado” nos demais casos; coleta própria depende de decisão
-antes do uso operacional. Ainda não implementado.
+(D-GE5A-02). D8 prioriza responsável declarado na inscrição, depois responsável
+do cadastro; no ESPPA, na ausência destes, cônjuge se casado ou referência caso
+contrário. Sem contato o snapshot contém null e o futuro PDF dirá “não informado”.
+A finalidade está sujeita a D-GE5A-11; coleta própria depende de decisão.
+
+## API de versões sem saúde (GE-5c1)
+
+`GET /quadrante-versoes/?encontro=ID` lista metadados; `GET /quadrante-versoes/ID/`
+inclui o snapshot e audita a consulta. `POST /quadrante-versoes/` recebe
+`encontro_id`, `justificativa` opcional e `confirmar_remocao_id` opcional, e
+retorna metadados. Outras escritas não são disponibilizadas. Respostas usam
+`Cache-Control: no-store`. Fichas e Diretoria leem; Fichas gera, com Suporte e
+superuser também autorizados. O Encontro deve ser canônico; geração exige
+Escalada ou ESPPA e status agendado, em preparação, em andamento ou finalizado.
+Consulta aceita qualquer status. A terceira geração exige confirmar o id da
+versão mais antiga; geração, remoção e auditoria são transacionais.
+
+O snapshot versão 1 copia encontro, encontristas elegíveis, grupos, equipes,
+funções, trabalhadores alocados ou que trabalharam, sessões e palestrantes;
+exclui CPF, RG, saúde, paróquia, comunidade, foto, apelido, outros grupos e
+MME. São auditadas geração, remoção, consulta de detalhe e negação identificável,
+sem copiar dados pessoais para eventos. A justificativa livre é gravada na versão
+e nos eventos de geração e remoção, mas não é retornada pela API nem integra o
+snapshot. O operador não deve incluir dados pessoais ou de saúde nela (D9); a
+orientação na tela pertence a GE-6.
+
+D10 limita cada geração a 500 encontristas, 50 grupos, 100 equipes, 500 funções,
+1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8. Ao exceder,
+a API retorna 400 com `codigo`, `limite` e `maximo`, sem escrita ou auditoria.
 
 O resumido não contém saúde. No detalhado, saúde fica restrita a quem tem
 acesso autorizado: alergias, restrições alimentares, medicamentos de uso
@@ -160,8 +184,8 @@ Restam catálogo de motivos, decisão sobre superuser e saúde, prazo de backup,
 limite de L-11, conferências técnicas e layout. D-GE5A-11 exige validação
 institucional e jurídica formal de finalidade, base legal, necessidade e
 minimização, inclusive para menores, antes da disponibilização operacional;
-não impede desenvolvimento autorizado com dados fictícios. G3-P1..P7 e a
-proposta GE-2C permanecem pendentes conforme o
+não impede desenvolvimento autorizado com dados fictícios. As pendências
+G3-P1..P7 e o catálogo real de equipes permanecem conforme o
 [plano](../workplans/GE_5_QUADRANTE.md). O histórico de decisões D-Q1..D-Q10,
 Q-P1..Q-P13 e SAN-Q-01/02, a Revisão 4 e o registro de homologação estão nos
 registros externos, fora do repositório.

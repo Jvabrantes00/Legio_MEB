@@ -55,6 +55,19 @@ class StrictCommandSerializer(serializers.Serializer):
         return super().to_internal_value(data)
 
 
+class VersaoQuadranteCriacaoSerializer(StrictCommandSerializer):
+    encontro_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    justificativa = serializers.CharField(required=False, allow_blank=True, max_length=500, trim_whitespace=True, default='')
+    confirmar_remocao_id = serializers.IntegerField(required=False, min_value=1, max_value=2**63 - 1)
+
+    def to_internal_value(self, data):
+        if hasattr(data, 'keys') and set(data) - set(self.fields):
+            raise serializers.ValidationError({'campos_extras': ['Campos não permitidos.']})
+        if hasattr(data, 'keys') and 'justificativa' in data and not isinstance(data['justificativa'], str):
+            raise serializers.ValidationError({'justificativa': ['Informe um texto.']})
+        return super().to_internal_value(data)
+
+
 class GrupoCorCriacaoSerializer(StrictCommandSerializer):
     encontro_id = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
     nome = serializers.CharField(max_length=40, trim_whitespace=False)

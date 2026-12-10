@@ -1,7 +1,8 @@
 # GE-5 — Plano do Quadrante
 
-GE-5a foi homologado; GE-5b implementou grupos por cores. Snapshots, PDFs e
-demais capacidades do Quadrante estão **NÃO IMPLEMENTADOS**.
+GE-5a foi homologado; GE-5b implementou grupos por cores e GE-5c1 implementou
+versões sem saúde na API. PDFs, saúde, interface e demais capacidades estão
+**NÃO IMPLEMENTADOS**.
 Este plano registra sequência recomendada e gates, sem autorizar pacotes
 futuros. Um escritor por vez; paralelismo exige autorização específica e não
 permite dois escritores simultâneos.
@@ -17,7 +18,7 @@ permite dois escritores simultâneos.
    template. Catálogo real e marcação de dados existentes permanecem pendentes.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
-7. GE-5c: **não iniciado nem autorizado**; dividido conforme decisões abaixo.
+7. GE-5c: GE-5c1 implementado; GE-5c2 e GE-5c3 permanecem pendentes.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
@@ -27,21 +28,30 @@ primeira versão (D-GE5A-13). Cada pacote requer autorização própria.
 
 ## Decisões humanas de 2026-12-10
 
-As decisões abaixo estão **DECIDIDAS e NÃO implementadas**, salvo GE-2C:
+As decisões abaixo são aplicadas em GE-5c1 quando pertinentes; os demais
+pacotes permanecem pendentes:
 
 - D1: sequência GE-2C, GE-5c1 (versões sem saúde, só API), GE-5c2
   (PDF resumido e detalhado sem saúde), GE-5c3 (saúde), depois GE-6.
 - D2: primeiro Escalada e ESPPA.
 - D3: geração somente em agendado, em preparação, em andamento e finalizado;
   consulta de versões em qualquer status.
-- D4: contato de emergência usa o responsável quando houver, identificado como
-  responsável, e “não informado” nos demais; coleta própria a decidir antes
-  do uso operacional.
+- D4: contato de emergência prioriza responsável; D8 detalha as reservas ESPPA.
+  Coleta própria permanece a decidir antes do uso operacional.
 - D5: equipe inclui alocado e trabalhou; exclui aguardando alocação, faltou e
   retirado.
 - D6: telefone, e-mail e endereço declarados na inscrição da edição; cadastro
   como reserva.
 - D7: geração pelo Suporte exige justificativa.
+- D8: responsável declarado, depois responsável do cadastro; no ESPPA, na ausência
+  de responsável, cônjuge se casado ou referência caso contrário. Sem contato,
+  null; o futuro PDF informará a ausência. Finalidade sujeita a D-GE5A-11.
+- D9: justificativa livre, até 500 caracteres, sem espaços nas pontas, obrigatória
+  para quem não tem Fichas; gravada na versão e auditoria, não exposta na API.
+  Operadores não devem incluir dados pessoais ou de saúde; orientação em GE-6.
+- D10: limites por geração: 500 encontristas, 50 grupos, 100 equipes, 500
+  funções, 1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8;
+  excesso retorna 400 sem criação, remoção ou auditoria.
 
 ## Gates
 
