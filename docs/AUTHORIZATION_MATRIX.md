@@ -253,7 +253,7 @@ Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 ## Quadrante (grupos por cores e API de versões sem saúde)
 
 Grupos por cores estão implementados no backend e na tela; GE-5c1 implementa
-versões sem saúde na API. PDFs, saúde e interface das versões estão pendentes.
+versões e GE-5c2 PDFs sem saúde na API. Saúde e interface das versões estão pendentes.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
 GE-5c1: Fichas e Diretoria consultam versões do Quadrante; Fichas gera.
@@ -261,6 +261,8 @@ Suporte e superuser também acessam e geram; quem não tem Fichas deve justifica
 Consulta de detalhe e acesso negado identificável são auditados, assim como
 geração e remoção por retenção. A justificativa livre não é retornada pela API;
 o operador não deve incluir nela dados pessoais ou de saúde (D9).
+GE-5c2 permite a Fichas, Diretoria, Suporte e superuser baixar ambos os PDFs
+sem justificativa; cada download é auditado antes da entrega, sem dados pessoais.
 
 | Ação | Fichas | Diretoria | Suporte | Demais papéis |
 |---|---|---|---|---|
@@ -291,5 +293,5 @@ superuser à saúde permanecem pendentes (D-GE5A-01..04, SAN-Q-02).
 A policy de cuidados do Pré-Encontro em `permissions.py:267` é distinta: ela
 abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
 Não se aplica ao Quadrante; a autorização de versões GE-5c1 é própria e as
-capacidades de saúde e PDFs permanecem pendentes. Ver
+capacidades de saúde permanecem pendentes. Ver
 [especificação](domain/ENCOUNTER_QUADRANTE.md).

@@ -118,6 +118,8 @@ class QuadranteVersoesTests(AuthenticatedAPITestCase):
         detalhe = self.client.get(f'{self.url}{pk}/')
         self.assertEqual(detalhe.status_code, 200)
         snap = detalhe.json()['snapshot']
+        self.assertEqual(snap['schema_version'], 2)
+        self.assertIsNone(snap['encontristas'][0]['apelido'])
         self.assertEqual(snap['encontristas'][0]['nome'], 'Nome cadastrado')
         self.assertEqual(snap['encontristas'][0]['idade'], 30)
         self.assertEqual(snap['encontristas'][0]['telefone'], '999')
@@ -176,10 +178,10 @@ class QuadranteVersoesTests(AuthenticatedAPITestCase):
         self.assertEqual((contato['telefone'], contato['email']), ('999', 'cadastro@example.test'))
         self.assertEqual((contato['contato_emergencia']['origem'], contato['contato_emergencia']['vinculo']), ('referencia', 'Amigo(a)'))
         responsavel = ResponsavelPessoa.objects.create(pessoa=pessoa, nome='Principal', principal=True)
-        self.assertEqual(quadrante._contato(inscricao.pk, pessoa.pk, 'Esppa')['nome'], 'Principal')
+        self.assertEqual(quadrante._snapshot(self.encontro)['encontristas'][0]['contato_emergencia']['nome'], 'Principal')
         responsavel.delete()
         esppa.delete()
-        self.assertIsNone(quadrante._contato(inscricao.pk, pessoa.pk, 'Esppa'))
+        self.assertIsNone(quadrante._snapshot(self.encontro)['encontristas'][0]['contato_emergencia'])
 
     def test_limites_sem_efeitos(self):
         self.pessoa_elegivel()
@@ -234,6 +236,10 @@ class QuadranteVersoesTests(AuthenticatedAPITestCase):
         self.assertEqual([m['nome'] for m in snap['equipes'][0]['funcoes'][0]['membros']], ['alocado', 'trabalhou'])
         self.assertEqual(snap['sessoes'][0]['status'], 'cancelada')
         self.assertEqual([(p['nome'], p['externo']) for p in snap['sessoes'][0]['palestrantes']], [('Interno', False), ('Externo', True)])
+        palestrantes = snap['sessoes'][0]['palestrantes']
+        self.assertEqual(palestrantes[0]['pessoa_id'], perfil.pessoa_id)
+        self.assertIsNone(palestrantes[1]['pessoa_id'])
+        self.assertEqual({p['pessoa_id'] for p in snap['pessoas']}, {perfil.pessoa_id, *[m['pessoa_id'] for m in snap['equipes'][0]['funcoes'][0]['membros']]})
 
     def test_justificativa_e_permissoes_de_escrita(self):
         for nome, superuser in (('Suporte', False), ('superuser', True)):

@@ -1,7 +1,8 @@
 # Quadrante de Encontro
 
-**Situação:** grupos por cores e versões sem saúde da API implementados em
-GE-5b e GE-5c1; PDFs, saúde, interface e demais capacidades seguem **NÃO IMPLEMENTADOS**.
+**Situação:** grupos por cores, versões sem saúde e PDFs sem saúde na API
+implementados em GE-5b, GE-5c1 e GE-5c2; saúde, interface das versões e fotos
+seguem **NÃO IMPLEMENTADOS**.
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
@@ -80,8 +81,8 @@ seção na aba Equipe, que apresenta grupos, contagens e encontristas e permite
 operações conforme o contexto. Autorização: [matriz](../AUTHORIZATION_MATRIX.md).
 
 GE-5c1 considera os grupos por cores e seus encontristas elegíveis
-(D-GE5A-07, D-GE5A-05); os espaços de anotação coletiva por grupo nos PDFs
-(Q-P8.4) permanecem pendentes. As versões são snapshots imutáveis, gerados manualmente, e
+(D-GE5A-07, D-GE5A-05); GE-5c2 inclui espaços de anotação nos PDFs.
+As versões são snapshots imutáveis, gerados manualmente, e
 alterações posteriores exigem nova geração; retenção e PDFs seguem as decisões
 deste documento e da [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md).
 
@@ -89,8 +90,8 @@ deste documento e da [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md
 
 A idade é calculada na data de início dos três dias e congelada no snapshot
 (D-GE5A-08); a disponibilidade dessa data no modelo requer conferência. Nome
-completo e idade constam dos dois PDFs. Data de nascimento, telefone, e-mail
-e endereço constam somente do detalhado. CPF, RG e histórico médico completo
+completo e idade constam dos dois PDFs. Dia e mês de aniversário, telefone,
+e-mail e endereço constam somente do detalhado. CPF, RG e histórico médico completo
 ficam fora dos dois formatos e devem ser excluídos do snapshot.
 
 O contato de emergência é dado pessoal: nome, parentesco ou vínculo e
@@ -98,7 +99,7 @@ telefone, somente no detalhado, inclusive para quem não tem permissão de
 saúde, desde que autorizado ao documento. O acesso é protegido e auditado
 (D-GE5A-02). D8 prioriza responsável declarado na inscrição, depois responsável
 do cadastro; no ESPPA, na ausência destes, cônjuge se casado ou referência caso
-contrário. Sem contato o snapshot contém null e o futuro PDF dirá “não informado”.
+contrário. Sem contato o snapshot contém null e o PDF informa “não informado”.
 A finalidade está sujeita a D-GE5A-11; coleta própria depende de decisão.
 
 ## API de versões sem saúde (GE-5c1)
@@ -113,10 +114,12 @@ Escalada ou ESPPA e status agendado, em preparação, em andamento ou finalizado
 Consulta aceita qualquer status. A terceira geração exige confirmar o id da
 versão mais antiga; geração, remoção e auditoria são transacionais.
 
-O snapshot versão 1 copia encontro, encontristas elegíveis, grupos, equipes,
-funções, trabalhadores alocados ou que trabalharam, sessões e palestrantes;
-exclui CPF, RG, saúde, paróquia, comunidade, foto, apelido, outros grupos e
-MME. São auditadas geração, remoção, consulta de detalhe e negação identificável,
+O snapshot versão 2 acrescenta apelido e dados cadastrais de equipe e
+palestrantes internos ao conteúdo da versão 1; inclui encontro, encontristas
+elegíveis, grupos, equipes, funções, trabalhadores, sessões e palestrantes.
+Exclui CPF, RG, saúde, paróquia, comunidade, foto, outros grupos e MME.
+Versões 1 já gravadas não são alteradas. São auditadas geração, remoção,
+consulta de detalhe, download e negação identificável,
 sem copiar dados pessoais para eventos. A justificativa livre é gravada na versão
 e nos eventos de geração e remoção, mas não é retornada pela API nem integra o
 snapshot. O operador não deve incluir dados pessoais ou de saúde nela (D9); a
@@ -125,9 +128,26 @@ orientação na tela pertence a GE-6.
 D10 limita cada geração a 500 encontristas, 50 grupos, 100 equipes, 500 funções,
 1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8. Ao exceder,
 a API retorna 400 com `codigo`, `limite` e `maximo`, sem escrita ou auditoria.
+D20 limita a 10 dias de calendário, com a mesma resposta de limite. D21 limita
+a leitura na geração a três versões: mais de duas retorna 409
+`retencao_inconsistente`; a listagem retorna no máximo as duas mais recentes.
 
-O resumido não contém saúde. No detalhado, saúde fica restrita a quem tem
-acesso autorizado: alergias, restrições alimentares, medicamentos de uso
+GE-5c2 adiciona `GET /quadrante-versoes/ID/pdf/resumido/` e
+`GET /quadrante-versoes/ID/pdf/detalhado/` para Fichas, Diretoria, Suporte e
+superuser, sem justificativa no download. O resumido é armazenado com hash e
+versão de template; o detalhado é gerado sob demanda. Os dois têm limite de
+10 MiB. Versões anteriores sem PDF retornam 409 `versao_sem_pdf`.
+Downloads são auditados sem dados pessoais; falha de auditoria impede entrega.
+O detalhado contém contatos e aviso de confidencialidade e ausência de saúde;
+o resumido não contém contatos. Ambos reservam espaço de foto sem imagem e
+anotações em papel. D22 registra medição com dados fictícios: caso típico de
+6 s no resumido e 9 s no detalhado; caso máximo nos limites D10 de 58 s e 98 s,
+respectivamente. Os tempos foram aceitos sem mudança de código; o tempo limite
+da requisição permanece pendente para a preparação de produção. Downloads
+simultâneos não têm limite neste pacote.
+
+O resumido não contém saúde. A futura inclusão de saúde no detalhado fica
+restrita a quem tem acesso autorizado: alergias, restrições alimentares, medicamentos de uso
 contínuo, condições relevantes, necessidades especiais e observações
 pertinentes (Q-P8.2, SAN-Q-02). L-11 opção A prevê lista fechada por essas
 categorias, mapeamento humano dos campos não classificados, orientação de
@@ -135,10 +155,8 @@ minimização, ausência de texto livre em logs e revisão humana opcional antes
 da geração. O limite de 300 caracteres é sugestão pendente de confirmação;
 finalidade, necessidade e tratamento de menores dependem de D-GE5A-11.
 
-Ambos os PDFs preveem espaços para anotações individuais por encontrista e
-coletivas por grupo, em papel, sem anotação digital (Q-P8.4). O layout, a
-lista exata adicional de campos do resumido e a referência visual
-`QUADRANTE ESPPA.pdf` aguardam homologação e conferência.
+Ambos os PDFs incluem espaços para anotações individuais por encontrista e
+coletivas por grupo em papel (Q-P8.4). A aprovação visual humana está pendente.
 
 ## Versões, retenção e acesso
 
@@ -150,13 +168,14 @@ Correções, inclusive após o encerramento do Encontro, exigem nova geração
 manual, que se torna a versão atual (Q-P10).
 
 Ao gerar versão que elimine a mais antiga, deve haver aviso prévio; a remoção
-auditada elimina os PDFs sob controle do sistema e o snapshot, inclusive saúde.
+auditada elimina os PDFs sob controle do sistema e o snapshot; a futura
+inclusão de saúde seguirá a mesma retenção.
 Documentos já baixados não podem ser presumidos revogados (D-GE5A-10). Os
 backups seguem a política geral do SIA, com criptografia, controle de acesso,
 expiração automática e reaplicação da retenção após restauração antes de
 liberar dados; o prazo numérico depende de aprovação (D-GE5A-10.1).
 
-Somente o PDF resumido será armazenado; o detalhado será gerado sob demanda
+Somente o PDF resumido é armazenado; o detalhado é gerado sob demanda
 do mesmo snapshot, preservando a versão do template (D-GE5A-12). Sem
 permissão de saúde, o mesmo detalhado omite saúde com aviso inequívoco; o
 backend decide os campos a cada download e não embute os dados omitidos

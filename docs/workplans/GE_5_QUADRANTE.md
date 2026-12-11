@@ -1,8 +1,8 @@
 # GE-5 — Plano do Quadrante
 
 GE-5a foi homologado; GE-5b implementou grupos por cores e GE-5c1 implementou
-versões sem saúde na API. PDFs, saúde, interface e demais capacidades estão
-**NÃO IMPLEMENTADOS**.
+versões sem saúde na API. GE-5c2 implementa PDFs sem saúde no backend; saúde,
+interface e fotos permanecem **NÃO IMPLEMENTADOS**.
 Este plano registra sequência recomendada e gates, sem autorizar pacotes
 futuros. Um escritor por vez; paralelismo exige autorização específica e não
 permite dois escritores simultâneos.
@@ -19,8 +19,8 @@ permite dois escritores simultâneos.
    existentes permanecem pendentes.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
-7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2 e
-   GE-5c3 permanecem pendentes.
+7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
+   implementado; GE-5c3 permanece pendente.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
@@ -47,13 +47,27 @@ pacotes permanecem pendentes:
 - D7: geração pelo Suporte exige justificativa.
 - D8: responsável declarado, depois responsável do cadastro; no ESPPA, na ausência
   de responsável, cônjuge se casado ou referência caso contrário. Sem contato,
-  null; o futuro PDF informará a ausência. Finalidade sujeita a D-GE5A-11.
+  null; o PDF informa a ausência. Finalidade sujeita a D-GE5A-11.
 - D9: justificativa livre, até 500 caracteres, sem espaços nas pontas, obrigatória
   para quem não tem Fichas; gravada na versão e auditoria, não exposta na API.
   Operadores não devem incluir dados pessoais ou de saúde; orientação em GE-6.
 - D10: limites por geração: 500 encontristas, 50 grupos, 100 equipes, 500
   funções, 1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8;
   excesso retorna 400 sem criação, remoção ou auditoria.
+- D11: resumido sem contatos; D12: detalhado confidencial com aviso de ausência
+  de saúde; D13: resumido gerado e armazenado com a versão.
+- D14: download sem justificativa, sempre auditado; D15: layout institucional;
+  D16: somente backend, com aprovação visual antes do commit.
+- D17: contatos de equipe e palestrantes internos no detalhado, snapshot 2;
+  D18: apelido e espaço de foto sem foto; D19: sem capa.
+- D20: máximo de 10 dias por geração, excedente retorna 400 sem efeitos.
+- D21: geração lê até três versões e recusa mais de duas com 409; lista exibe
+  até duas. PDFs têm limite de 10 MiB. Tempo de renderização e downloads
+  simultâneos não têm limite neste pacote.
+- D22: medição com dados fictícios: caso típico 6 s no resumido e 9 s no
+  detalhado; caso máximo nos limites D10 58 s e 98 s, respectivamente. Aceito
+  sem mudança de código; o tempo limite da requisição fica pendente para a
+  preparação de produção.
 
 ## Gates
 

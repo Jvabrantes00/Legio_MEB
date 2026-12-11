@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 
 from django.core.exceptions import ValidationError as django_core_validation_error
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from rest_framework import filters, mixins, status, viewsets
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.decorators import api_view, permission_classes, action
@@ -3589,7 +3589,7 @@ class VersaoQuadranteViewSet(viewsets.GenericViewSet):
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
-        response['Cache-Control'] = 'no-store'
+        response['Cache-Control'] = 'no-store, private' if getattr(self, 'action', None) == 'pdf' and response.status_code == 200 else 'no-store'
         return response
 
     def permission_denied(self, request, message=None, code=None):
@@ -3624,7 +3624,40 @@ class VersaoQuadranteViewSet(viewsets.GenericViewSet):
     def list(self, request):
         encontro = get_object_or_404(Encontro, pk=self._id(request.query_params.get('encontro')))
         modelo_equipes_services.exigir_canonico(encontro)
-        return Response([self._dados(v) for v in self._queryset().filter(encontro=encontro).order_by('-numero')])
+        return Response([self._dados(v) for v in self._queryset().filter(encontro=encontro).order_by('-numero')[:2]])
+
+    @action(detail=True, methods=['get'], url_path=r'pdf/(?P<formato>resumido|detalhado)')
+    def pdf(self, request, pk=None, formato=None):
+        import hashlib
+        from .models import VersaoQuadrantePdf
+        from .services import quadrante_pdf
+
+        versao = get_object_or_404(VersaoQuadrante.objects.select_related('encontro'), pk=self._id(pk))
+        modelo_equipes_services.exigir_canonico(versao.encontro)
+        pdf = VersaoQuadrantePdf.objects.filter(versao_id=versao.pk).first()
+        if pdf is None:
+            return Response({'codigo': 'versao_sem_pdf'}, status=409)
+        if formato == 'resumido':
+            conteudo = bytes(pdf.resumido)
+            if hashlib.sha256(conteudo).hexdigest() != pdf.sha256:
+                raise quadrante_services.PdfIndisponivel()
+        else:
+            try:
+                if pdf.template_version != quadrante_pdf.TEMPLATE_VERSION:
+                    raise ValueError('Template indisponível')
+                conteudo = quadrante_pdf.renderizar_pdf(versao.snapshot, formato, numero=versao.numero, gerado_em=versao.gerado_em)
+            except Exception:
+                raise quadrante_services.PdfIndisponivel() from None
+        quadrante_services.verificar_pdf(conteudo)
+        try:
+            quadrante_services.auditar(versao.encontro, request.user, 'quadrante.pdf_baixado', versao.pk, novo={'numero': versao.numero, 'schema_version': versao.schema_version, 'formato': formato})
+        except Exception:
+            raise quadrante_services.PdfIndisponivel() from None
+        resposta = HttpResponse(conteudo, content_type='application/pdf')
+        resposta['Content-Disposition'] = f'attachment; filename="quadrante-{versao.encontro_id}-v{versao.numero}-{formato}.pdf"'
+        resposta['Cache-Control'] = 'no-store, private'
+        resposta['X-Content-Type-Options'] = 'nosniff'
+        return resposta
 
     def retrieve(self, request, pk=None):
         versao = get_object_or_404(self._queryset(), pk=self._id(pk))

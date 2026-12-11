@@ -1,0 +1,46 @@
+{% if cartao %}<div class="cartao"><div class="foto">{{ cartao.iniciais }}</div><div class="dados"><strong>{{ cartao.nome }}</strong>{% if cartao.apelido %} ({{ cartao.apelido }}){% endif %}{% if cartao.status %}<div>{{ cartao.status }}{% if cartao.externo %} – externo{% endif %}</div>{% endif %}{% if not cartao.externo %}{% if detalhado %}<div>Endereço: {{ cartao.endereco }}</div><div>Telefone: {{ cartao.telefone }}</div><div>E-mail: {{ cartao.email }}</div><div>Aniversário: {% if cartao.aniversario %}{{ cartao.aniversario }}{% if cartao.idade != None %} – {{ cartao.idade }} anos{% endif %}{% else %}não informado{% endif %}</div>{% if cartao.encontrista %}<div>Contato de emergência: {% if cartao.contato %}{{ cartao.contato.nome }}{% if cartao.contato.vinculo %} ({{ cartao.contato.vinculo }}){% endif %} {{ cartao.contato.telefone|default:'não informado' }}{% else %}não informado{% endif %}</div>{% endif %}{% else %}<div>{% if cartao.idade != None %}{{ cartao.idade }} anos{% else %}idade não informada{% endif %}</div>{% endif %}{% endif %}{% if cartao.encontrista %}<div class="pauta"></div><div class="pauta"></div><div class="pauta"></div>{% endif %}</div></div>{% else %}<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><style>
+@page { size: A4 portrait; margin: 29mm 14mm 24mm;
+ @top-center { content: element(cabecalho); vertical-align: top; padding-top: 5mm }
+ @bottom-center { content: element(rodape); vertical-align: top; padding-top: 3mm } }
+* { box-sizing: border-box }
+body { font: 9pt "Liberation Serif", serif; margin: 0 }
+header { position: running(cabecalho); width: 182mm; height: 21mm }
+header > div, footer > div { position: relative; width: 182mm; height: 21mm }
+svg { position: absolute; left: 0; top: 0 }
+.titulo, .data, .confidencial, .inst { position: absolute; left: 0; width: 128mm; text-align: center; overflow: hidden }
+.titulo { bottom: 14.5mm; max-height: 7mm; line-height: 3.5mm; font-size: 10pt; font-weight: bold; overflow-wrap: anywhere }
+.data { top: 8.5mm; font-size: 8pt }
+.confidencial { top: 12.5mm; font-size: 8pt; font-weight: bold }
+.marca { position: absolute; left: 141mm; top: 0; width: 41mm; height: 14mm }
+.marca img { position: absolute; left: 0; top: 0; width: 14mm; height: 14mm }
+.marca span { position: absolute; left: 15.5mm; white-space: nowrap; font-family: "Liberation Sans", sans-serif; font-weight: bold; line-height: 1 }
+.m1 { top: 1.6mm; font-size: 8pt } .m2 { top: 5mm; font-size: 12.5pt } .m3 { top: 10.4mm; font-size: 4.6pt }
+footer { position: running(rodape); width: 182mm; height: 21mm }
+.inst { top: 3mm; font-size: 8pt; line-height: 1.25 }
+.pagina { position: absolute; left: 150mm; width: 28mm; top: 4mm; text-align: center; font-size: 9pt }
+.pagina:after { content: counter(page) }
+.colunas { column-count: 2; column-gap: 7mm }
+.nova-pagina { break-before: page }
+.barra { background: #ddd; border: 0.5pt solid black; text-align: center; font-weight: bold; padding: 1mm; break-after: avoid; overflow-wrap: anywhere }
+.cartao { break-inside: avoid; border-bottom: 0.3pt solid #888; padding: 1.5mm 0; display: flex; gap: 2mm; overflow-wrap: anywhere }
+.foto { width: 12mm; height: 16mm; flex: 0 0 12mm; border: 0.4pt solid #999; color: #888; display: flex; justify-content: center; align-items: center }
+.dados { min-width: 0; flex: 1 }
+.pauta { height: 4mm; border-bottom: 0.3pt solid #aaa }
+.anotacoes { break-inside: avoid; padding: 2mm 0 }
+</style></head><body>
+<header><div>
+<svg width="182mm" height="21mm" viewBox="0 0 182 21"><path d="M0 7 H128 L140 16 H182" fill="none" stroke="#000" stroke-width="0.6"/></svg>
+<div class="titulo">{{ encontro_nome }}</div><div class="data">{{ data }}</div>
+{% if detalhado %}<div class="confidencial">CONFIDENCIAL – Este documento não contém dados de saúde</div>{% endif %}
+<div class="marca"><img src="{{ logo }}" alt=""><span class="m1">Movimento</span><span class="m2">ESCALADA</span><span class="m3">ARQUIDIOCESE DE BRASÍLIA</span></div>
+</div></header>
+<footer><div>
+<svg width="182mm" height="21mm" viewBox="0 0 182 21"><path d="M0 1 H128 L140 10 H182" fill="none" stroke="#000" stroke-width="0.6"/></svg>
+<div class="inst">Sistema Integrado do Alpinista – SIA – Pasta Fichas<br>http://www.escalada.org.br<br>Versão {{ numero }} – gerada em {{ gerado_em }}</div>
+<div class="pagina"></div>
+</div></footer>
+{% for secao in equipes %}{% if forloop.first %}<main class="colunas">{% endif %}<div class="barra">{{ secao.titulo }}{% if not secao.pessoas %} – sem integrantes{% endif %}</div>{% for pessoa in secao.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}{% if forloop.last %}</main>{% endif %}{% empty %}<main></main>{% endfor %}
+<section class="colunas nova-pagina">{% for secao in sessoes %}<div class="barra">{{ secao.titulo }}</div>{% for pessoa in secao.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}{% endfor %}</section>
+<section class="colunas nova-pagina">{% for grupo in grupos %}<div class="barra" style="background-color:{{ grupo.cor }};color:{{ grupo.texto }}">{{ grupo.titulo }}</div>{% for pessoa in grupo.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}<div class="anotacoes">Anotações do grupo{% for linha in linhas_grupo %}<div class="pauta"></div>{% endfor %}</div>{% endfor %}</section>
+</body></html>{% endif %}
