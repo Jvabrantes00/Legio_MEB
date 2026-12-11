@@ -2,10 +2,10 @@
 
 **Situação:** grupos por cores, versões sem saúde e PDFs sem saúde na API
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
-versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a inclui
-armazenamento protegido de saúde, grupo e função de permissão; exposição de
-saúde e fotos seguem não implementadas. Evidências das etapas anteriores estão
-no [Handoff](../HANDOFF.md); GE-5c3a ainda não tem evidências registradas ali.
+versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a publicado
+na branch (`01f2a3d`, informado) inclui armazenamento protegido de saúde, grupo
+e função de permissão; exposição de saúde e fotos seguem não implementadas.
+Evidências estão no [Handoff](../HANDOFF.md).
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).

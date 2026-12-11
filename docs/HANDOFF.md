@@ -1,5 +1,30 @@
 # Handoff 
 
+## Atualização de 2026-12-11 (pós-GE-5c3a)
+
+GE-5c3a `01f2a3d` guarda saúde protegida na versão; detalhes no
+[domínio](domain/ENCOUNTER_QUADRANTE.md). Segundo humano/ARCH, publicado na branch,
+sem merge na main nem deploy. Evidências informadas: testes executados pelo humano
+após a única correção, não reexecutados nesta documentação; SQLite focado 173 OK
+(5 pulados), check e makemigrations sem pendências;
+PostgreSQL descartável 173 OK, sem falhas ou regressão frente à base de 167.
+Revisão independente por leitura aprovada; frontend não mudou.
+
+Segundo humano/ARCH, core `0058_quadrante_saude` aplicada em `sia_homolog` e
+`sia_dev`, com backup prévio verificado de cada banco; tabela nova vazia e grupo
+“Saúde do Quadrante” sem membros. Restauração dos backups não ensaiada. Serviços
+religados; a aba recusou, como esperado, Encontro de modelo legado. Histórico em
+Encontro canônico e geração com saúde não foram verificados em banco real.
+
+O ambiente exige `SIA_QUADRANTE_SAUDE_KEY`: sem chave válida, gerar versão retorna
+409. Chave exclusiva por ambiente, guardada fora dos backups; sem rotação nesta
+versão, perdê-la torna ilegível a saúde já cifrada. Segundo humano/ARCH, a chave
+local é compartilhada pelos dois bancos e há cópia guardada pelo humano.
+Pendentes: PDF com saúde, motivo, auditoria de acesso à saúde e tela; validação
+institucional e jurídica (D-GE5A-11) antes de uso com dados reais; prazo de guarda
+de backups, chave própria para produção, fotos e, no GE-8, build e regressão
+PostgreSQL completa.
+
 ## Atualização de 2026-12-11 (pós-GE-6)
 
 GE-6 `29df8b1` entrega a tela das versões sem saúde; detalhes no
@@ -178,9 +203,10 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 ## Pendências conhecidas
 
 - O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
-  versões e PDFs sem saúde na API e a tela das versões sem saúde foram implementados. Permanecem pendentes limite de
-  L-11, motivos de acesso, superuser, backup, validação institucional e jurídica,
-  conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
+  versões e PDFs sem saúde na API, tela das versões sem saúde e armazenamento
+  protegido de saúde foram implementados. Limite de L-11, motivos de acesso e
+  superuser foram decididos em D33, D35 e D36. Permanecem pendentes backup,
+  validação institucional e jurídica e conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
   fictícias, conforme informado. Consulte
   [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
   [plano GE-5](workplans/GE_5_QUADRANTE.md).

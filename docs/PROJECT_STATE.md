@@ -1,5 +1,11 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-11 (pós-GE-5c3a)
+
+- GE-5c3a publicado na branch e 0058 aplicada, segundo humano/ARCH; evidências e
+  ressalvas no [Handoff](HANDOFF.md). Exposição de saúde e fotos não implementadas;
+  nenhum próximo pacote autorizado.
+
 ## Atualização de 2026-12-11 (pós-GE-6)
 
 - GE-6 homologado e publicado na branch, segundo humano/ARCH; evidências e
