@@ -1,5 +1,12 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-10 (pós-GE-5c1)
+
+- GE-2C `5d130b5` e GE-5c1 `e27fb48` publicados, segundo humano/ARCH;
+  evidências e pendências no [Handoff](HANDOFF.md).
+- GE-5c2 (PDF sem saúde) é o próximo, não iniciado nem autorizado. PDFs,
+  saúde e interface das versões não estão implementados.
+
 ## Atualização de 2026-12-10 (pós-GE-5b)
 
 - GE-5b1 `d050585` e GE-5b2 `2fe9ef1` implementam grupos por cores;

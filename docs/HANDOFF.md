@@ -1,5 +1,32 @@
 # Handoff 
 
+## Atualização de 2026-12-10 (pós-GE-5c1)
+
+GE-2C `5d130b5` acrescenta coordenação às funções e a copia do template;
+GE-5c1 `e27fb48` entrega versões do Quadrante sem saúde na API. Contratos no
+[domínio](domain/ENCOUNTER_QUADRANTE.md) e permissões na [matriz](AUTHORIZATION_MATRIX.md).
+Segundo humano/ARCH, ambos foram publicados na branch, sem merge na main nem deploy.
+
+Evidências informadas, não reexecutadas: GE-2C, SQLite 121 OK (5 pulados) e
+PostgreSQL 121 sem falhas ou regressões; GE-5c1, SQLite 114 OK (5 pulados) e
+PostgreSQL 114 sem falhas ou regressões, incluindo gerações simultâneas.
+Check e makemigrations sem pendências; revisão independente por leitura aprovada
+em ambos. Frontend não alterado; suíte completa não consta dessas evidências.
+
+Segundo humano/ARCH, migrations core `0055_roles_coordenacao` e
+`0056_versoes_quadrante` aplicadas em `sia_homolog` e `sia_dev`, com backup
+prévio de cada banco; outros ambientes precisarão aplicá-las. Após 0055 a aba
+Equipe abriu sem erro; após 0056 um Encontro abriu sem erro. Não houve
+homologação funcional de GE-5c1, pois não há tela, nem exercício da API de
+versões nesses bancos; homologação funcional fica para GE-6. Backups pré-0054,
+pré-0055 e pré-0056 preservados; não apagar sem autorização. Restauração nunca
+ensaiada, conforme informado.
+
+Funções existentes permanecem sem marca de coordenação até definição do catálogo
+real e marcação dos dados; o snapshot copia essa marca. Justificativa é texto
+livre: orientar operadores no GE-6. Finalidade do contato de emergência sujeita
+a D-GE5A-11; decisões anteriores ao GE-5c3 estão no [plano](workplans/GE_5_QUADRANTE.md).
+
 ## Atualização de 2026-12-10
 
 GE-5b1 `d050585` e GE-5b2 `2fe9ef1`: grupos por cores implementados;
@@ -115,10 +142,11 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 ## Pendências conhecidas
 
-- O Quadrante foi especificado e homologado em GE-5a; além dos grupos por
-  cores, suas capacidades não estão implementadas. Permanecem pendentes limite de L-11, motivos de acesso,
-  superuser, backup, validação institucional e jurídica, conferências técnicas
-  e layout. Consulte [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
+- O Quadrante foi especificado e homologado em GE-5a; grupos por cores e
+  versões sem saúde na API foram implementados. Permanecem pendentes limite de
+  L-11, motivos de acesso, superuser, backup, validação institucional e jurídica,
+  conferências técnicas e layout. Consulte
+  [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
   [plano GE-5](workplans/GE_5_QUADRANTE.md).
 - Suíte PostgreSQL completa no HEAD não verificada. No baseline `8f98fdd6`
   houve 27 falhas registradas: 26 envolvendo `FOR UPDATE` em

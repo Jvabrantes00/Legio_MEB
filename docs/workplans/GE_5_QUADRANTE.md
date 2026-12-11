@@ -14,11 +14,13 @@ permite dois escritores simultâneos.
    banco exige autorização específica.
 3. GE-4: interface de Formação, sessões e palestrantes.
 4. GE-3B: restrição de status no backend, antes de GE-5c (G3-P1).
-5. GE-2C: **implementado**; atributo explícito de coordenação copiado do
-   template. Catálogo real e marcação de dados existentes permanecem pendentes.
+5. GE-2C: **concluído e publicado** (`5d130b5`, informado); atributo explícito
+   de coordenação copiado do template. Catálogo real e marcação de dados
+   existentes permanecem pendentes.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
-7. GE-5c: GE-5c1 implementado; GE-5c2 e GE-5c3 permanecem pendentes.
+7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2 e
+   GE-5c3 permanecem pendentes.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
