@@ -22,7 +22,7 @@ permite dois escritores simultâneos.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
-   **concluído e publicado** (`8b18b0c`, informado); GE-5c3a **concluído e publicado** (`01f2a3d`, informado); GE-5c3b **concluído e publicado** (`d861306`, informado); GE-5c3c implementa capability, diálogo do motivo e BFF. Aprovação visual humana do PDF pendente (D44); defeito de layout segue para GE-5c3d (D45).
+   **concluído e publicado** (`8b18b0c`, informado); GE-5c3a **concluído e publicado** (`01f2a3d`, informado); GE-5c3b **concluído e publicado** (`d861306`, informado); GE-5c3c **concluído e publicado** (`d07a18e`, informado). Aprovação visual humana do PDF pendente (D44); eventual ajuste de layout em GE-5c3d (D45).
 8. GE-6: **concluído e publicado** (`29df8b1`, informado), interface para histórico, geração e downloads sem saúde;
    GE-5c3c acrescenta a opção de saúde.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
@@ -80,7 +80,7 @@ Decisões D30–D39 de 2026-12-11 e escopo GE-5c3a estão registrados na
 GE-5c3a implementa armazenamento protegido, grupo e função de permissão;
 GE-5c3b acrescenta PDF com saúde, motivo e auditoria por API; aprovação visual
 e uso operacional permanecem pendentes.
-GE-5c3c implementa a capability `acessar_saude_quadrante`, diálogo com os
+GE-5c3c **concluído e publicado** (`d07a18e`, informado) implementa a capability `acessar_saude_quadrante`, diálogo com os
 motivos `cuidado_encontro`, `preparacao_encontro`, `emergencia` e
 `suporte_tecnico`, e GET BFF `quadrante-versoes/{id}/pdf/detalhado-saude/`
 com um único parâmetro `motivo`. D44 mantém a aprovação visual humana pendente;

@@ -1,5 +1,10 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-11 (pós-GE-5c3c)
+
+- GE-5c3c publicado na branch, segundo humano/ARCH; aprovação visual humana do PDF com saúde pendente.
+  Fotos não implementadas; nenhum próximo pacote autorizado. Evidências e pendências no [Handoff](HANDOFF.md).
+
 ## Atualização de 2026-12-11 (pós-GE-5c3b)
 
 - GE-5c3b publicado na branch, segundo humano/ARCH; detalhes no [Handoff](HANDOFF.md).

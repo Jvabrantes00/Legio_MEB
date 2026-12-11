@@ -1,5 +1,23 @@
 # Handoff 
 
+## Atualização de 2026-12-11 (pós-GE-5c3c)
+
+GE-5c3c `d07a18e` entrega a tela e o BFF do PDF com saúde; detalhes no [domínio](domain/ENCOUNTER_QUADRANTE.md).
+A capability `acessar_saude_quadrante` é só projeção: combina acesso à aba e permissão de saúde, sem mudar a autorização da API.
+Por versão, o botão “PDF detalhado com saúde” aparece conforme a capability; o diálogo oferece quatro motivos, sem pré-seleção,
+avisa sobre confidencialidade e habilita Baixar após a escolha. O BFF aceita `detalhado-saude` só com um motivo válido;
+resumido e detalhado continuam sem query. O nome `quadrante-ID-vN-detalhado-saude.pdf` é aceito.
+Sem migration, variável nova, mudança de PDF ou de permissão do backend. Segundo humano/ARCH, publicado na branch,
+sem merge na main nem deploy; serviços ativos. Na rodada 0, sem correções: SQLite focado 182 OK, 5 pulados;
+check e makemigrations sem pendências; tsc sem erros, eslint sem erros (2 avisos preexistentes), Vitest 659 OK em 45 arquivos.
+Sem teste PostgreSQL (sem migration ou SQL novo); revisão independente por leitura aprovada. Evidências informadas, não reexecutadas.
+Não verificados: tela e PDF no navegador e em banco real, visual do rodapé “Motivo do acesso” perto da borda e bloco de saúde
+em duas colunas, e tempo de download com saúde. Segundo informado, o grupo Saúde do Quadrante segue sem membros: só administrador
+geral vê a opção e baixa; membros entram pelo admin técnico (D37). PDF baixado sai do sistema; só o acesso é auditado.
+Pendentes: aprovação visual humana (D44), eventual ajuste GE-5c3d (D45), validação institucional e jurídica (D-GE5A-11)
+antes do uso real, prazo de guarda de backups, chave própria para produção, rotação de chave, fotos e, no GE-8, build e regressão PostgreSQL completa.
+Não há rotação de chave nesta versão.
+
 ## Atualização de 2026-12-11 (pós-GE-5c3b)
 
 GE-5c3b `d861306` entrega PDF detalhado com saúde por API; rota, motivos,
@@ -221,9 +239,8 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 ## Pendências conhecidas
 
 - O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
-  versões e PDFs sem saúde na API, tela das versões sem saúde e armazenamento
-  protegido de saúde foram implementados; PDF com saúde existe por API. Faltam tela do motivo,
-  BFF e aprovação visual (GE-5c3c). Limite de L-11, motivos de acesso e
+  versões e PDFs sem saúde, armazenamento protegido e tela e BFF do PDF com saúde
+  foram implementados. Faltam aprovação visual humana (D44) e eventual ajuste de layout (GE-5c3d, D45). Limite de L-11, motivos de acesso e
   superuser foram decididos em D33, D35 e D36. Permanecem pendentes backup,
   validação institucional e jurídica e conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
   fictícias, conforme informado. Consulte
