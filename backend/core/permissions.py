@@ -18,6 +18,7 @@ from .roles import (
     SiaRole,
     eh_administrador_geral,
     user_has_any_role,
+    user_has_role,
 )
 
 
@@ -335,6 +336,24 @@ def pode_gerenciar_grupos_cores_workspace(user, encontro):
         _usuario_ativo(user)
         and (user.is_superuser or user_has_any_role(user, SiaRole.SUPORTE, SiaRole.FICHAS))
     )
+
+
+def pode_acessar_quadrante_workspace(user, encontro):
+    del encontro
+    return bool(_usuario_ativo(user) and (
+        user.is_superuser or user_has_any_role(user, *FICHAS_MANAGEMENT_ROLES)
+    ))
+
+
+def pode_gerar_quadrante_workspace(user, encontro):
+    del encontro
+    return bool(_usuario_ativo(user) and (
+        user.is_superuser or user_has_any_role(user, SiaRole.SUPORTE, SiaRole.FICHAS)
+    ))
+
+
+def exige_justificativa_quadrante_workspace(user, encontro):
+    return bool(pode_gerar_quadrante_workspace(user, encontro) and not user_has_role(user, SiaRole.FICHAS))
 
 
 def pode_acessar_agenda_workspace(user, encontro):

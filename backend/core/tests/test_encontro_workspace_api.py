@@ -442,6 +442,36 @@ class EncontroWorkspaceApiTests(TestCase):
                     self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
                     self.assertFalse(acessar)
 
+    def test_capabilities_quadrante_por_papel_e_api(self):
+        self.encontro.modelo_equipes = Encontro.ModeloEquipes.CANONICO
+        self.encontro.save(update_fields=['modelo_equipes'])
+        usuarios = [(self._usuario(f'quadrante-{role.name}', role), role) for role in SiaRole]
+        usuarios.extend([(self.superuser, None), (self.sem_papel, None)])
+        for usuario, role in usuarios:
+            with self.subTest(usuario=usuario.username):
+                acessar = usuario.is_superuser or role in (SiaRole.SUPORTE, SiaRole.DIRETORIA, SiaRole.FICHAS)
+                gerar = usuario.is_superuser or role in (SiaRole.SUPORTE, SiaRole.FICHAS)
+                projecao = projetar_capabilities(usuario=usuario, encontro=self.encontro)
+                self.assertEqual(projecao['acessar_quadrante'], acessar)
+                self.assertEqual(projecao['gerar_quadrante'], gerar)
+                self.assertEqual(projecao['exigir_justificativa_quadrante'], gerar and role != SiaRole.FICHAS)
+                self._auth(usuario)
+                leitura = self.client.get('/api/quadrante-versoes/', {'encontro': self.encontro.pk})
+                criacao = self.client.post('/api/quadrante-versoes/', {}, format='json')
+                self.assertEqual(leitura.status_code, 200 if acessar else 403)
+                self.assertEqual(criacao.status_code, 400 if gerar else 403)
+                usuario.is_active = False
+                inativa = projetar_capabilities(usuario=usuario, encontro=self.encontro)
+                self.assertFalse(any(inativa[chave] for chave in (
+                    'acessar_quadrante', 'gerar_quadrante', 'exigir_justificativa_quadrante',
+                )))
+                usuario.is_active = True
+
+        self.suporte.groups.add(Group.objects.get(name=SiaRole.FICHAS.value))
+        projecao = projetar_capabilities(usuario=self.suporte, encontro=self.encontro)
+        self.assertTrue(projecao['gerar_quadrante'])
+        self.assertFalse(projecao['exigir_justificativa_quadrante'])
+
     def test_capabilities_chaves_exatas_e_anonimo(self):
         self._auth(self.fichas)
         resposta = self.client.get(self._url('capabilities/'))
@@ -450,6 +480,7 @@ class EncontroWorkspaceApiTests(TestCase):
             'consultar_resumo', 'consultar_encontristas', 'consultar_contato',
             'acessar_pre_encontro', 'acessar_equipes', 'acessar_formacao',
             'gerenciar_formacao', 'acessar_grupos_cores', 'gerenciar_grupos_cores',
+            'acessar_quadrante', 'gerar_quadrante', 'exigir_justificativa_quadrante',
             'acessar_agenda', 'consultar_inscricoes', 'configurar_inscricoes',
         })
         self.client.force_authenticate(user=None)

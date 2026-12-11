@@ -8,6 +8,7 @@ import { isAllowedEncounterWorkspaceRequest } from "./encounter-workspace-bff";
 import { isAllowedEncounterTeamRequest, parseStartWorkBody, parseWorkActionBody } from "./encounter-team/encounter-team-bff";
 import { isAllowedEncounterFormationRequest, parseEncounterFormationBody } from "./encounter-formation/encounter-formation-bff";
 import { isAllowedEncounterColorGroupsRequest, parseEncounterColorGroupsBody } from "./encounter-color-groups/encounter-color-groups-bff";
+import { isAllowedQuadranteRequest, parseQuadranteBody } from "./encounter-quadrante/encounter-quadrante-bff";
 import {
   createPreEncounterMediaResponse,
   preEncounterMediaOperation,
@@ -53,7 +54,7 @@ export function validateProxyPath(
     || (path[0] === "alpinistas" && path[1] === "seletor-trabalho")
     || (path[0] === "encontros" && ["modelo-equipes", "preparar-equipes"].includes(path[2] ?? ""));
   const formationPath = ["sessoes-formativas", "catalogo-formacao"].includes(path[0]);
-  if (path[0] === "grupos-cores" ? !isAllowedEncounterColorGroupsRequest(method, path, searchParams) : formationPath ? !isAllowedEncounterFormationRequest(method, path, searchParams) : teamPath ? !isAllowedEncounterTeamRequest(method, path, searchParams) : !ALLOWED_RESOURCES.has(path[0])) {
+  if (path[0] === "quadrante-versoes" ? !isAllowedQuadranteRequest(method, path, searchParams) : path[0] === "grupos-cores" ? !isAllowedEncounterColorGroupsRequest(method, path, searchParams) : formationPath ? !isAllowedEncounterFormationRequest(method, path, searchParams) : teamPath ? !isAllowedEncounterTeamRequest(method, path, searchParams) : !ALLOWED_RESOURCES.has(path[0])) {
     throw new Error("Caminho de API não permitido.");
   }
   if (
@@ -184,6 +185,13 @@ export async function proxySiaRequest(
   const target = backendApiUrl(path, request.nextUrl.search);
   const canHaveBody = BODY_METHODS.has(request.method);
   let requestBody = canHaveBody ? await request.arrayBuffer() : undefined;
+  if (path[0] === "quadrante-versoes" && canHaveBody) {
+    try {
+      requestBody = new TextEncoder().encode(JSON.stringify(parseQuadranteBody(JSON.parse(new TextDecoder().decode(requestBody))))).buffer;
+    } catch {
+      return NextResponse.json({ detail: "Corpo inválido." }, { status: 400, headers: { "Cache-Control": "private, no-store" } });
+    }
+  }
   if (path[0] === "grupos-cores" && canHaveBody) {
     try {
       const bodyText = new TextDecoder().decode(requestBody);
@@ -218,7 +226,7 @@ export async function proxySiaRequest(
   try {
     const result = await authenticatedDjangoRequest(request, (access) => {
       const headers = forwardedHeaders(request, access);
-      if (path[0] === "trabalhos-encontros" || (path[0] === "sessoes-formativas" && canHaveBody) || (path[0] === "grupos-cores" && canHaveBody)) headers.set("Content-Type", "application/json");
+      if (path[0] === "trabalhos-encontros" || (path[0] === "quadrante-versoes" && canHaveBody) || (path[0] === "sessoes-formativas" && canHaveBody) || (path[0] === "grupos-cores" && canHaveBody)) headers.set("Content-Type", "application/json");
       const init: RequestInit = {
         method: request.method,
         headers,
@@ -230,7 +238,7 @@ export async function proxySiaRequest(
     });
     const response = preEncounterMediaOperation(request.method, path) !== null
       ? createPreEncounterMediaResponse(result.upstream)
-      : preEncounterPdfKind(request.method, path) !== null
+      : preEncounterPdfKind(request.method, path) !== null || (path[0] === "quadrante-versoes" && path.length === 4)
         ? createPreEncounterPdfResponse(result.upstream)
         : await createClientResponse(result.upstream);
     applyAuthenticationResult(response, result);

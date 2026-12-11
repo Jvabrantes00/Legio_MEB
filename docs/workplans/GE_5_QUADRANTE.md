@@ -1,8 +1,9 @@
 # GE-5 — Plano do Quadrante
 
 GE-5a foi homologado; GE-5b implementou grupos por cores e GE-5c1 implementou
-versões sem saúde na API. GE-5c2 implementa PDFs sem saúde no backend; saúde,
-interface e fotos permanecem **NÃO IMPLEMENTADOS**.
+versões sem saúde na API. GE-5c2 implementa PDFs sem saúde no backend; saúde
+e fotos permanecem **NÃO IMPLEMENTADOS**; GE-6 implementa a interface
+das versões sem saúde, antecipada em relação à sequência D1.
 Este plano registra sequência recomendada e gates, sem autorizar pacotes
 futuros. Um escritor por vez; paralelismo exige autorização específica e não
 permite dois escritores simultâneos.
@@ -21,7 +22,8 @@ permite dois escritores simultâneos.
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
    **concluído e publicado** (`8b18b0c`, informado); GE-5c3 permanece pendente.
-8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
+8. GE-6: interface implementada para histórico, geração e downloads sem saúde;
+   GE-5c3 permanece pendente e terá interface própria.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
 

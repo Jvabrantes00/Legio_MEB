@@ -6,7 +6,7 @@ import { siaFetch } from "../../lib/sia-api";
 import { EncounterTeamPanel } from "./EncounterTeamPanel";
 vi.mock("../../lib/sia-api", () => ({ siaFetch: vi.fn() }));
 const fetchMock = vi.mocked(siaFetch);
-const caps = { consultar_resumo: true, consultar_encontristas: true, consultar_contato: false, acessar_pre_encontro: false, acessar_equipes: true, acessar_formacao: false, gerenciar_formacao: false, acessar_grupos_cores: false, gerenciar_grupos_cores: false, acessar_agenda: false, consultar_inscricoes: false, configurar_inscricoes: false };
+const caps = { consultar_resumo: true, consultar_encontristas: true, consultar_contato: false, acessar_pre_encontro: false, acessar_equipes: true, acessar_formacao: false, gerenciar_formacao: false, acessar_grupos_cores: false, gerenciar_grupos_cores: false, acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false, acessar_agenda: false, consultar_inscricoes: false, configurar_inscricoes: false };
 const equipes = { modelo_equipes: "CANONICO" as const, quantidade_equipes: 1 };
 const team = { id: 1, encontro_id: 2, codigo: "A", nome: "Equipe Exemplo", ordem: 0, capacidade_minima_recomendada: null, capacidade_maxima_recomendada: 4, capacidade: { resultado: "AVISO", motivos: [{ codigo: "CAPACIDADE_MINIMA_NAO_ATINGIDA", categoria: "AVISO", mensagem: "Abaixo" }] }, composicao: { resultado: "ELEGIVEL", motivos: [] }, roles: [{ id: 3, codigo: "R", nome: "Apoio", ordem: 0, quantidade_estrutural: null, concede_registro_presenca: false, trabalhos: [{ id: 4, pessoa_id: 5, pessoa_nome: "Pessoa Exemplo", status: "alocado", cpf: "segredo" }] }] };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });

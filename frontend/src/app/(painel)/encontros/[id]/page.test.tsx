@@ -29,6 +29,7 @@ const state = vi.hoisted(() => ({
     gerenciar_formacao: false,
     acessar_grupos_cores: false,
     gerenciar_grupos_cores: false,
+    acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
     acessar_agenda: true,
     consultar_inscricoes: false,
     configurar_inscricoes: false,

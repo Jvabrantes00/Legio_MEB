@@ -1,14 +1,32 @@
 # Quadrante de Encontro
 
 **Situação:** grupos por cores, versões sem saúde e PDFs sem saúde na API
-implementados em GE-5b, GE-5c1 e GE-5c2; saúde, interface das versões e fotos
-seguem **NÃO IMPLEMENTADOS**.
+implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
+versões sem saúde. Saúde (GE-5c3) e fotos seguem **NÃO IMPLEMENTADOS**.
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
 A primeira versão abrange somente Encontros canônicos; o legado pertence à
 frente posterior de migração (Q-P12). O uso previsto abrange antes, durante e
 depois do Encontro (Q-P4, D-GE5A-14).
+
+## Interface GE-6
+
+A aba Quadrante apresenta somente histórico, geração e downloads; os grupos
+por cores permanecem na aba Equipe. O BFF aceita apenas GET da lista com
+`encontro`, POST de geração sem consulta e GET dos PDFs resumido ou detalhado,
+sem consulta; não encaminha o detalhe nem o snapshot. A lista mostra até duas
+versões. A remoção por retenção requer confirmação identificando a versão.
+A justificativa aparece apenas quando exigida, sem dados pessoais ou de saúde.
+O PDF detalhado exibe aviso de confidencialidade e baixa em um clique. Durante
+a geração a ação permanece bloqueada; resultado desconhecido exige consulta do
+histórico e, sem nova versão, aguarda 120 segundos e nova consulta bem-sucedida.
+
+Decisões: D23 aba própria; D24 histórico, geração e downloads; D25 justificativa
+somente quando obrigatória; D26 geração sem segundo plano e botão travado;
+D27 aviso de confidencialidade e um clique; D28 bloqueio de 120 segundos após
+resultado desconhecido; D29 antecipa GE-6 em relação a D1, antes de GE-5c3,
+que permanece pendente e trará sua própria interface de saúde.
 
 ## Composição e grupos
 

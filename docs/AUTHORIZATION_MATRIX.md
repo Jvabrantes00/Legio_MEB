@@ -253,7 +253,8 @@ Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 ## Quadrante (grupos por cores e API de versões sem saúde)
 
 Grupos por cores estão implementados no backend e na tela; GE-5c1 implementa
-versões e GE-5c2 PDFs sem saúde na API. Saúde e interface das versões estão pendentes.
+versões e GE-5c2 PDFs sem saúde na API. GE-6 implementa a aba de versões;
+saúde permanece pendente em GE-5c3.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
 GE-5c1: Fichas e Diretoria consultam versões do Quadrante; Fichas gera.
@@ -278,6 +279,11 @@ sem justificativa; cada download é auditado antes da entrega, sem dados pessoai
 No workspace, `acessar_grupos_cores` permite consulta a Fichas, Diretoria,
 Suporte e superuser; `gerenciar_grupos_cores` permite gestão a Fichas,
 Suporte e superuser, sujeita ao tipo e ao status do Encontro.
+As capabilities `acessar_quadrante`, `gerar_quadrante` e
+`exigir_justificativa_quadrante` projetam as permissões da API: leitura para
+Fichas, Diretoria, Suporte e superuser; geração para Fichas, Suporte e
+superuser; justificativa para quem gera sem papel Fichas. Usuário inativo recebe
+as três como falsas. Elas não alteram a autorização da API.
 Na API, Fichas, Diretoria e Suporte leem; Fichas e Suporte escrevem, assim
 como o superuser por bypass técnico. Os demais papéis são negados.
 **PENDÊNCIA:** a tabela decidida prevê Suporte excepcional para montar ou

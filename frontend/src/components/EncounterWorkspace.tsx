@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   Briefcase,
+  FileText,
   LayoutDashboard,
   ShieldCheck,
   Users,
@@ -22,12 +23,14 @@ import {
 import { errorMessage, readApiError } from "../lib/form-api-error";
 import { siaFetch } from "../lib/sia-api";
 import { EncounterAgendaSection } from "./EncounterAgendaSection";
+import { EncounterQuadranteSection } from "./encounter-quadrante/EncounterQuadranteSection";
 
 export type EncounterWorkspaceTab =
   | "visao-geral"
   | "encontristas"
   | "pre-encontro"
-  | "equipe";
+  | "equipe"
+  | "quadrante";
 
 type EncounterWorkspaceProps = {
   encontroId: string;
@@ -267,6 +270,7 @@ export function EncounterWorkspace({
       (capabilities.acessar_equipes || capabilities.acessar_formacao) && renderTeam
         ? { id: "equipe", label: capabilities.acessar_formacao ? "Equipe e Formação" : "Equipe", icon: Briefcase }
         : null,
+      capabilities.acessar_quadrante ? { id: "quadrante", label: "Quadrante", icon: FileText } : null,
     ].filter((tab): tab is WorkspaceTabDefinition => tab !== null);
   }, [capabilities, renderEncontristas, renderPreEncounter, renderTeam]);
 
@@ -345,7 +349,8 @@ export function EncounterWorkspace({
         ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
-              : null}
+              : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />
+                : null}
       </main>
     </div>
   );

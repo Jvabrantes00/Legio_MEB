@@ -1,0 +1,155 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { siaFetch } from "../../lib/sia-api";
+import { readApiError } from "../../lib/form-api-error";
+import { parseQuadranteVersion, parseQuadranteVersions, type QuadranteVersion } from "../../lib/encounter-quadrante/encounter-quadrante-contract";
+
+type Pending = { status: "gerando" | "desconhecido" | "resolvido" | "falha"; started: number; previous: number[]; notice?: string };
+// Limite explícito: não descartar uma operação pendente para abrir espaço.
+const MAX_PENDING = 100;
+const pending = new Map<number, Pending>();
+const listeners = new Set<() => void>();
+function publish() { listeners.forEach((listener) => listener()); }
+function setPending(id: number, value: Pending | null) { if (value) pending.set(id, value); else pending.delete(id); publish(); }
+const button = "rounded-lg border border-slate-400 px-3 py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 disabled:opacity-50";
+const date = (value: string) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(new Date(value));
+async function history(id: number) {
+  const response = await siaFetch(`/quadrante-versoes/?encontro=${id}`);
+  if (!response.ok) throw response;
+  return parseQuadranteVersions(await response.json());
+}
+async function code(response: Response): Promise<string> {
+  try { const data = await response.clone().json(); return typeof data?.codigo === "string" ? data.codigo : ""; } catch { return ""; }
+}
+
+export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificativa, context }: { encontroId: number; gerar: boolean; exigirJustificativa: boolean; context: { tipo: string; lifecycle: string } | null }) {
+  const [versions, setVersions] = useState<QuadranteVersion[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [legacy, setLegacy] = useState(false);
+  const [denied, setDenied] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [justification, setJustification] = useState("");
+  const [confirmation, setConfirmation] = useState<QuadranteVersion | null>(null);
+  const [downloading, setDownloading] = useState("");
+  const [, refresh] = useState(0);
+  const lock = useRef(false);
+  const dialog = useRef<HTMLDivElement>(null);
+  const generateButton = useRef<HTMLButtonElement>(null);
+  const mounted = useRef(false);
+  const operation = pending.get(encontroId);
+  const load = useCallback(async () => {
+    setLoading(true); setError("");
+    const consultedAt = Date.now();
+    try {
+      const list = await history(encontroId);
+      setVersions(list); setLoaded(true); setLegacy(false); setDenied(false);
+      const current = pending.get(encontroId);
+      if (current?.status === "desconhecido") {
+        const newer = list.find((item) => !current.previous.includes(item.id));
+        if (newer) setPending(encontroId, { ...current, status: "resolvido", notice: `Há uma versão nova no histórico, gerada por ${newer.gerado_por.nome}.` });
+        else if (consultedAt - current.started >= 120000) setPending(encontroId, { ...current, status: "resolvido", notice: "Confira o histórico antes de gerar novamente." });
+      }
+      return list;
+    } catch (caught) {
+      setLoaded(false);
+      setDenied(caught instanceof Response && caught.status === 403);
+      if (caught instanceof Response && caught.status === 409) { setLegacy(true); setError("O modelo de equipes legado não permite o Quadrante."); }
+      else if (caught instanceof Response && caught.status === 403) setError("Acesso negado ao Quadrante.");
+      else setError("Não foi possível carregar o histórico.");
+      return null;
+    } finally { setLoading(false); }
+  }, [encontroId]);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  useEffect(() => { const update = () => refresh((n) => n + 1); listeners.add(update); return () => { listeners.delete(update); }; }, []);
+  useEffect(() => { const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [load]);
+  useEffect(() => { if (operation?.status !== "resolvido") return; const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [operation?.status, load]);
+  useEffect(() => { if (confirmation) dialog.current?.focus(); }, [confirmation]);
+  async function prepare() {
+    if (lock.current || (pending.has(encontroId) && !["resolvido", "falha"].includes(pending.get(encontroId)!.status))) return;
+    lock.current = true;
+    if (["resolvido", "falha"].includes(pending.get(encontroId)?.status ?? "")) setPending(encontroId, null);
+    if (pending.size >= MAX_PENDING) {
+      const resolved = [...pending].find(([, item]) => item.status === "resolvido" || item.status === "falha");
+      if (resolved) pending.delete(resolved[0]);
+      else { setError("Há muitas operações pendentes. Consulte o histórico antes de continuar."); lock.current = false; return; }
+    }
+    setPending(encontroId, { status: "gerando", started: Date.now(), previous: versions.map((v) => v.id) });
+    const latest = await load();
+    if (!latest) { setPending(encontroId, null); lock.current = false; return; }
+    if (latest.length === 2) { setPending(encontroId, null); setConfirmation(latest[1]); lock.current = false; return; }
+    await submit(latest);
+  }
+  async function submit(before: QuadranteVersion[], remove?: number) {
+    const state: Pending = { status: "gerando", started: Date.now(), previous: before.map((v) => v.id) };
+    setPending(encontroId, state); setError(""); setNotice(""); setConfirmation(null);
+    let unknown = false;
+    try {
+      const body = { encontro_id: encontroId, ...(exigirJustificativa ? { justificativa: justification } : {}), ...(remove ? { confirmar_remocao_id: remove } : {}) };
+      const response = await siaFetch("/quadrante-versoes/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const errorCode = await code(response);
+      if (response.status === 201) {
+        try { parseQuadranteVersion(await response.json()); } catch { unknown = true; }
+        if (!unknown) { setPending(encontroId, { ...state, status: "resolvido", notice: "Quadrante gerado." }); setJustification(""); await load(); }
+      } else if ([500, 502, 504].includes(response.status) || (response.status === 503 && errorCode !== "pdf_indisponivel")) unknown = true;
+      else {
+        if (response.status === 409 && errorCode === "confirmacao_remocao") {
+          const message = "O histórico mudou; confira e gere novamente.";
+          setPending(encontroId, { ...state, status: "falha", notice: message });
+          if (mounted.current) { const latest = await load(); if (mounted.current && latest?.length === 2) setConfirmation(latest[1]); }
+        } else {
+          const message = errorCode === "conflito_concorrencia" ? "Outra geração em andamento; aguarde."
+            : errorCode === "retencao_inconsistente" ? "Retenção inconsistente; contate o suporte."
+              : errorCode === "limite_excedido" ? "O Quadrante excede os limites permitidos."
+                : errorCode === "pdf_indisponivel" ? "PDF indisponível; nada foi gravado."
+                  : await readApiError(response, "Não foi possível gerar o Quadrante.");
+          setPending(encontroId, { ...state, status: "falha", notice: message });
+        }
+      }
+    } catch { unknown = true; }
+    if (unknown) { setPending(encontroId, { ...state, status: "desconhecido" }); await load(); }
+    lock.current = false;
+  }
+  function confirm() {
+    if (lock.current || !canGenerate || !confirmation) return;
+    lock.current = true;
+    void submit(versions, confirmation.id);
+  }
+  async function download(version: QuadranteVersion, format: "resumido" | "detalhado") {
+    if (downloading) return;
+    setDownloading(`${version.id}-${format}`); setError("");
+    try {
+      const response = await siaFetch(`/quadrante-versoes/${version.id}/pdf/${format}/`);
+      if (response.status === 404) { await load(); setError("Versão indisponível; pode ter sido substituída. Recarregue o histórico."); return; }
+      if (response.status !== 200 || !/^application\/pdf(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "")) {
+        const errorCode = await code(response);
+        setError(errorCode === "versao_sem_pdf" ? "Esta versão não possui PDF." : response.status === 503 ? "PDF indisponível." : await readApiError(response, "Não foi possível baixar o PDF.")); return;
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const disposition = response.headers.get("content-disposition") ?? "";
+      const match = /\bfilename\s*=\s*(?:"([^"]*)"|([^;\s]*))/i.exec(disposition);
+      const filename = match?.[1] ?? match?.[2] ?? "";
+      try { const anchor = document.createElement("a"); anchor.href = url; anchor.download = /^quadrante-\d+-v\d+-(resumido|detalhado)\.pdf$/.test(filename) ? filename : `quadrante-${encontroId}-v${version.numero}-${format}.pdf`; anchor.click(); } finally { URL.revokeObjectURL(url); }
+    } catch { setError("Não foi possível baixar o PDF."); } finally { setDownloading(""); }
+  }
+  const supported = context && ["Escalada", "Esppa"].includes(context.tipo) && ["agendado", "em_preparacao", "em_andamento", "finalizado"].includes(context.lifecycle);
+  const canGenerate = gerar && !!supported && loaded && !loading && !legacy && !denied && (!operation || operation.status === "resolvido" || operation.status === "falha") && (!exigirJustificativa || !!justification.trim());
+  function closeConfirmation() { setConfirmation(null); generateButton.current?.focus(); }
+  return <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="quadrante-title">
+    <h2 id="quadrante-title" className="text-xl font-bold">Quadrante</h2>
+    {loading && <p role="status">Carregando histórico...</p>}
+    {error && <p role="alert" className="text-red-700">{error}</p>}{!denied && notice && <p role="status">{notice}</p>}{!denied && operation?.status === "resolvido" && <p role="status">{operation.notice}</p>}{!denied && operation?.status === "falha" && <p role="alert" className="text-red-700">{operation.notice}</p>}
+    {!loaded && !loading && !legacy && !denied && <button className={button} onClick={() => void load()}>Tentar novamente</button>}
+    {loaded && (versions.length === 0 ? <p role="status">Nenhuma versão gerada.</p> : <ul className="space-y-4">{versions.map((version) => <li key={version.id} className="space-y-2"><p><strong>Versão {version.numero}</strong> — {date(version.gerado_em)} — {version.gerado_por.nome} — <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold">{version.atual ? "Versão atual" : "Versão anterior"}</span></p><button className={button} disabled={!!downloading} onClick={() => void download(version, "resumido")}>{downloading === `${version.id}-resumido` ? "Preparando PDF..." : "PDF resumido"}</button>{" "}<button className={button} disabled={!!downloading} onClick={() => void download(version, "detalhado")}>{downloading === `${version.id}-detalhado` ? "Preparando PDF..." : "PDF detalhado"}</button><p>Confidencial: contém contatos pessoais</p></li>)}</ul>)}
+    {!denied && downloading && <p role="status">Preparando PDF... o detalhado pode levar cerca de 2 minutos.</p>}
+    {!legacy && !denied && <>{!gerar ? <p>Você não tem permissão para gerar o Quadrante.</p> : !context ? <p>Contexto do Encontro indisponível.</p> : !supported ? <p>Geração indisponível para o tipo ou status deste Encontro.</p> : !loaded ? <p>Carregue o histórico para gerar.</p> : null}
+      {gerar && exigirJustificativa && <label className="block">Justificativa <textarea className="block rounded-lg border border-slate-300" required maxLength={500} value={justification} onChange={(event) => setJustification(event.target.value)} /><span>Não escreva dados pessoais ou de saúde</span></label>}
+      {gerar && <button ref={generateButton} className={`${button} bg-escalada-azul text-white`} disabled={!canGenerate} onClick={() => void prepare()}>Gerar Quadrante</button>}
+    </>}
+    {!denied && operation?.status === "gerando" && <p role="status">Gerando... pode levar alguns minutos; não feche a página</p>}
+    {!denied && operation?.status === "desconhecido" && <><p role="alert" className="text-red-700">Resultado desconhecido. Consulte o histórico antes de gerar novamente.</p><button className={button} disabled={loading} onClick={() => void load()}>Consultar histórico</button></>}
+    {!denied && confirmation && <div role="dialog" aria-label="Confirmar remoção de versão" tabIndex={-1} ref={dialog} onKeyDown={(event) => { if (event.key === "Escape") closeConfirmation(); }} className="rounded-lg border border-slate-300 p-4"><p>A versão {confirmation.numero}, gerada em {date(confirmation.gerado_em)} por {confirmation.gerado_por.nome}, será removida. A remoção não pode ser desfeita.</p><button className={button} disabled={!canGenerate} onClick={confirm}>Gerar e remover a versão {confirmation.numero}</button><button className={button} onClick={closeConfirmation}>Cancelar</button></div>}
+  </section>;
+}

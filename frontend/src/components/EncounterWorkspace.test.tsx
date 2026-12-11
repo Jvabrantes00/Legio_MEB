@@ -28,6 +28,7 @@ const capabilities = {
   gerenciar_formacao: true,
   acessar_grupos_cores: true,
   gerenciar_grupos_cores: true,
+  acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
   acessar_agenda: true,
   consultar_inscricoes: true,
   configurar_inscricoes: false,
@@ -128,6 +129,12 @@ describe("Workspace canônico do Encontro", () => {
     mockedFetch.mockReset();
   });
   afterEach(() => cleanup());
+
+  it("apresenta a aba Quadrante apenas com capability", async () => {
+    arrange({ ...capabilities, acessar_quadrante: true });
+    render(<WorkspaceHarness />);
+    expect(await screen.findByRole("tab", { name: "Quadrante" })).toBeTruthy();
+  });
 
   it("mostra o contexto mínimo e a aba de Formação sem consultar resumo", async () => {
     const formacao = Object.fromEntries(Object.keys(capabilities).map((key) => [key, key === "acessar_formacao"]));
