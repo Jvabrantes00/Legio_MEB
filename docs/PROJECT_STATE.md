@@ -1,5 +1,12 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-10 (pós-GE-5c2)
+
+- GE-5c2 `8b18b0c` publicado e migration 0057 aplicada, segundo humano/ARCH;
+  evidências e ressalvas no [Handoff](HANDOFF.md).
+- Saúde (GE-5c3), fotos e interface (GE-6) não implementados; nenhum próximo
+  pacote autorizado.
+
 ## Atualização de 2026-12-10 (pós-GE-5c1)
 
 - GE-2C `5d130b5` e GE-5c1 `e27fb48` publicados, segundo humano/ARCH;

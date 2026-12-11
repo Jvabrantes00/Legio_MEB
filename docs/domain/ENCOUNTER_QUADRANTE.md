@@ -145,6 +145,8 @@ anotações em papel. D22 registra medição com dados fictícios: caso típico 
 respectivamente. Os tempos foram aceitos sem mudança de código; o tempo limite
 da requisição permanece pendente para a preparação de produção. Downloads
 simultâneos não têm limite neste pacote.
+Na medição final informada, típico 10,5 s e 12,2 s, máximo 59 s e 102 s;
+aceite e ressalvas em [D22](../workplans/GE_5_QUADRANTE.md).
 
 O resumido não contém saúde. A futura inclusão de saúde no detalhado fica
 restrita a quem tem acesso autorizado: alergias, restrições alimentares, medicamentos de uso
@@ -156,7 +158,8 @@ da geração. O limite de 300 caracteres é sugestão pendente de confirmação;
 finalidade, necessidade e tratamento de menores dependem de D-GE5A-11.
 
 Ambos os PDFs incluem espaços para anotações individuais por encontrista e
-coletivas por grupo em papel (Q-P8.4). A aprovação visual humana está pendente.
+coletivas por grupo em papel (Q-P8.4). Segundo informado, o humano aprovou o
+visual dos PDFs sem saúde em amostras com dados fictícios.
 
 ## Versões, retenção e acesso
 

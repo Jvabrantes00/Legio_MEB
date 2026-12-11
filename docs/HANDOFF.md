@@ -1,5 +1,23 @@
 # Handoff 
 
+## Atualização de 2026-12-10 (pós-GE-5c2)
+
+GE-5c2 `8b18b0c` entrega PDFs resumido e detalhado sem saúde na API; contratos
+no [domínio](domain/ENCOUNTER_QUADRANTE.md). Segundo humano/ARCH, publicado na
+branch, sem merge na main nem deploy. Evidências informadas, não reexecutadas:
+SQLite 154 OK (5 pulados), PostgreSQL 154 sem falhas nem regressões, check e
+makemigrations sem pendências e revisão independente por leitura aprovada;
+frontend não alterado e suíte completa fora dessas evidências.
+
+Segundo humano/ARCH, core `0057_quadrante_pdf` foi aplicada em `sia_homolog` e
+`sia_dev`, com backup prévio de cada banco; outros ambientes precisarão aplicá-la.
+Depois, um Encontro abriu sem erro. Sem homologação funcional (não há tela) nem
+exercício da API de versões ou PDFs nesses bancos. Backups anteriores às
+migrations preservados; não apagar sem autorização. Restauração nunca ensaiada.
+Pendências: tempo limite da requisição e downloads simultâneos na preparação de
+produção; versões anteriores sem PDF retornam 409; fotos não implementadas.
+Medição final, aceite e risco de desempenho: [D22](workplans/GE_5_QUADRANTE.md).
+
 ## Atualização de 2026-12-10 (pós-GE-5c1)
 
 GE-2C `5d130b5` acrescenta coordenação às funções e a copia do template;
@@ -142,10 +160,11 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 ## Pendências conhecidas
 
-- O Quadrante foi especificado e homologado em GE-5a; grupos por cores e
-  versões sem saúde na API foram implementados. Permanecem pendentes limite de
+- O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
+  versões e PDFs sem saúde na API foram implementados. Permanecem pendentes limite de
   L-11, motivos de acesso, superuser, backup, validação institucional e jurídica,
-  conferências técnicas e layout. Consulte
+  conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
+  fictícias, conforme informado. Consulte
   [Quadrante](domain/ENCOUNTER_QUADRANTE.md) e
   [plano GE-5](workplans/GE_5_QUADRANTE.md).
 - Suíte PostgreSQL completa no HEAD não verificada. No baseline `8f98fdd6`

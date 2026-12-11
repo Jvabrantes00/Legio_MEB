@@ -20,7 +20,7 @@ permite dois escritores simultâneos.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
-   implementado; GE-5c3 permanece pendente.
+   **concluído e publicado** (`8b18b0c`, informado); GE-5c3 permanece pendente.
 8. GE-6: interface, histórico, downloads, justificativas e layout dos PDFs.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
@@ -68,6 +68,9 @@ pacotes permanecem pendentes:
   detalhado; caso máximo nos limites D10 58 s e 98 s, respectivamente. Aceito
   sem mudança de código; o tempo limite da requisição fica pendente para a
   preparação de produção.
+  Medição final informada após ajuste de cabeçalho: típico 10,5 s e 12,2 s;
+  máximo 59 s e 102 s, respectivamente. O resumido típico superou o critério
+  de 10 s; o humano aceitou junto à pendência de produção. Causa não investigada.
 
 ## Gates
 

@@ -143,7 +143,8 @@ permissões. Não carregue outros domínios indiscriminadamente.
 
 ### Quadrante de Encontro
 
-Para as decisões homologadas e ainda não implementadas do Quadrante, consulte:
+O Quadrante tem grupos por cores, versões e PDFs sem saúde implementados na API;
+outras partes ainda não foram implementadas. Consulte:
 
 1. [Domínio do Quadrante](domain/ENCOUNTER_QUADRANTE.md);
 2. [Plano GE-5](workplans/GE_5_QUADRANTE.md);
