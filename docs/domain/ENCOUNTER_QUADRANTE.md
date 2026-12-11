@@ -2,8 +2,10 @@
 
 **Situação:** grupos por cores, versões sem saúde e PDFs sem saúde na API
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
-versões sem saúde, homologada e publicada segundo humano/ARCH. Saúde (GE-5c3)
-e fotos seguem **NÃO IMPLEMENTADOS**. Evidências no [Handoff](../HANDOFF.md).
+versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a inclui
+armazenamento protegido de saúde, grupo e função de permissão; exposição de
+saúde e fotos seguem não implementadas. Evidências das etapas anteriores estão
+no [Handoff](../HANDOFF.md); GE-5c3a ainda não tem evidências registradas ali.
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
@@ -172,9 +174,9 @@ restrita a quem tem acesso autorizado: alergias, restrições alimentares, medic
 contínuo, condições relevantes, necessidades especiais e observações
 pertinentes (Q-P8.2, SAN-Q-02). L-11 opção A prevê lista fechada por essas
 categorias, mapeamento humano dos campos não classificados, orientação de
-minimização, ausência de texto livre em logs e revisão humana opcional antes
-da geração. O limite de 300 caracteres é sugestão pendente de confirmação;
-finalidade, necessidade e tratamento de menores dependem de D-GE5A-11.
+minimização e ausência de texto livre em logs. D33 substitui o limite sugerido
+de 300 caracteres: textos são mantidos integralmente; D39 dispensa nova revisão.
+Finalidade, necessidade e tratamento de menores dependem de D-GE5A-11.
 
 Ambos os PDFs incluem espaços para anotações individuais por encontrista e
 coletivas por grupo em papel (Q-P8.4). Segundo informado, o humano aprovou o
@@ -190,8 +192,7 @@ Correções, inclusive após o encerramento do Encontro, exigem nova geração
 manual, que se torna a versão atual (Q-P10).
 
 Ao gerar versão que elimine a mais antiga, deve haver aviso prévio; a remoção
-auditada elimina os PDFs sob controle do sistema e o snapshot; a futura
-inclusão de saúde seguirá a mesma retenção.
+auditada elimina os PDFs sob controle do sistema, o snapshot e a saúde protegida.
 Documentos já baixados não podem ser presumidos revogados (D-GE5A-10). Os
 backups seguem a política geral do SIA, com criptografia, controle de acesso,
 expiração automática e reaplicação da retenção após restauração antes de
@@ -199,19 +200,43 @@ liberar dados; o prazo numérico depende de aprovação (D-GE5A-10.1).
 
 Somente o PDF resumido é armazenado; o detalhado é gerado sob demanda
 do mesmo snapshot, preservando a versão do template (D-GE5A-12). Sem
-permissão de saúde, o mesmo detalhado omite saúde com aviso inequívoco; o
-backend decide os campos a cada download e não embute os dados omitidos
-(D-GE5A-01). Não há terceiro formato ou histórico separado.
+permissão de saúde, o detalhado omite saúde com aviso inequívoco e não embute
+os dados omitidos (D-GE5A-01). D38 prevê opção separada de detalhado com saúde,
+que pede o motivo; ela ainda não está implementada.
 
 O Quadrante é restrito a Fichas, Diretoria e Suporte; demais papéis, inclusive
 Coordenação Geral, são negados por omissão (D-GE5A-04). Grupo complementar de
-permissão de saúde administrado por Suporte não amplia os papéis elegíveis;
+permissão de saúde administrado pelo superuser no admin técnico não amplia os papéis elegíveis;
 consulta ou download de saúde exige justificativa por motivo padronizado,
 sem conteúdo médico. Suporte tem acesso excepcional justificado e auditado
 (D-GE5A-03, SAN-Q-02). As operações e negações devem ser auditadas sem dados
 médicos nos logs; detalhado confidencial, sem exposição pública, validação no
-backend e proteção da saúde no snapshot são requisitos decididos. A matriz
+backend e proteção da saúde na versão são requisitos decididos. A matriz
 detalhada está em [Autorização](../AUTHORIZATION_MATRIX.md).
+
+## Saúde protegida (GE-5c3a)
+
+Decisões D30–D39 homologadas em 2026-12-11: D30 inclui exclusivamente
+`possui_alergias`, `alergias`, `possui_restricoes_intolerancias`,
+`restricoes_intolerancias`, `usa_medicamentos`, `medicamentos`,
+`horarios_medicamentos`, `observacoes_medicamentos`, `neurodivergencia_apoio`,
+`neurodivergencia_condicao`, `necessidades_apoio`, `sensibilidades_desconfortos`,
+`o_que_ajuda` e `outras_informacoes`; `observacoes` fica fora. D31 usa só a
+inscrição da edição; D32 só encontristas; D33 preserva texto integral. D34 usa
+tabela separada cifrada com chave própria. D35 define os motivos Cuidado durante
+o Encontro, Preparação do Encontro, Emergência e Suporte técnico. D36 trata
+superuser como Suporte, com motivo e auditoria; D37 reserva a administração do
+grupo ao superuser no admin técnico. D38 prevê opção separada de detalhado com
+saúde e motivo; D39 dispensa nova etapa de revisão.
+
+GE-5c3a implementa armazenamento protegido, grupo e função de permissão; não
+implementa PDF com saúde, motivo, auditoria de acesso à saúde ou tela. Ambiente
+com chave ausente ou inválida retorna 409 `saude_indisponivel` na geração.
+Uma chave válida diferente não impede gerar; a leitura de versão cifrada com a
+chave anterior retorna erro controlado. Saúde acima de 2 MiB retorna 400
+`limite_excedido`, com limite `saude_bytes`. Não há rotação de chave nesta
+versão e versões anteriores não têm saúde. O snapshot e as respostas continuam
+sem saúde.
 
 ## Fora do escopo e pendências
 
@@ -221,8 +246,7 @@ do Pré-Encontro e grupos pós-Encontro ficam fora do Quadrante. Mostrar o grupo
 pós-Encontro apenas na consulta no sistema, sem exportação, é possibilidade
 futura **NÃO HOMOLOGADA**. MME fica fora da primeira versão (D-GE5A-13).
 
-Restam catálogo de motivos, decisão sobre superuser e saúde, prazo de backup,
-limite de L-11, conferências técnicas e layout. D-GE5A-11 exige validação
+Restam prazo de backup, conferências técnicas e layout. D-GE5A-11 exige validação
 institucional e jurídica formal de finalidade, base legal, necessidade e
 minimização, inclusive para menores, antes da disponibilização operacional;
 não impede desenvolvimento autorizado com dados fictícios. As pendências

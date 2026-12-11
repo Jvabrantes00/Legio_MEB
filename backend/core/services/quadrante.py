@@ -159,6 +159,12 @@ def _snapshot(encontro):
 
 
 def gerar(encontro, ator, justificativa='', confirmar_remocao_id=None):
+    from core.services import quadrante_saude
+
+    try:
+        fernet = quadrante_saude.chave()
+    except quadrante_saude.SaudeIndisponivel:
+        raise ConflitoQuadrante({'codigo': 'saude_indisponivel', 'detail': 'Dados de saúde indisponíveis.'}) from None
     justificativa = justificativa.strip()
     if len(justificativa) > 500 or (not user_has_role(ator, SiaRole.FICHAS) and not justificativa):
         raise ValidationError('Justificativa obrigatória ou inválida.')
@@ -184,8 +190,10 @@ def gerar(encontro, ator, justificativa='', confirmar_remocao_id=None):
                     detalhe['versao_a_remover'] = {'id': antiga.pk, 'numero': antiga.numero, 'gerado_em': antiga.gerado_em.isoformat()}
                 raise ConflitoQuadrante(detalhe)
             snapshot = _snapshot(encontro)
+            saude = quadrante_saude.cifrar(quadrante_saude.coletar(encontro, snapshot), fernet)
             numero = versoes[-1].numero + 1 if versoes else 1
             versao = VersaoQuadrante.objects.create(encontro=encontro, numero=numero, gerado_por=ator, schema_version=2, snapshot=snapshot, justificativa=justificativa)
+            quadrante_saude.VersaoQuadranteSaude.objects.create(versao=versao, conteudo=saude)
             try:
                 pdf = quadrante_pdf.renderizar_pdf(snapshot, 'resumido', numero=numero, gerado_em=versao.gerado_em)
             except Exception:

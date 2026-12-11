@@ -345,6 +345,16 @@ def pode_acessar_quadrante_workspace(user, encontro):
     ))
 
 
+def pode_acessar_saude_quadrante(user):
+    return bool(_usuario_ativo(user) and (
+        eh_administrador_geral(user)
+        or (
+            user.groups.filter(name='Saúde do Quadrante').exists()
+            and user_has_any_role(user, SiaRole.FICHAS, SiaRole.DIRETORIA)
+        )
+    ))
+
+
 def pode_gerar_quadrante_workspace(user, encontro):
     del encontro
     return bool(_usuario_ativo(user) and (

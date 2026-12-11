@@ -1,8 +1,9 @@
 # GE-5 — Plano do Quadrante
 
 GE-5a foi homologado; GE-5b implementou grupos por cores e GE-5c1 implementou
-versões sem saúde na API. GE-5c2 implementa PDFs sem saúde no backend; saúde
-e fotos permanecem **NÃO IMPLEMENTADOS**; GE-6 implementa a interface
+versões sem saúde na API. GE-5c2 implementa PDFs sem saúde no backend; GE-5c3a
+inclui armazenamento protegido de saúde; exposição de saúde e fotos permanecem
+**NÃO IMPLEMENTADAS**; GE-6 implementa a interface
 das versões sem saúde, antecipada em relação à sequência D1.
 Este plano registra sequência recomendada e gates, sem autorizar pacotes
 futuros. Um escritor por vez; paralelismo exige autorização específica e não
@@ -21,7 +22,7 @@ permite dois escritores simultâneos.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
-   **concluído e publicado** (`8b18b0c`, informado); GE-5c3 permanece pendente.
+   **concluído e publicado** (`8b18b0c`, informado); GE-5c3a cobre armazenamento protegido; a exposição de saúde permanece pendente.
 8. GE-6: **concluído e publicado** (`29df8b1`, informado), interface para histórico, geração e downloads sem saúde;
    GE-5c3 permanece pendente e terá interface própria.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
@@ -74,15 +75,22 @@ pacotes permanecem pendentes:
   máximo 59 s e 102 s, respectivamente. O resumido típico superou o critério
   de 10 s; o humano aceitou junto à pendência de produção. Causa não investigada.
 
+Decisões D30–D39 de 2026-12-11 e escopo GE-5c3a estão registrados na
+[especificação](../domain/ENCOUNTER_QUADRANTE.md#saúde-protegida-ge-5c3a).
+GE-5c3a implementa armazenamento protegido, grupo e função de permissão;
+PDF com saúde, motivo, auditoria de acesso à saúde e tela permanecem pendentes.
+Sem chave não se gera versão; não há rotação de chave nesta versão e versões
+anteriores não têm saúde. D-GE5A-11 e prazo de backup seguem pendentes.
+
 ## Gates
 
 - **Desenvolvimento:** antes da projeção, conferir confirmação e estados,
   aplicação do contato de emergência e data de início; aplicar L-14 homologada.
   O modelo de cores foi implementado em GE-5b. G3-P1 foi resolvido no backend
   por GE-3B, com ressalvas: permanecem pendentes a nova homologação funcional
-  e a disponibilização operacional. Antes de GE-5c3, resolver a allowlist e o
-  limite de L-11, o catálogo de motivos e a decisão sobre superuser; esses itens
-  não bloqueiam GE-5c1 ou GE-5c2. O catálogo real de equipes e funções não
+  e a disponibilização operacional. A allowlist, o limite de L-11, o catálogo
+  de motivos e a decisão sobre superuser foram resolvidos por D30, D33, D35 e
+  D36, respectivamente. O catálogo real de equipes e funções não
   bloqueia o desenvolvimento e é exigido antes da homologação operacional.
   Nenhuma dessas decisões autoriza execução.
 - **Homologação:** dados canônicos fictícios nas três fases, catálogo real de

@@ -106,11 +106,12 @@ class QuadranteVersoesTests(AuthenticatedAPITestCase):
         excluida = self.pessoa_elegivel('Ausente')
         ParticipacaoEncontro.objects.create(encontro=self.encontro, pessoa=excluida, resultado='faltou', tipo_encontro=self.encontro.tipo)
         with CaptureQueriesContext(connection) as consultas:
-            primeira = self.gerar(justificativa=' motivo ')
+            quadrante._snapshot(self.encontro)
         sql = ' '.join(item['sql'].lower() for item in consultas.captured_queries)
         self.assertNotIn('dadossaudepessoa', sql)
         self.assertNotIn('dadoscuidadoinscricao', sql)
         self.assertNotIn('"cpf"', sql)
+        primeira = self.gerar(justificativa=' motivo ')
         self.assertEqual(primeira.status_code, 201)
         self.assertEqual(primeira['Cache-Control'], 'no-store')
         self.assertNotIn('justificativa', primeira.json())

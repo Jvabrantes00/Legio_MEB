@@ -254,7 +254,8 @@ Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 
 Grupos por cores estão implementados no backend e na tela; GE-5c1 implementa
 versões e GE-5c2 PDFs sem saúde na API. GE-6 implementa a aba de versões;
-saúde permanece pendente em GE-5c3.
+GE-5c3a acrescenta armazenamento protegido, grupo e função de permissão,
+sem expor saúde na API ou nos PDFs.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
 GE-5c1: Fichas e Diretoria consultam versões do Quadrante; Fichas gera.
@@ -274,7 +275,7 @@ sem justificativa; cada download é auditado antes da entrega, sem dados pessoai
 | Gerar versão | Sim | Não | Excepcional | Negado |
 | Montar ou alterar grupos por cores | Sim | Não | Excepcional | Negado |
 | Editar snapshot ou excluir versão manualmente | Não | Não | Não | Não |
-| Administrar grupo de saúde | Não | Não | Sim | Não |
+| Administrar grupo de saúde | Não | Não | Não | Negado; somente superuser no admin técnico |
 
 No workspace, `acessar_grupos_cores` permite consulta a Fichas, Diretoria,
 Suporte e superuser; `gerenciar_grupos_cores` permite gestão a Fichas,
@@ -293,11 +294,11 @@ O detalhado sem saúde inclui contato de emergência, dado pessoal protegido;
 saúde é omitida com aviso, sem dados omitidos embutidos. O grupo de saúde não
 substitui o papel nem amplia os elegíveis; cada consulta ou download de saúde
 exige motivo padronizado, sem conteúdo médico. Negação, consulta, download,
-geração e remoção devem ser auditados. Catálogo de motivos e acesso de
-superuser à saúde permanecem pendentes (D-GE5A-01..04, SAN-Q-02).
+geração e remoção devem ser auditados. D35 define motivos e D36 inclui o
+superuser como Suporte, com motivo e auditoria; esse acesso ainda não é exposto.
 
 A policy de cuidados do Pré-Encontro em `permissions.py:267` é distinta: ela
 abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
 Não se aplica ao Quadrante; a autorização de versões GE-5c1 é própria e as
-capacidades de saúde permanecem pendentes. Ver
+consulta e download de saúde permanecem pendentes. Ver
 [especificação](domain/ENCOUNTER_QUADRANTE.md).

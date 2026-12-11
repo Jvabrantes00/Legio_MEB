@@ -80,6 +80,21 @@ class VersaoQuadrantePdf(models.Model):
         raise ValidationError('Remoção permitida somente pela retenção.')
 
 
+class VersaoQuadranteSaude(models.Model):
+    versao = models.OneToOneField(VersaoQuadrante, on_delete=models.CASCADE, related_name='saude')
+    conteudo = models.BinaryField()
+    criado_em = models.DateTimeField(auto_now_add=True)
+    objects = VersaoQuadranteQuerySet.as_manager()
+
+    def save(self, *args, **kwargs):
+        if self.pk and type(self).objects.filter(pk=self.pk).exists():
+            raise ValidationError('Dados do Quadrante são imutáveis.')
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError('Remoção permitida somente pela retenção.')
+
+
 class Pessoa(models.Model):
     class EstadoCivil(models.TextChoices):
         SOLTEIRO = 'solteiro', 'Solteiro'
