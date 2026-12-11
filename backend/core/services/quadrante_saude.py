@@ -8,6 +8,12 @@ from core.models import DadosCuidadoInscricao, InscricaoEncontro, Pessoa, Versao
 
 
 MAX_SAUDE_BYTES = 2 * 1024 * 1024
+MOTIVOS = {
+    'cuidado_encontro': 'Cuidado durante o Encontro',
+    'preparacao_encontro': 'Preparação do Encontro',
+    'emergencia': 'Emergência',
+    'suporte_tecnico': 'Suporte técnico',
+}
 CAMPOS = (
     'possui_alergias', 'alergias', 'possui_restricoes_intolerancias',
     'restricoes_intolerancias', 'usa_medicamentos', 'medicamentos',

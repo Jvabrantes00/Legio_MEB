@@ -4,7 +4,8 @@
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
 versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a publicado
 na branch (`01f2a3d`, informado) inclui armazenamento protegido de saúde, grupo
-e função de permissão; exposição de saúde e fotos seguem não implementadas.
+e função de permissão; GE-5c3b implementa o PDF com saúde somente na API; fotos
+seguem não implementadas.
 Evidências estão no [Handoff](../HANDOFF.md).
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
@@ -29,7 +30,7 @@ Decisões: D23 aba própria; D24 histórico, geração e downloads; D25 justific
 somente quando obrigatória; D26 geração sem segundo plano e botão travado;
 D27 aviso de confidencialidade e um clique; D28 bloqueio de 120 segundos após
 resultado desconhecido; D29 antecipa GE-6 em relação a D1, antes de GE-5c3,
-que permanece pendente e trará sua própria interface de saúde.
+cuja interface de saúde permanece pendente.
 
 ## Composição e grupos
 
@@ -108,6 +109,19 @@ alterações posteriores exigem nova geração; retenção e PDFs seguem as deci
 deste documento e da [ADR-002](../decisions/ADR-002-quadrante-snapshots-saude.md).
 
 ## Campos e documentos
+
+GE-5c3b oferece `GET /quadrante-versoes/{id}/pdf/detalhado-saude/?motivo=CODIGO`.
+Fichas e Diretoria precisam do grupo Saúde do Quadrante; Suporte e superuser
+acessam como administradores gerais. Os motivos são `cuidado_encontro`,
+`preparacao_encontro`, `emergencia` e `suporte_tecnico`. O download registra
+`quadrante.pdf_saude_baixado` antes da entrega; negação identificável registra
+`quadrante.saude_negada` em melhor esforço, sem conteúdo de saúde.
+Erros: 403 `saude_sem_permissao`, 400 `motivo_invalido`, 409
+`versao_sem_saude`, `saude_indisponivel` ou `versao_sem_pdf`, 503
+`pdf_indisponivel`; o limite de PDF mantém o erro existente. A autorização
+geral do ViewSet continua anterior a esses controles. Não há tela, BFF,
+aprovação visual, disponibilização operacional nem rotação de chave nesta
+etapa. D-GE5A-11 e prazo de backup seguem pendentes.
 
 A idade é calculada na data de início dos três dias e congelada no snapshot
 (D-GE5A-08); a disponibilidade dessa data no modelo requer conferência. Nome
@@ -202,7 +216,7 @@ Somente o PDF resumido é armazenado; o detalhado é gerado sob demanda
 do mesmo snapshot, preservando a versão do template (D-GE5A-12). Sem
 permissão de saúde, o detalhado omite saúde com aviso inequívoco e não embute
 os dados omitidos (D-GE5A-01). D38 prevê opção separada de detalhado com saúde,
-que pede o motivo; ela ainda não está implementada.
+que pede o motivo; GE-5c3b implementa essa opção somente na API.
 
 O Quadrante é restrito a Fichas, Diretoria e Suporte; demais papéis, inclusive
 Coordenação Geral, são negados por omissão (D-GE5A-04). Grupo complementar de
@@ -229,8 +243,8 @@ superuser como Suporte, com motivo e auditoria; D37 reserva a administração do
 grupo ao superuser no admin técnico. D38 prevê opção separada de detalhado com
 saúde e motivo; D39 dispensa nova etapa de revisão.
 
-GE-5c3a implementa armazenamento protegido, grupo e função de permissão; não
-implementa PDF com saúde, motivo, auditoria de acesso à saúde ou tela. Ambiente
+GE-5c3a implementa armazenamento protegido, grupo e função de permissão; GE-5c3b
+acrescenta PDF com saúde e auditoria por API, sem tela. Ambiente
 com chave ausente ou inválida retorna 409 `saude_indisponivel` na geração.
 Uma chave válida diferente não impede gerar; a leitura de versão cifrada com a
 chave anterior retorna erro controlado. Saúde acima de 2 MiB retorna 400

@@ -27,20 +27,22 @@ footer { position: running(rodape); width: 182mm; height: 21mm }
 .foto { width: 12mm; height: 16mm; flex: 0 0 12mm; border: 0.4pt solid #999; color: #888; display: flex; justify-content: center; align-items: center }
 .dados { min-width: 0; flex: 1 }
 .pauta { height: 4mm; border-bottom: 0.3pt solid #aaa }
-.anotacoes { break-inside: avoid; padding: 2mm 0 }
+.anotacoes { break-inside: avoid; padding: 2mm 0 }{% if com_saude %}
+.saude { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1mm 0 }
+{% endif %}
 </style></head><body>
 <header><div>
 <svg width="182mm" height="21mm" viewBox="0 0 182 21"><path d="M0 7 H128 L140 16 H182" fill="none" stroke="#000" stroke-width="0.6"/></svg>
 <div class="titulo">{{ encontro_nome }}</div><div class="data">{{ data }}</div>
-{% if detalhado %}<div class="confidencial">CONFIDENCIAL – Este documento não contém dados de saúde</div>{% endif %}
+{% if detalhado %}<div class="confidencial">CONFIDENCIAL – Este documento {% if com_saude %}CONTÉM{% else %}não contém{% endif %} dados de saúde</div>{% endif %}
 <div class="marca"><img src="{{ logo }}" alt=""><span class="m1">Movimento</span><span class="m2">ESCALADA</span><span class="m3">ARQUIDIOCESE DE BRASÍLIA</span></div>
 </div></header>
 <footer><div>
 <svg width="182mm" height="21mm" viewBox="0 0 182 21"><path d="M0 1 H128 L140 10 H182" fill="none" stroke="#000" stroke-width="0.6"/></svg>
-<div class="inst">Sistema Integrado do Alpinista – SIA – Pasta Fichas<br>http://www.escalada.org.br<br>Versão {{ numero }} – gerada em {{ gerado_em }}</div>
+<div class="inst">Sistema Integrado do Alpinista – SIA – Pasta Fichas<br>http://www.escalada.org.br<br>Versão {{ numero }} – gerada em {{ gerado_em }}{% if com_saude %}<br>Motivo do acesso: {{ motivo_saude }}{% endif %}</div>
 <div class="pagina"></div>
 </div></footer>
 {% for secao in equipes %}{% if forloop.first %}<main class="colunas">{% endif %}<div class="barra">{{ secao.titulo }}{% if not secao.pessoas %} – sem integrantes{% endif %}</div>{% for pessoa in secao.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}{% if forloop.last %}</main>{% endif %}{% empty %}<main></main>{% endfor %}
 <section class="colunas nova-pagina">{% for secao in sessoes %}<div class="barra">{{ secao.titulo }}</div>{% for pessoa in secao.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}{% endfor %}</section>
-<section class="colunas nova-pagina">{% for grupo in grupos %}<div class="barra" style="background-color:{{ grupo.cor }};color:{{ grupo.texto }}">{{ grupo.titulo }}</div>{% for pessoa in grupo.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% endfor %}<div class="anotacoes">Anotações do grupo{% for linha in linhas_grupo %}<div class="pauta"></div>{% endfor %}</div>{% endfor %}</section>
+<section class="colunas nova-pagina">{% for grupo in grupos %}<div class="barra" style="background-color:{{ grupo.cor }};color:{{ grupo.texto }}">{{ grupo.titulo }}</div>{% for pessoa in grupo.pessoas %}{% include 'core/quadrante_pdf_v1.html' with cartao=pessoa %}{% if com_saude %}<div class="saude"><strong>Saúde e cuidados</strong>{% for rotulo, valor in pessoa.saude %}<div><strong>{{ rotulo }}:</strong> {{ valor }}</div>{% endfor %}</div>{% endif %}{% endfor %}<div class="anotacoes">Anotações do grupo{% for linha in linhas_grupo %}<div class="pauta"></div>{% endfor %}</div>{% endfor %}</section>
 </body></html>{% endif %}

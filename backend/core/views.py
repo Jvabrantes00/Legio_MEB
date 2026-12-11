@@ -3626,7 +3626,7 @@ class VersaoQuadranteViewSet(viewsets.GenericViewSet):
         modelo_equipes_services.exigir_canonico(encontro)
         return Response([self._dados(v) for v in self._queryset().filter(encontro=encontro).order_by('-numero')[:2]])
 
-    @action(detail=True, methods=['get'], url_path=r'pdf/(?P<formato>resumido|detalhado)')
+    @action(detail=True, methods=['get'], url_path=r'pdf/(?P<formato>resumido|detalhado|detalhado-saude)')
     def pdf(self, request, pk=None, formato=None):
         import hashlib
         from .models import VersaoQuadrantePdf
@@ -3634,6 +3634,28 @@ class VersaoQuadranteViewSet(viewsets.GenericViewSet):
 
         versao = get_object_or_404(VersaoQuadrante.objects.select_related('encontro'), pk=self._id(pk))
         modelo_equipes_services.exigir_canonico(versao.encontro)
+        if formato == 'detalhado-saude':
+            from django.db import transaction
+            from .permissions import pode_acessar_saude_quadrante
+            from .services import quadrante_saude
+
+            if not pode_acessar_saude_quadrante(request.user):
+                try:
+                    with transaction.atomic():
+                        quadrante_services.auditar(versao.encontro, request.user, 'quadrante.saude_negada', versao.pk)
+                except Exception:
+                    pass
+                return Response({'codigo': 'saude_sem_permissao'}, status=403)
+            motivos = request.query_params.getlist('motivo')
+            if len(motivos) != 1 or motivos[0] not in quadrante_saude.MOTIVOS:
+                return Response({'codigo': 'motivo_invalido'}, status=400)
+            motivo = motivos[0]
+            try:
+                saude = quadrante_saude.ler(versao)
+            except quadrante_saude.SaudeIndisponivel:
+                return Response({'codigo': 'saude_indisponivel'}, status=409)
+            if saude is None:
+                return Response({'codigo': 'versao_sem_saude'}, status=409)
         pdf = VersaoQuadrantePdf.objects.filter(versao_id=versao.pk).first()
         if pdf is None:
             return Response({'codigo': 'versao_sem_pdf'}, status=409)
@@ -3645,12 +3667,20 @@ class VersaoQuadranteViewSet(viewsets.GenericViewSet):
             try:
                 if pdf.template_version != quadrante_pdf.TEMPLATE_VERSION:
                     raise ValueError('Template indisponível')
-                conteudo = quadrante_pdf.renderizar_pdf(versao.snapshot, formato, numero=versao.numero, gerado_em=versao.gerado_em)
+                if formato == 'detalhado-saude':
+                    conteudo = quadrante_pdf.renderizar_pdf(versao.snapshot, 'detalhado_saude', numero=versao.numero, gerado_em=versao.gerado_em, saude=saude, motivo=motivo)
+                else:
+                    conteudo = quadrante_pdf.renderizar_pdf(versao.snapshot, formato, numero=versao.numero, gerado_em=versao.gerado_em)
+
             except Exception:
                 raise quadrante_services.PdfIndisponivel() from None
         quadrante_services.verificar_pdf(conteudo)
         try:
-            quadrante_services.auditar(versao.encontro, request.user, 'quadrante.pdf_baixado', versao.pk, novo={'numero': versao.numero, 'schema_version': versao.schema_version, 'formato': formato})
+            if formato == 'detalhado-saude':
+                quadrante_services.auditar(versao.encontro, request.user, 'quadrante.pdf_saude_baixado', versao.pk, novo={'numero': versao.numero, 'schema_version': versao.schema_version, 'formato': 'detalhado_saude', 'motivo': motivo})
+            else:
+                quadrante_services.auditar(versao.encontro, request.user, 'quadrante.pdf_baixado', versao.pk, novo={'numero': versao.numero, 'schema_version': versao.schema_version, 'formato': formato})
+
         except Exception:
             raise quadrante_services.PdfIndisponivel() from None
         resposta = HttpResponse(conteudo, content_type='application/pdf')

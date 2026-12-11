@@ -71,7 +71,7 @@ def auditar(encontro, ator, fato, objeto_id, anterior=None, novo=None, justifica
     registrar_evento_auditoria_encontro(
         encontro=encontro, ator=ator, fato=fato, entidade='versao_quadrante',
         objeto_id=objeto_id, valor_anterior=anterior or {}, valor_novo=novo or {},
-        campos_permitidos={'numero', 'schema_version', 'formato'}, justificativa=justificativa,
+        campos_permitidos={'numero', 'schema_version', 'formato'} | ({'motivo'} if fato == 'quadrante.pdf_saude_baixado' else set()), justificativa=justificativa,
     )
 
 

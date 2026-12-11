@@ -6,6 +6,7 @@ from django.template.loader import render_to_string
 from weasyprint import HTML
 
 from core.services.exportacao_calendario import _LogoFetcher, carregar_logo_oficial
+from core.services import quadrante_saude
 
 
 TEMPLATE_VERSION = 1
@@ -15,6 +16,40 @@ _MESES = ('janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
 _STATUS = {'previsto': 'Previsto', 'ministrou': 'Ministrou',
            'nao_ministrou': 'Não ministrou', 'planejada': 'Planejada',
            'realizada': 'Realizada', 'cancelada': 'Cancelada'}
+_CAMPOS_SAUDE = (
+    ('possui_alergias', 'Possui alergias'), ('alergias', 'Alergias'),
+    ('possui_restricoes_intolerancias', 'Possui restrições ou intolerâncias'),
+    ('restricoes_intolerancias', 'Restrições ou intolerâncias'),
+    ('usa_medicamentos', 'Usa medicamentos'), ('medicamentos', 'Medicamentos'),
+    ('horarios_medicamentos', 'Horários dos medicamentos'),
+    ('observacoes_medicamentos', 'Observações sobre medicamentos'),
+    ('neurodivergencia_apoio', 'Neurodivergência ou apoio'),
+    ('neurodivergencia_condicao', 'Condição de neurodivergência'),
+    ('necessidades_apoio', 'Necessidades de apoio'),
+    ('sensibilidades_desconfortos', 'Sensibilidades ou desconfortos'),
+    ('o_que_ajuda', 'O que ajuda'), ('outras_informacoes', 'Outras informações'),
+)
+_DETALHES = {
+    'possui_alergias': ('alergias',),
+    'possui_restricoes_intolerancias': ('restricoes_intolerancias',),
+    'usa_medicamentos': ('medicamentos', 'horarios_medicamentos', 'observacoes_medicamentos'),
+    'neurodivergencia_apoio': ('neurodivergencia_condicao', 'necessidades_apoio', 'sensibilidades_desconfortos', 'o_que_ajuda'),
+}
+
+
+def _campos_saude(dados):
+    resultado = []
+    for campo, rotulo in _CAMPOS_SAUDE:
+        valor = dados.get(campo)
+        if campo in _DETALHES:
+            if valor == 'sim' and not any(dados.get(detalhe) for detalhe in _DETALHES[campo]):
+                valor = 'sim (sem detalhe informado)'
+            elif valor == 'nao':
+                valor = 'não'
+            elif valor == 'prefere_nao_informar':
+                valor = 'prefere não informar'
+        resultado.append((rotulo, valor if valor is not None and valor != '' else 'não informado'))
+    return resultado
 
 
 def _data_cabecalho(valores):
@@ -58,10 +93,18 @@ def _pessoa(item, detalhado, *, encontrista=False, status=None, externo=False):
     return resultado
 
 
-def renderizar_html(snapshot, formato, *, numero, gerado_em, logo_data_uri):
-    if snapshot.get('schema_version') != 2 or formato not in ('resumido', 'detalhado'):
+def _validar_formato(formato, saude, motivo):
+    com_saude = formato == 'detalhado_saude'
+    if formato not in ('resumido', 'detalhado', 'detalhado_saude') or (com_saude and (not isinstance(saude, dict) or motivo not in quadrante_saude.MOTIVOS)) or (not com_saude and (saude is not None or motivo is not None)):
+        raise ValueError('Dados ou motivo incompatíveis com o formato.')
+
+
+def renderizar_html(snapshot, formato, *, numero, gerado_em, logo_data_uri, saude=None, motivo=None):
+    if snapshot.get('schema_version') != 2:
         raise ValueError('Versão ou formato de Quadrante inválido.')
-    detalhado = formato == 'detalhado'
+    _validar_formato(formato, saude, motivo)
+    com_saude = formato == 'detalhado_saude'
+    detalhado = formato in ('detalhado', 'detalhado_saude')
     pessoas = {p['pessoa_id']: p for p in snapshot['pessoas']}
     equipes = []
     for equipe in sorted(snapshot['equipes'], key=lambda e: e['ordem']):
@@ -79,17 +122,25 @@ def renderizar_html(snapshot, formato, *, numero, gerado_em, logo_data_uri):
     for grupo in [*snapshot['grupos'], {'id': None, 'nome': 'Sem grupo', 'cor': None}]:
         cor, texto = _cor(grupo['cor'])
         membros = sorted((p for p in snapshot['encontristas'] if p['grupo_cor_id'] == grupo['id']), key=lambda p: p['nome'].casefold())
+        cartoes = []
+        for p in membros:
+            cartao = _pessoa(p, detalhado, encontrista=True)
+            if com_saude:
+                cartao['saude'] = _campos_saude(saude['encontristas'].get(str(p['pessoa_id']), {}))
+            cartoes.append(cartao)
         grupos.append({'titulo': grupo['nome'].upper(), 'cor': cor, 'texto': texto,
-                       'pessoas': [_pessoa(p, detalhado, encontrista=True) for p in membros]})
+                       'pessoas': cartoes})
     return render_to_string('core/quadrante_pdf_v1.html', {
         'encontro_nome': snapshot['encontro']['nome'], 'data': _data_cabecalho(snapshot['encontro']['dias']),
         'numero': numero, 'gerado_em': gerado_em.astimezone(ZoneInfo('America/Sao_Paulo')).strftime('%d/%m/%Y %H:%M'),
         'logo': logo_data_uri, 'detalhado': detalhado, 'equipes': equipes, 'sessoes': sessoes,
         'grupos': grupos, 'linhas_pessoa': range(3), 'linhas_grupo': range(8),
+        'com_saude': com_saude, 'motivo_saude': quadrante_saude.MOTIVOS[motivo] if com_saude else None,
     })
 
 
-def renderizar_pdf(snapshot: dict, formato: str, *, numero: int, gerado_em) -> bytes:
+def renderizar_pdf(snapshot: dict, formato: str, *, numero: int, gerado_em, saude=None, motivo=None) -> bytes:
+    _validar_formato(formato, saude, motivo)
     logo = carregar_logo_oficial(obrigatoria=True)
-    html = renderizar_html(snapshot, formato, numero=numero, gerado_em=gerado_em, logo_data_uri=logo)
+    html = renderizar_html(snapshot, formato, numero=numero, gerado_em=gerado_em, logo_data_uri=logo, saude=saude, motivo=motivo)
     return HTML(string=html, url_fetcher=_LogoFetcher(logo)).write_pdf()

@@ -254,8 +254,8 @@ Encontro inexistente resulta em lista vazia. Superusuário é bypass técnico.
 
 Grupos por cores estão implementados no backend e na tela; GE-5c1 implementa
 versões e GE-5c2 PDFs sem saúde na API. GE-6 implementa a aba de versões;
-GE-5c3a acrescenta armazenamento protegido, grupo e função de permissão,
-sem expor saúde na API ou nos PDFs.
+GE-5c3a acrescenta armazenamento protegido, grupo e função de permissão;
+GE-5c3b oferece PDF com saúde por API, mediante motivo e auditoria.
 Não modificam as permissões de outras funcionalidades (D-GE5A-04).
 
 GE-5c1: Fichas e Diretoria consultam versões do Quadrante; Fichas gera.
@@ -271,7 +271,7 @@ sem justificativa; cada download é auditado antes da entrega, sem dados pessoai
 | Consultar Quadrante e histórico | Sim | Sim | Sim | Negado por omissão |
 | Baixar resumido | Sim | Sim | Sim | Negado |
 | Baixar detalhado sem saúde | Sim | Sim | Sim | Negado |
-| Saúde no detalhado | Grupo, necessidade e justificativa | Grupo, necessidade e justificativa | Excepcional, justificado e auditado | Negado |
+| PDF detalhado com saúde por API | Grupo e motivo | Grupo e motivo | Motivo | Negado |
 | Gerar versão | Sim | Não | Excepcional | Negado |
 | Montar ou alterar grupos por cores | Sim | Não | Excepcional | Negado |
 | Editar snapshot ou excluir versão manualmente | Não | Não | Não | Não |
@@ -295,10 +295,12 @@ saúde é omitida com aviso, sem dados omitidos embutidos. O grupo de saúde nã
 substitui o papel nem amplia os elegíveis; cada consulta ou download de saúde
 exige motivo padronizado, sem conteúdo médico. Negação, consulta, download,
 geração e remoção devem ser auditados. D35 define motivos e D36 inclui o
-superuser como Suporte, com motivo e auditoria; esse acesso ainda não é exposto.
+superuser como administrador geral, com motivo e auditoria. O PDF com saúde é
+gerado por API sob essas condições; o PDF detalhado sem permissão de saúde
+continua sem dados de saúde. Não há tela ou BFF para esse download.
 
 A policy de cuidados do Pré-Encontro em `permissions.py:267` é distinta: ela
 abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
 Não se aplica ao Quadrante; a autorização de versões GE-5c1 é própria e as
-consulta e download de saúde permanecem pendentes. Ver
+consulta de saúde permanece pendente. Ver
 [especificação](domain/ENCOUNTER_QUADRANTE.md).

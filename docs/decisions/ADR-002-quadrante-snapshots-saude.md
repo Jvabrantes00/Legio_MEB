@@ -41,7 +41,7 @@ minimização, inclusive menores, é condição para disponibilização operacio
 
 - A retenção pode eliminar o retrato inicial após novas versões; o aviso não
   revoga cópias anteriormente baixadas.
-- A versão contém saúde protegida fora do snapshot para futura geração sob demanda;
+- A versão contém saúde protegida fora do snapshot para geração sob demanda;
   cópias em backup persistem até a expiração conforme a política.
 - Foram rejeitadas as alternativas de negar o detalhado a quem não tem
   permissão de saúde ou apresentar campos de saúde em branco; adotou-se a
@@ -52,6 +52,8 @@ minimização, inclusive menores, é condição para disponibilização operacio
 - MME fica fora da primeira versão; GE-7 foi adiado, não cancelado.
 
 GE-5c3a implementa armazenamento protegido, grupo e função de permissão;
-PDF com saúde, motivo, auditoria de acesso à saúde e tela não estão implementados. A
+GE-5c3b implementa PDF com saúde por API, motivo e auditoria, sem armazenar o
+PDF. Tela, BFF, aprovação visual, uso operacional e rotação de chave não fazem
+parte da etapa. D-GE5A-11 e prazo de backup seguem pendentes. A
 [especificação](../domain/ENCOUNTER_QUADRANTE.md) e o
 [plano](../workplans/GE_5_QUADRANTE.md) registram escopo e pendências.
