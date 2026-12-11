@@ -4,7 +4,7 @@
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
 versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a publicado
 na branch (`01f2a3d`, informado) inclui armazenamento protegido de saúde, grupo
-e função de permissão; GE-5c3b publicado na branch (`d861306`, informado) implementa o PDF com saúde somente na API; fotos
+e função de permissão; GE-5c3b publicado na branch (`d861306`, informado) implementa o PDF com saúde na API; GE-5c3c implementa a interface; fotos
 seguem não implementadas.
 Evidências estão no [Handoff](../HANDOFF.md).
 Para o que não está implementado, este documento registra decisões e não
@@ -15,6 +15,14 @@ frente posterior de migração (Q-P12). O uso previsto abrange antes, durante e
 depois do Encontro (Q-P4, D-GE5A-14).
 
 ## Interface GE-6
+
+GE-5c3c implementa a opção de PDF detalhado com saúde na interface e no BFF.
+A capability `acessar_saude_quadrante` combina acesso à aba e permissão de
+saúde. O diálogo exige um dos motivos `cuidado_encontro`,
+`preparacao_encontro`, `emergencia` ou `suporte_tecnico`; o BFF aceita GET
+em `quadrante-versoes/{id}/pdf/detalhado-saude/?motivo=CODIGO` com um único
+motivo válido. A aprovação visual humana do PDF permanece pendente (D44);
+defeitos de layout serão tratados em GE-5c3d (D45).
 
 A aba Quadrante apresenta somente histórico, geração e downloads; os grupos
 por cores permanecem na aba Equipe. O BFF aceita apenas GET da lista com
@@ -29,8 +37,7 @@ histórico e, sem nova versão, aguarda 120 segundos e nova consulta bem-sucedid
 Decisões: D23 aba própria; D24 histórico, geração e downloads; D25 justificativa
 somente quando obrigatória; D26 geração sem segundo plano e botão travado;
 D27 aviso de confidencialidade e um clique; D28 bloqueio de 120 segundos após
-resultado desconhecido; D29 antecipa GE-6 em relação a D1, antes de GE-5c3,
-cuja interface de saúde permanece pendente.
+resultado desconhecido; D29 antecipou GE-6 em relação a D1, antes de GE-5c3.
 
 ## Composição e grupos
 
@@ -216,7 +223,7 @@ Somente o PDF resumido é armazenado; o detalhado é gerado sob demanda
 do mesmo snapshot, preservando a versão do template (D-GE5A-12). Sem
 permissão de saúde, o detalhado omite saúde com aviso inequívoco e não embute
 os dados omitidos (D-GE5A-01). D38 prevê opção separada de detalhado com saúde,
-que pede o motivo; GE-5c3b implementa essa opção somente na API.
+que pede o motivo; GE-5c3b implementa essa opção na API e GE-5c3c na interface.
 
 O Quadrante é restrito a Fichas, Diretoria e Suporte; demais papéis, inclusive
 Coordenação Geral, são negados por omissão (D-GE5A-04). Grupo complementar de
@@ -244,7 +251,7 @@ grupo ao superuser no admin técnico. D38 prevê opção separada de detalhado c
 saúde e motivo; D39 dispensa nova etapa de revisão.
 
 GE-5c3a implementa armazenamento protegido, grupo e função de permissão; GE-5c3b
-acrescenta PDF com saúde e auditoria por API, sem tela. Ambiente
+acrescenta PDF com saúde e auditoria por API. Ambiente
 com chave ausente ou inválida retorna 409 `saude_indisponivel` na geração.
 Uma chave válida diferente não impede gerar; a leitura de versão cifrada com a
 chave anterior retorna erro controlado. Saúde acima de 2 MiB retorna 400

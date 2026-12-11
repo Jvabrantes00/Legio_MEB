@@ -11,6 +11,92 @@ const context = { tipo: "Escalada", lifecycle: "agendado" };
 beforeEach(() => fetchMock.mockReset());
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
+it.each(["Escape", "Cancelar"])("fecha o diálogo de saúde por %s, limpa motivo e devolve foco", async (action) => {
+  fetchMock.mockImplementation(async () => Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={501} saude gerar={false} exigirJustificativa={false} context={context} />);
+  const button = await screen.findByRole("button", { name: "PDF detalhado com saúde" });
+  fireEvent.click(button);
+  const dialog = screen.getByRole("dialog", { name: "PDF detalhado com saúde" });
+  expect(document.activeElement).toBe(dialog);
+  expect(screen.getByText("Este PDF contém dados de saúde. O acesso é registrado com o motivo e o seu usuário. Use só para o fim informado e não compartilhe.")).toBeTruthy();
+  const select = screen.getByLabelText("Motivo") as HTMLSelectElement;
+  expect(select.value).toBe("");
+  expect((screen.getByRole("button", { name: "Baixar" }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(select, { target: { value: "emergencia" } });
+  expect((screen.getByRole("button", { name: "Baixar" }) as HTMLButtonElement).disabled).toBe(false);
+  if (action === "Escape") fireEvent.keyDown(dialog, { key: "Escape" }); else fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+  expect(document.activeElement).toBe(button);
+  fireEvent.click(button);
+  expect((screen.getByLabelText("Motivo") as HTMLSelectElement).value).toBe("");
+});
+
+it("oculta o botão de saúde sem capability", async () => {
+  fetchMock.mockResolvedValue(Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={502} saude={false} gerar={false} exigirJustificativa={false} context={context} />);
+  await screen.findByRole("button", { name: "PDF resumido" });
+  expect(screen.queryByRole("button", { name: "PDF detalhado com saúde" })).toBeNull();
+});
+
+it.each([
+  [403, "saude_sem_permissao", "Você não tem permissão para o PDF com saúde."],
+  [400, "motivo_invalido", "Escolha um motivo."],
+  [409, "versao_sem_saude", "Esta versão foi gerada antes do registro de saúde; gere uma nova versão."],
+  [409, "saude_indisponivel", "Dados de saúde indisponíveis; contate o suporte."],
+  [409, "versao_sem_pdf", "Esta versão não possui PDF."],
+  [503, "pdf_indisponivel", "PDF indisponível."],
+  [404, "", "Versão indisponível; pode ter sido substituída. Recarregue o histórico."],
+  [500, "", "Não foi possível baixar o PDF."],
+])("informa erro de saúde %s %s sem repetição", async (status, codigo, message) => {
+  fetchMock.mockImplementation(async (path) => String(path).includes("/pdf/") ? Response.json({ codigo }, { status: status as number }) : Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={503} saude gerar={false} exigirJustificativa={false} context={context} />);
+  fireEvent.click(await screen.findByRole("button", { name: "PDF detalhado com saúde" }));
+  fireEvent.change(screen.getByLabelText("Motivo"), { target: { value: "emergencia" } });
+  fireEvent.click(screen.getByRole("button", { name: "Baixar" }));
+  expect((await screen.findByRole("alert")).textContent).toBe(message);
+  expect(screen.getByRole("dialog")).toBeTruthy();
+  expect(fetchMock.mock.calls.filter(([path]) => String(path).includes("/pdf/"))).toHaveLength(1);
+});
+
+it("baixa saúde com motivo, nome seguro e apenas uma requisição", async () => {
+  const create = vi.fn(() => "blob:quadrante"); const revoke = vi.fn();
+  vi.stubGlobal("URL", Object.assign(class extends URL {}, { createObjectURL: create, revokeObjectURL: revoke }));
+  const storage = vi.spyOn(Storage.prototype, "setItem"); const storageRead = vi.spyOn(Storage.prototype, "getItem");
+  let filename = "";
+  const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { filename = this.download; });
+  let finish: (response: Response) => void = () => {};
+  fetchMock.mockImplementation(async (path) => String(path).includes("/pdf/") ? new Promise<Response>((resolve) => { finish = resolve; }) : Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={504} saude gerar={false} exigirJustificativa={false} context={context} />);
+  fireEvent.click(await screen.findByRole("button", { name: "PDF detalhado com saúde" }));
+  fireEvent.change(screen.getByLabelText("Motivo"), { target: { value: "preparacao_encontro" } });
+  const download = screen.getByRole("button", { name: "Baixar" }); fireEvent.click(download); fireEvent.click(download);
+  expect(fetchMock.mock.calls.filter(([path]) => String(path).includes("/pdf/"))).toHaveLength(1);
+  expect(fetchMock).toHaveBeenCalledWith("/quadrante-versoes/1/pdf/detalhado-saude/?motivo=preparacao_encontro");
+  await act(async () => finish(new Response("pdf", { headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="quadrante-504-v1-detalhado-saude.pdf"' } })));
+  expect(filename).toBe("quadrante-504-v1-detalhado-saude.pdf"); expect(revoke).toHaveBeenCalledWith("blob:quadrante");
+  expect(screen.queryByRole("dialog")).toBeNull(); expect(storage).not.toHaveBeenCalled(); expect(storageRead).not.toHaveBeenCalled();
+  storage.mockRestore(); storageRead.mockRestore(); click.mockRestore(); vi.unstubAllGlobals();
+});
+
+it.each([[200, "text/plain"], [400, "application/pdf"]])("não cria arquivo de saúde com status %s e tipo %s", async (status, type) => {
+  const create = vi.fn(); vi.stubGlobal("URL", Object.assign(class extends URL {}, { createObjectURL: create }));
+  fetchMock.mockImplementation(async (path) => String(path).includes("/pdf/") ? new Response("texto", { status: status as number, headers: { "content-type": type as string } }) : Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={505} saude gerar={false} exigirJustificativa={false} context={context} />);
+  fireEvent.click(await screen.findByRole("button", { name: "PDF detalhado com saúde" }));
+  fireEvent.change(screen.getByLabelText("Motivo"), { target: { value: "emergencia" } }); fireEvent.click(screen.getByRole("button", { name: "Baixar" }));
+  await screen.findByRole("alert"); expect(create).not.toHaveBeenCalled(); vi.unstubAllGlobals();
+});
+
+it("usa nome padrão quando nome do PDF de saúde é inseguro", async () => {
+  vi.stubGlobal("URL", Object.assign(class extends URL {}, { createObjectURL: vi.fn(() => "blob:quadrante"), revokeObjectURL: vi.fn() }));
+  let filename = "";
+  const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { filename = this.download; });
+  fetchMock.mockImplementation(async (path) => String(path).includes("/pdf/") ? new Response("pdf", { headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="pessoa.pdf"' } }) : Response.json([version(1)]));
+  render(<EncounterQuadranteSection encontroId={506} saude gerar={false} exigirJustificativa={false} context={context} />);
+  fireEvent.click(await screen.findByRole("button", { name: "PDF detalhado com saúde" }));
+  fireEvent.change(screen.getByLabelText("Motivo"), { target: { value: "emergencia" } }); fireEvent.click(screen.getByRole("button", { name: "Baixar" }));
+  await waitFor(() => expect(filename).toBe("quadrante-506-v1-detalhado-saude.pdf")); click.mockRestore(); vi.unstubAllGlobals();
+});
+
 it("mostra histórico e bloqueia geração para leitura", async () => {
   fetchMock.mockResolvedValue(Response.json([version(2), version(1)]));
   render(<EncounterQuadranteSection encontroId={11} gerar={false} exigirJustificativa={false} context={context} />);

@@ -5,6 +5,13 @@ import { validateProxyPath } from "../sia-proxy";
 
 describe("BFF do Quadrante", () => {
   const allowed = (method: string, path: string[], query = "") => isAllowedQuadranteRequest(method, path, new URLSearchParams(query));
+  it("restringe o PDF com saúde a um único motivo permitido", () => {
+    const path = ["quadrante-versoes", "1", "pdf", "detalhado-saude"];
+    for (const motivo of ["cuidado_encontro", "preparacao_encontro", "emergencia", "suporte_tecnico"]) expect(allowed("GET", path, `motivo=${motivo}`)).toBe(true);
+    for (const query of ["", "motivo=invalido", "motivo=emergencia&motivo=emergencia", "motivo=emergencia&extra=1"]) expect(allowed("GET", path, query)).toBe(false);
+    expect(allowed("HEAD", path, "motivo=emergencia")).toBe(false);
+    for (const format of ["resumido", "detalhado"]) expect(allowed("GET", ["quadrante-versoes", "1", "pdf", format], "motivo=emergencia")).toBe(false);
+  });
   it("aceita somente lista, criação e os dois PDFs", () => {
     expect(allowed("GET", ["quadrante-versoes"], "encontro=1")).toBe(true);
     expect(allowed("POST", ["quadrante-versoes"])).toBe(true);

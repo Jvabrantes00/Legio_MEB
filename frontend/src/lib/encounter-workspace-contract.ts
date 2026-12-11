@@ -28,6 +28,7 @@ export type EncounterWorkspaceCapabilities = {
   acessar_grupos_cores: boolean;
   gerenciar_grupos_cores: boolean;
   acessar_quadrante: boolean;
+  acessar_saude_quadrante: boolean;
   gerar_quadrante: boolean;
   exigir_justificativa_quadrante: boolean;
   acessar_agenda: boolean;
@@ -200,6 +201,7 @@ export function parseEncounterWorkspaceCapabilities(value: unknown): EncounterWo
     acessar_grupos_cores: bool(value, "acessar_grupos_cores"),
     gerenciar_grupos_cores: bool(value, "gerenciar_grupos_cores"),
     acessar_quadrante: bool(value, "acessar_quadrante"),
+    acessar_saude_quadrante: bool(value, "acessar_saude_quadrante"),
     gerar_quadrante: bool(value, "gerar_quadrante"),
     exigir_justificativa_quadrante: bool(value, "exigir_justificativa_quadrante"),
     acessar_agenda: bool(value, "acessar_agenda"),

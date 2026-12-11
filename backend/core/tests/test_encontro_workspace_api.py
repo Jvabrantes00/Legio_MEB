@@ -1,4 +1,5 @@
 from datetime import date, time, timedelta
+from unittest.mock import patch
 
 from django.contrib.auth.models import Group, User
 from django.db import connection
@@ -31,6 +32,8 @@ from core.models import (
     TrabalhoEncontro,
     VinculoEncontroLegado,
     VinculoUsuarioPessoa,
+    VersaoQuadrante,
+    VersaoQuadrantePdf,
 )
 from core.roles import SiaRole
 from core.services.encontro_workspace import projetar_capabilities
@@ -480,11 +483,42 @@ class EncontroWorkspaceApiTests(TestCase):
             'consultar_resumo', 'consultar_encontristas', 'consultar_contato',
             'acessar_pre_encontro', 'acessar_equipes', 'acessar_formacao',
             'gerenciar_formacao', 'acessar_grupos_cores', 'gerenciar_grupos_cores',
-            'acessar_quadrante', 'gerar_quadrante', 'exigir_justificativa_quadrante',
+            'acessar_quadrante', 'acessar_saude_quadrante', 'gerar_quadrante', 'exigir_justificativa_quadrante',
             'acessar_agenda', 'consultar_inscricoes', 'configurar_inscricoes',
         })
         self.client.force_authenticate(user=None)
         self.assertEqual(self.client.get(self._url('capabilities/')).status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_capability_saude_por_papel_e_pdf(self):
+        from core.services import quadrante_pdf, quadrante_saude
+
+        self.encontro.modelo_equipes = Encontro.ModeloEquipes.CANONICO
+        self.encontro.save(update_fields=['modelo_equipes'])
+        grupo, _ = Group.objects.get_or_create(name='Saúde do Quadrante')
+        versao = VersaoQuadrante.objects.create(encontro=self.encontro, numero=1, gerado_por=self.fichas, schema_version=2, snapshot={})
+        VersaoQuadrantePdf.objects.create(versao=versao, template_version=quadrante_pdf.TEMPLATE_VERSION, resumido=b'%PDF-ficticio', sha256='0' * 64, tamanho=13)
+        for usuario, esperado in ((self.fichas, False), (self.diretoria, False), (self.suporte, True), (self.superuser, True), (self.comunicacao, False)):
+            with self.subTest(usuario=usuario.username, grupo=False):
+                self.assertEqual(projetar_capabilities(usuario=usuario, encontro=self.encontro)['acessar_saude_quadrante'], esperado)
+            usuario.groups.add(grupo)
+            esperado_com_grupo = usuario in (self.fichas, self.diretoria, self.suporte, self.superuser)
+            with self.subTest(usuario=usuario.username, grupo=True):
+                self.assertEqual(projetar_capabilities(usuario=usuario, encontro=self.encontro)['acessar_saude_quadrante'], esperado_com_grupo)
+                usuario.is_active = False
+                self.assertFalse(projetar_capabilities(usuario=usuario, encontro=self.encontro)['acessar_saude_quadrante'])
+                usuario.is_active = True
+        self.fichas.groups.remove(grupo)
+        for usuario, permitido in ((self.fichas, False), (self.suporte, True), (self.fichas, True)):
+            if usuario == self.fichas and permitido:
+                usuario.groups.add(grupo)
+            self._auth(usuario)
+            capability = self.client.get(self._url('capabilities/')).data['acessar_saude_quadrante']
+            with patch.object(quadrante_saude, 'ler', return_value={'encontristas': {}}), patch.object(quadrante_pdf, 'renderizar_pdf', return_value=b'%PDF-ficticio'):
+                resposta = self.client.get(f'/api/quadrante-versoes/{versao.pk}/pdf/detalhado-saude/?motivo=emergencia')
+            self.assertEqual(capability, permitido)
+            self.assertEqual(resposta.status_code, 200 if permitido else 403)
+            if not permitido:
+                self.assertEqual(resposta.data['codigo'], 'saude_sem_permissao')
 
     def test_coordenacao_contextual_nao_vaza_para_outro_encontro(self):
         coordenador = self._criar_coordenador_contextual()

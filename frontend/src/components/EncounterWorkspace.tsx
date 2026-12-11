@@ -349,7 +349,7 @@ export function EncounterWorkspace({
         ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
-              : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />
+              : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} saude={capabilities.acessar_saude_quadrante} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />
                 : null}
       </main>
     </div>

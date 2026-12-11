@@ -9,7 +9,9 @@ export function isAllowedQuadranteRequest(method: string, path: readonly string[
     if (method === "GET") return keys.length === 1 && keys[0] === "encontro" && validId(query.get("encontro"));
     return method === "POST" && keys.length === 0;
   }
-  return method === "GET" && keys.length === 0 && path.length === 4 && validId(path[1]) && path[2] === "pdf" && (path[3] === "resumido" || path[3] === "detalhado");
+  if (method !== "GET" || path.length !== 4 || !validId(path[1]) || path[2] !== "pdf") return false;
+  if (path[3] === "detalhado-saude") return keys.length === 1 && keys[0] === "motivo" && ["cuidado_encontro", "preparacao_encontro", "emergencia", "suporte_tecnico"].includes(query.get("motivo") ?? "");
+  return keys.length === 0 && (path[3] === "resumido" || path[3] === "detalhado");
 }
 
 export function parseQuadranteBody(value: unknown): Record<string, unknown> {

@@ -22,7 +22,7 @@ const capabilities = {
   gerenciar_formacao: true,
   acessar_grupos_cores: true,
   gerenciar_grupos_cores: true,
-  acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
+  acessar_quadrante: false, acessar_saude_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
   acessar_agenda: true,
   consultar_inscricoes: true,
   configurar_inscricoes: true,

@@ -130,6 +130,7 @@ class WorkspaceCapabilitiesSerializer(serializers.Serializer):
     acessar_grupos_cores = serializers.BooleanField(read_only=True)
     gerenciar_grupos_cores = serializers.BooleanField(read_only=True)
     acessar_quadrante = serializers.BooleanField(read_only=True)
+    acessar_saude_quadrante = serializers.BooleanField(read_only=True)
     gerar_quadrante = serializers.BooleanField(read_only=True)
     exigir_justificativa_quadrante = serializers.BooleanField(read_only=True)
     acessar_agenda = serializers.BooleanField(read_only=True)

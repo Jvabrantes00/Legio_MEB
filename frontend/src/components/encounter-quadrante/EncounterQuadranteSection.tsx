@@ -23,7 +23,7 @@ async function code(response: Response): Promise<string> {
   try { const data = await response.clone().json(); return typeof data?.codigo === "string" ? data.codigo : ""; } catch { return ""; }
 }
 
-export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificativa, context }: { encontroId: number; gerar: boolean; exigirJustificativa: boolean; context: { tipo: string; lifecycle: string } | null }) {
+export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificativa, context, saude = false }: { encontroId: number; gerar: boolean; exigirJustificativa: boolean; context: { tipo: string; lifecycle: string } | null; saude?: boolean }) {
   const [versions, setVersions] = useState<QuadranteVersion[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -34,10 +34,16 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
   const [justification, setJustification] = useState("");
   const [confirmation, setConfirmation] = useState<QuadranteVersion | null>(null);
   const [downloading, setDownloading] = useState("");
+  const [healthVersion, setHealthVersion] = useState<QuadranteVersion | null>(null);
+  const [motivo, setMotivo] = useState("");
+  const [healthError, setHealthError] = useState("");
   const [, refresh] = useState(0);
   const lock = useRef(false);
   const dialog = useRef<HTMLDivElement>(null);
   const generateButton = useRef<HTMLButtonElement>(null);
+  const healthDialog = useRef<HTMLDivElement>(null);
+  const healthButton = useRef<HTMLButtonElement | null>(null);
+  const downloadLock = useRef(false);
   const mounted = useRef(false);
   const operation = pending.get(encontroId);
   const load = useCallback(async () => {
@@ -67,6 +73,7 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
   useEffect(() => { const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [load]);
   useEffect(() => { if (operation?.status !== "resolvido") return; const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [operation?.status, load]);
   useEffect(() => { if (confirmation) dialog.current?.focus(); }, [confirmation]);
+  useEffect(() => { if (healthVersion) healthDialog.current?.focus(); }, [healthVersion]);
   async function prepare() {
     if (lock.current || (pending.has(encontroId) && !["resolvido", "falha"].includes(pending.get(encontroId)!.status))) return;
     lock.current = true;
@@ -117,22 +124,26 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
     lock.current = true;
     void submit(versions, confirmation.id);
   }
-  async function download(version: QuadranteVersion, format: "resumido" | "detalhado") {
-    if (downloading) return;
-    setDownloading(`${version.id}-${format}`); setError("");
+  function closeHealth() { setHealthVersion(null); setMotivo(""); setHealthError(""); healthButton.current?.focus(); }
+  async function download(version: QuadranteVersion, format: "resumido" | "detalhado" | "detalhado-saude") {
+    if (downloadLock.current || (format === "detalhado-saude" && !motivo)) return;
+    downloadLock.current = true;
+    setDownloading(`${version.id}-${format}`); setError(""); setHealthError("");
+    const showError = format === "detalhado-saude" ? setHealthError : setError;
     try {
-      const response = await siaFetch(`/quadrante-versoes/${version.id}/pdf/${format}/`);
-      if (response.status === 404) { await load(); setError("Versão indisponível; pode ter sido substituída. Recarregue o histórico."); return; }
+      const response = await siaFetch(`/quadrante-versoes/${version.id}/pdf/${format}/${format === "detalhado-saude" ? `?motivo=${encodeURIComponent(motivo)}` : ""}`);
+      if (response.status === 404) { await load(); showError("Versão indisponível; pode ter sido substituída. Recarregue o histórico."); return; }
       if (response.status !== 200 || !/^application\/pdf(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "")) {
         const errorCode = await code(response);
-        setError(errorCode === "versao_sem_pdf" ? "Esta versão não possui PDF." : response.status === 503 ? "PDF indisponível." : await readApiError(response, "Não foi possível baixar o PDF.")); return;
+        showError(response.status === 403 && errorCode === "saude_sem_permissao" ? "Você não tem permissão para o PDF com saúde." : response.status === 400 && errorCode === "motivo_invalido" ? "Escolha um motivo." : response.status === 409 && errorCode === "versao_sem_saude" ? "Esta versão foi gerada antes do registro de saúde; gere uma nova versão." : response.status === 409 && errorCode === "saude_indisponivel" ? "Dados de saúde indisponíveis; contate o suporte." : errorCode === "versao_sem_pdf" ? "Esta versão não possui PDF." : response.status === 503 ? "PDF indisponível." : format === "detalhado-saude" ? "Não foi possível baixar o PDF." : await readApiError(response, "Não foi possível baixar o PDF.")); return;
       }
       const url = URL.createObjectURL(await response.blob());
       const disposition = response.headers.get("content-disposition") ?? "";
       const match = /\bfilename\s*=\s*(?:"([^"]*)"|([^;\s]*))/i.exec(disposition);
       const filename = match?.[1] ?? match?.[2] ?? "";
-      try { const anchor = document.createElement("a"); anchor.href = url; anchor.download = /^quadrante-\d+-v\d+-(resumido|detalhado)\.pdf$/.test(filename) ? filename : `quadrante-${encontroId}-v${version.numero}-${format}.pdf`; anchor.click(); } finally { URL.revokeObjectURL(url); }
-    } catch { setError("Não foi possível baixar o PDF."); } finally { setDownloading(""); }
+      try { const anchor = document.createElement("a"); anchor.href = url; anchor.download = /^quadrante-\d+-v\d+-(resumido|detalhado|detalhado-saude)\.pdf$/.test(filename) ? filename : `quadrante-${encontroId}-v${version.numero}-${format}.pdf`; anchor.click(); } finally { URL.revokeObjectURL(url); }
+      if (format === "detalhado-saude") closeHealth();
+    } catch { showError("Não foi possível baixar o PDF."); } finally { downloadLock.current = false; setDownloading(""); }
   }
   const supported = context && ["Escalada", "Esppa"].includes(context.tipo) && ["agendado", "em_preparacao", "em_andamento", "finalizado"].includes(context.lifecycle);
   const canGenerate = gerar && !!supported && loaded && !loading && !legacy && !denied && (!operation || operation.status === "resolvido" || operation.status === "falha") && (!exigirJustificativa || !!justification.trim());
@@ -142,7 +153,7 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
     {loading && <p role="status">Carregando histórico...</p>}
     {error && <p role="alert" className="text-red-700">{error}</p>}{!denied && notice && <p role="status">{notice}</p>}{!denied && operation?.status === "resolvido" && <p role="status">{operation.notice}</p>}{!denied && operation?.status === "falha" && <p role="alert" className="text-red-700">{operation.notice}</p>}
     {!loaded && !loading && !legacy && !denied && <button className={button} onClick={() => void load()}>Tentar novamente</button>}
-    {loaded && (versions.length === 0 ? <p role="status">Nenhuma versão gerada.</p> : <ul className="space-y-4">{versions.map((version) => <li key={version.id} className="space-y-2"><p><strong>Versão {version.numero}</strong> — {date(version.gerado_em)} — {version.gerado_por.nome} — <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold">{version.atual ? "Versão atual" : "Versão anterior"}</span></p><button className={button} disabled={!!downloading} onClick={() => void download(version, "resumido")}>{downloading === `${version.id}-resumido` ? "Preparando PDF..." : "PDF resumido"}</button>{" "}<button className={button} disabled={!!downloading} onClick={() => void download(version, "detalhado")}>{downloading === `${version.id}-detalhado` ? "Preparando PDF..." : "PDF detalhado"}</button><p>Confidencial: contém contatos pessoais</p></li>)}</ul>)}
+    {loaded && (versions.length === 0 ? <p role="status">Nenhuma versão gerada.</p> : <ul className="space-y-4">{versions.map((version) => <li key={version.id} className="space-y-2"><p><strong>Versão {version.numero}</strong> — {date(version.gerado_em)} — {version.gerado_por.nome} — <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold">{version.atual ? "Versão atual" : "Versão anterior"}</span></p><button className={button} disabled={!!downloading} onClick={() => void download(version, "resumido")}>{downloading === `${version.id}-resumido` ? "Preparando PDF..." : "PDF resumido"}</button>{" "}<button className={button} disabled={!!downloading} onClick={() => void download(version, "detalhado")}>{downloading === `${version.id}-detalhado` ? "Preparando PDF..." : "PDF detalhado"}</button>{saude && <> {<button className={button} disabled={!!downloading} onClick={(event) => { healthButton.current = event.currentTarget; setHealthVersion(version); }}>PDF detalhado com saúde</button>}</>}<p>Confidencial: contém contatos pessoais</p></li>)}</ul>)}
     {!denied && downloading && <p role="status">Preparando PDF... o detalhado pode levar cerca de 2 minutos.</p>}
     {!legacy && !denied && <>{!gerar ? <p>Você não tem permissão para gerar o Quadrante.</p> : !context ? <p>Contexto do Encontro indisponível.</p> : !supported ? <p>Geração indisponível para o tipo ou status deste Encontro.</p> : !loaded ? <p>Carregue o histórico para gerar.</p> : null}
       {gerar && exigirJustificativa && <label className="block">Justificativa <textarea className="block rounded-lg border border-slate-300" required maxLength={500} value={justification} onChange={(event) => setJustification(event.target.value)} /><span>Não escreva dados pessoais ou de saúde</span></label>}
@@ -151,5 +162,6 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
     {!denied && operation?.status === "gerando" && <p role="status">Gerando... pode levar alguns minutos; não feche a página</p>}
     {!denied && operation?.status === "desconhecido" && <><p role="alert" className="text-red-700">Resultado desconhecido. Consulte o histórico antes de gerar novamente.</p><button className={button} disabled={loading} onClick={() => void load()}>Consultar histórico</button></>}
     {!denied && confirmation && <div role="dialog" aria-label="Confirmar remoção de versão" tabIndex={-1} ref={dialog} onKeyDown={(event) => { if (event.key === "Escape") closeConfirmation(); }} className="rounded-lg border border-slate-300 p-4"><p>A versão {confirmation.numero}, gerada em {date(confirmation.gerado_em)} por {confirmation.gerado_por.nome}, será removida. A remoção não pode ser desfeita.</p><button className={button} disabled={!canGenerate} onClick={confirm}>Gerar e remover a versão {confirmation.numero}</button><button className={button} onClick={closeConfirmation}>Cancelar</button></div>}
+    {healthVersion && <div role="dialog" aria-label="PDF detalhado com saúde" tabIndex={-1} ref={healthDialog} onKeyDown={(event) => { if (event.key === "Escape") closeHealth(); }} className="rounded-lg border border-slate-300 p-4"><p>Este PDF contém dados de saúde. O acesso é registrado com o motivo e o seu usuário. Use só para o fim informado e não compartilhe.</p><label>Motivo <select required value={motivo} onChange={(event) => setMotivo(event.target.value)}><option value="">Selecione o motivo</option><option value="cuidado_encontro">Cuidado durante o Encontro</option><option value="preparacao_encontro">Preparação do Encontro</option><option value="emergencia">Emergência</option><option value="suporte_tecnico">Suporte técnico</option></select></label>{healthError && <p role="alert" className="text-red-700">{healthError}</p>}<button className={button} disabled={!motivo || !!downloading} onClick={() => void download(healthVersion, "detalhado-saude")}>{downloading ? "Preparando PDF..." : "Baixar"}</button><button className={button} onClick={closeHealth}>Cancelar</button></div>}
   </section>;
 }

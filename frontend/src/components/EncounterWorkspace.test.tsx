@@ -28,7 +28,7 @@ const capabilities = {
   gerenciar_formacao: true,
   acessar_grupos_cores: true,
   gerenciar_grupos_cores: true,
-  acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
+  acessar_quadrante: false, acessar_saude_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
   acessar_agenda: true,
   consultar_inscricoes: true,
   configurar_inscricoes: false,
@@ -134,6 +134,19 @@ describe("Workspace canônico do Encontro", () => {
     arrange({ ...capabilities, acessar_quadrante: true });
     render(<WorkspaceHarness />);
     expect(await screen.findByRole("tab", { name: "Quadrante" })).toBeTruthy();
+  });
+
+  it.each([true, false])("repassa capability de saúde à aba: %s", async (saude) => {
+    mockedFetch.mockImplementation((path) => {
+      if (path === "/encontros/37/workspace/capabilities/") return Promise.resolve(json({ ...capabilities, acessar_quadrante: true, acessar_saude_quadrante: saude }));
+      if (path === "/encontros/37/workspace/") return Promise.resolve(json(summary));
+      if (path === "/quadrante-versoes/?encontro=37") return Promise.resolve(json([{ id: 1, numero: 1, gerado_em: "2030-01-01T12:00:00Z", gerado_por: { nome: "Pessoa" }, schema_version: 2, atual: true }]));
+      return Promise.reject(new Error("Caminho inesperado"));
+    });
+    render(<WorkspaceHarness />);
+    await userEvent.setup().click(await screen.findByRole("tab", { name: "Quadrante" }));
+    await screen.findByRole("button", { name: "PDF resumido" });
+    expect(!!screen.queryByRole("button", { name: "PDF detalhado com saúde" })).toBe(saude);
   });
 
   it("mostra o contexto mínimo e a aba de Formação sem consultar resumo", async () => {

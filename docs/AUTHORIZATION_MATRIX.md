@@ -285,6 +285,9 @@ As capabilities `acessar_quadrante`, `gerar_quadrante` e
 Fichas, Diretoria, Suporte e superuser; geração para Fichas, Suporte e
 superuser; justificativa para quem gera sem papel Fichas. Usuário inativo recebe
 as três como falsas. Elas não alteram a autorização da API.
+`acessar_saude_quadrante` projeta a conjunção do acesso ao Quadrante no
+workspace com a permissão de saúde; usuário inativo recebe falso. Não altera
+a autorização da API.
 Na API, Fichas, Diretoria e Suporte leem; Fichas e Suporte escrevem, assim
 como o superuser por bypass técnico. Os demais papéis são negados.
 **PENDÊNCIA:** a tabela decidida prevê Suporte excepcional para montar ou

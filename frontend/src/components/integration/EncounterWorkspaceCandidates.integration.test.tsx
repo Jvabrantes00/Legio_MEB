@@ -18,7 +18,7 @@ const capabilities = {
   consultar_resumo: true, consultar_encontristas: true, consultar_contato: false,
   acessar_pre_encontro: false, acessar_equipes: false, acessar_formacao: false, gerenciar_formacao: false,
   acessar_grupos_cores: false, gerenciar_grupos_cores: false,
-  acessar_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
+  acessar_quadrante: false, acessar_saude_quadrante: false, gerar_quadrante: false, exigir_justificativa_quadrante: false,
   acessar_agenda: false, consultar_inscricoes: false, configurar_inscricoes: false,
 };
 const summary = {
