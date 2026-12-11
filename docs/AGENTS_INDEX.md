@@ -27,7 +27,7 @@ Depois de aplicar os AGENTS pertinentes, use [[00_HOME]] para selecionar
 somente a documentação necessária à tarefa atual.
 
 Para Quadrante, com grupos por cores, versões e PDFs sem saúde na API, tela das
-versões sem saúde e armazenamento protegido de saúde sem exposição implementados;
+versões sem saúde, armazenamento protegido e PDF com saúde somente por API, sem tela ou BFF;
 outras partes ainda não foram implementadas. Consulte
 [domínio](domain/ENCOUNTER_QUADRANTE.md),
 [plano GE-5](workplans/GE_5_QUADRANTE.md) e

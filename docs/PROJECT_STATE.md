@@ -1,5 +1,10 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-11 (pós-GE-5c3b)
+
+- GE-5c3b publicado na branch, segundo humano/ARCH; detalhes no [Handoff](HANDOFF.md).
+  Fotos, tela e BFF de saúde não implementados; nenhum próximo pacote autorizado.
+
 ## Atualização de 2026-12-11 (pós-GE-5c3a)
 
 - GE-5c3a publicado na branch e 0058 aplicada, segundo humano/ARCH; evidências e

@@ -1,5 +1,23 @@
 # Handoff 
 
+## Atualização de 2026-12-11 (pós-GE-5c3b)
+
+GE-5c3b `d861306` entrega PDF detalhado com saúde por API; rota, motivos,
+auditoria e erros no [domínio](domain/ENCOUNTER_QUADRANTE.md). Sem migration ou
+variável nova: a leitura exige `SIA_QUADRANTE_SAUDE_KEY`; sem chave válida, o download retorna 409.
+Segundo humano/ARCH, publicado na branch, sem merge na main nem deploy; serviços permaneceram ativos.
+Evidências informadas, não reexecutadas: após a única correção (uma falha na rodada 0, defeito do teste),
+SQLite focado 181 OK (5 pulados), check e makemigrations sem pendências; PostgreSQL descartável
+181 OK, sem falhas ou regressão ante a base de 173. Revisão independente por leitura aprovada;
+frontend e BFF não mudaram, e o BFF não repassa o novo formato.
+Não verificados: geração em banco real e visual do PDF; o rodapé com “Motivo do acesso” fica
+perto da borda e o bloco de saúde em duas colunas pode quebrar mal, para aprovação em GE-5c3c.
+Segundo informado, o grupo Saúde do Quadrante segue sem membros: só o administrador geral baixa;
+os membros entram pelo admin técnico (D37). Um PDF baixado sai do sistema; só o acesso é auditado.
+Pendentes: tela do motivo, BFF e aprovação visual (GE-5c3c); validação institucional e jurídica
+(D-GE5A-11) antes de uso real; prazo de guarda de backups, chave própria para produção, rotação
+de chave, fotos e, no GE-8, build e regressão PostgreSQL completa.
+
 ## Atualização de 2026-12-11 (pós-GE-5c3a)
 
 GE-5c3a `01f2a3d` guarda saúde protegida na versão; detalhes no
@@ -204,7 +222,8 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 - O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
   versões e PDFs sem saúde na API, tela das versões sem saúde e armazenamento
-  protegido de saúde foram implementados. Limite de L-11, motivos de acesso e
+  protegido de saúde foram implementados; PDF com saúde existe por API. Faltam tela do motivo,
+  BFF e aprovação visual (GE-5c3c). Limite de L-11, motivos de acesso e
   superuser foram decididos em D33, D35 e D36. Permanecem pendentes backup,
   validação institucional e jurídica e conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
   fictícias, conforme informado. Consulte

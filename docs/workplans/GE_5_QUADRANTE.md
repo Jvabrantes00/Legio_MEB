@@ -22,7 +22,7 @@ permite dois escritores simultâneos.
 6. GE-5b: **concluído e publicado**, conforme informado; grupos por cores configuráveis, com atribuição manual; preserva o
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
-   **concluído e publicado** (`8b18b0c`, informado); GE-5c3a **concluído e publicado** (`01f2a3d`, informado); GE-5c3b implementa download de saúde por API.
+   **concluído e publicado** (`8b18b0c`, informado); GE-5c3a **concluído e publicado** (`01f2a3d`, informado); GE-5c3b **concluído e publicado** (`d861306`, informado); GE-5c3c pendente: tela do motivo, BFF e aprovação visual.
 8. GE-6: **concluído e publicado** (`29df8b1`, informado), interface para histórico, geração e downloads sem saúde;
    o restante do GE-5c3 permanece pendente e terá interface própria.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build

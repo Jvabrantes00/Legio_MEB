@@ -4,7 +4,7 @@
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
 versões sem saúde, homologada e publicada segundo humano/ARCH. GE-5c3a publicado
 na branch (`01f2a3d`, informado) inclui armazenamento protegido de saúde, grupo
-e função de permissão; GE-5c3b implementa o PDF com saúde somente na API; fotos
+e função de permissão; GE-5c3b publicado na branch (`d861306`, informado) implementa o PDF com saúde somente na API; fotos
 seguem não implementadas.
 Evidências estão no [Handoff](../HANDOFF.md).
 Para o que não está implementado, este documento registra decisões e não
