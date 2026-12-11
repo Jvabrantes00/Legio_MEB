@@ -143,7 +143,7 @@ permissões. Não carregue outros domínios indiscriminadamente.
 
 ### Quadrante de Encontro
 
-O Quadrante tem grupos por cores, versões e PDFs sem saúde implementados na API;
+O Quadrante tem grupos por cores, versões e PDFs sem saúde na API e tela das versões sem saúde implementados;
 outras partes ainda não foram implementadas. Consulte:
 
 1. [Domínio do Quadrante](domain/ENCOUNTER_QUADRANTE.md);

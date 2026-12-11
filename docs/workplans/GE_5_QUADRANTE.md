@@ -22,7 +22,7 @@ permite dois escritores simultâneos.
    fluxo próprio dos grupos numerados do Pré-Encontro, fora do Quadrante.
 7. GE-5c: GE-5c1 **concluído e publicado** (`e27fb48`, informado); GE-5c2
    **concluído e publicado** (`8b18b0c`, informado); GE-5c3 permanece pendente.
-8. GE-6: interface implementada para histórico, geração e downloads sem saúde;
+8. GE-6: **concluído e publicado** (`29df8b1`, informado), interface para histórico, geração e downloads sem saúde;
    GE-5c3 permanece pendente e terá interface própria.
 9. GE-8: fechamento, homologação nas três fases, regressão PostgreSQL, build
    de produção e tratamento histórico com trilha.
@@ -52,7 +52,7 @@ pacotes permanecem pendentes:
   null; o PDF informa a ausência. Finalidade sujeita a D-GE5A-11.
 - D9: justificativa livre, até 500 caracteres, sem espaços nas pontas, obrigatória
   para quem não tem Fichas; gravada na versão e auditoria, não exposta na API.
-  Operadores não devem incluir dados pessoais ou de saúde; orientação em GE-6.
+  Operadores não devem incluir dados pessoais ou de saúde; a tela exibe essa orientação quando exige justificativa.
 - D10: limites por geração: 500 encontristas, 50 grupos, 100 equipes, 500
   funções, 1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8;
   excesso retorna 400 sem criação, remoção ou auditoria.

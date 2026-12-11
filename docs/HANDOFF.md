@@ -1,5 +1,22 @@
 # Handoff 
 
+## Atualização de 2026-12-11 (pós-GE-6)
+
+GE-6 `29df8b1` entrega a tela das versões sem saúde; detalhes no
+[domínio](domain/ENCOUNTER_QUADRANTE.md). Segundo humano/ARCH, publicado na branch,
+sem merge na main nem deploy; homologação visual e funcional passou, sem detalhe
+por cenário ou tempos medidos, e revisão independente por leitura foi aprovada.
+Evidências informadas, não reexecutadas: backend SQLite focado 120 OK (1 pulado),
+check e makemigrations sem pendências, antes de correção apenas no frontend e
+documento; frontend final tsc sem erros, Vitest 45 arquivos/641 testes OK e
+eslint sem erros e com 2 avisos preexistentes. Sem migration ou mudança nos
+contratos da API do Quadrante, PDFs ou permissões da API, conforme informado.
+Build de produção e testes PostgreSQL não integram essas evidências.
+Pendências: limite de tempo no túnel e proxy desconhecido frente à D22; bloqueio
+de geração em memória se perde ao recarregar, com risco de versão duplicada
+(sem remover versão sem confirmação); GE-5c3, fotos e, no GE-8, build e
+regressão PostgreSQL. Tempos em [D22](workplans/GE_5_QUADRANTE.md).
+
 ## Atualização de 2026-12-10 (pós-GE-5c2)
 
 GE-5c2 `8b18b0c` entrega PDFs resumido e detalhado sem saúde na API; contratos
@@ -161,7 +178,7 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 ## Pendências conhecidas
 
 - O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
-  versões e PDFs sem saúde na API foram implementados. Permanecem pendentes limite de
+  versões e PDFs sem saúde na API e a tela das versões sem saúde foram implementados. Permanecem pendentes limite de
   L-11, motivos de acesso, superuser, backup, validação institucional e jurídica,
   conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
   fictícias, conforme informado. Consulte

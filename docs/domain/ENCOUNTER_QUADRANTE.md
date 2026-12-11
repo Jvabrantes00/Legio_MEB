@@ -2,7 +2,8 @@
 
 **Situação:** grupos por cores, versões sem saúde e PDFs sem saúde na API
 implementados em GE-5b, GE-5c1 e GE-5c2; GE-6 implementa a interface das
-versões sem saúde. Saúde (GE-5c3) e fotos seguem **NÃO IMPLEMENTADOS**.
+versões sem saúde, homologada e publicada segundo humano/ARCH. Saúde (GE-5c3)
+e fotos seguem **NÃO IMPLEMENTADOS**. Evidências no [Handoff](../HANDOFF.md).
 Para o que não está implementado, este documento registra decisões e não
 comprova funcionalidades ou verificações.
 O Quadrante é a memória oficial de uma edição de Encontro (D-Q1..D-Q10).
@@ -141,7 +142,7 @@ consulta de detalhe, download e negação identificável,
 sem copiar dados pessoais para eventos. A justificativa livre é gravada na versão
 e nos eventos de geração e remoção, mas não é retornada pela API nem integra o
 snapshot. O operador não deve incluir dados pessoais ou de saúde nela (D9); a
-orientação na tela pertence a GE-6.
+tela exibe essa orientação quando exige justificativa.
 
 D10 limita cada geração a 500 encontristas, 50 grupos, 100 equipes, 500 funções,
 1000 membros, 100 sessões, 500 palestrantes e 2 MiB de JSON UTF-8. Ao exceder,
