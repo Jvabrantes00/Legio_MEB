@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-12 (roadmap)
+
+Sequência prevista revista pelo humano, com foco imediato no GE-8; nenhum pacote de implementação autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-roadmap).
+
 ## Atualização de 2026-12-12 (pós-D44)
 
 D44 aprovada pelo humano, conforme informado; nenhum próximo pacote autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-pós-d44).

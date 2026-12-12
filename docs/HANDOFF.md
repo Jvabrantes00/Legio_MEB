@@ -1,5 +1,22 @@
 # Handoff 
 
+## Atualização de 2026-12-12 (roadmap)
+
+Antes da migração dos dados legados haverá uma etapa de consolidação visual e operacional do SIA 2.0.
+O layout definitivo ainda está em produção e a base legada ainda não foi disponibilizada.
+Sequência prevista, conforme informada pelo humano:
+
+1. GE-8: homologação integrada das funcionalidades existentes (foco imediato).
+2. Adoção do layout definitivo, levantada e planejada de forma incremental quando disponível, preservando as funcionalidades homologadas.
+3. Refinamento de componentes e experiência de uso: botões, cards de equipes, formulários, navegação, organização das funcionalidades e demais melhorias identificadas pelo humano.
+4. Consolidação do modelo canônico como modelo oficial dos novos Encontros.
+5. Retirada planejada das opções operacionais do modo legado.
+6. Estabilização, regressão e homologação final.
+7. Migração dos dados históricos.
+8. Gestão de Eventos.
+
+Retirar o modo legado da operação não autoriza excluir dados, estruturas de banco ou compatibilidade histórica, nem converter Encontros existentes. Este registro não autoriza pacotes de implementação.
+
 ## Atualização de 2026-12-12 (pós-D44)
 
 O humano informou testes manuais e de interface: criou Encontro com equipes canônicas e o fluxo funcionou. Sem inscritos com saúde, usou script fora do repositório em banco de desenvolvimento para criar pessoas e fichas fictícias, gravadas diretamente no banco, inclusive um caso que o formulário não permite criar.
