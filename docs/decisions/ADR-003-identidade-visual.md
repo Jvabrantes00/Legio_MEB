@@ -3,9 +3,11 @@
 - Status: aceita para as decisões globais; telas específicas seguem em
   especificação incremental
 - Data: 12 de dezembro de 2026 (decisões tomadas entre 10 e 12/12/2026)
-- Etapa: item 2 da sequência registrada em
-  [[../HANDOFF#atualização-de-2026-12-12-roadmap|Handoff — roadmap]]
-  ("Adoção do layout definitivo")
+- Etapa: "Adoção do layout definitivo". É o item 2 da sequência registrada em
+  [[../HANDOFF#atualização-de-2026-12-12-roadmap|Handoff — roadmap]]; o
+  relatório funcional do GE-8 lista a mesma etapa como item 3, depois da
+  consolidação da memória institucional no Obsidian. A ordem entre as duas
+  listas deve ser confirmada pelo humano; este ADR não a altera.
 
 ## Contexto
 
