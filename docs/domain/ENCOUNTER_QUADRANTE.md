@@ -21,7 +21,7 @@ A capability `acessar_saude_quadrante` combina acesso à aba e permissão de
 saúde. O diálogo exige um dos motivos `cuidado_encontro`,
 `preparacao_encontro`, `emergencia` ou `suporte_tecnico`; o BFF aceita GET
 em `quadrante-versoes/{id}/pdf/detalhado-saude/?motivo=CODIGO` com um único
-motivo válido. A aprovação visual humana do PDF permanece pendente (D44);
+motivo válido. A aprovação visual humana do PDF foi informada (D44, 2026-12-12);
 defeitos de layout serão tratados em GE-5c3d (D45).
 
 A aba Quadrante apresenta somente histórico, geração e downloads; os grupos
@@ -127,7 +127,7 @@ Erros: 403 `saude_sem_permissao`, 400 `motivo_invalido`, 409
 `versao_sem_saude`, `saude_indisponivel` ou `versao_sem_pdf`, 503
 `pdf_indisponivel`; o limite de PDF mantém o erro existente. A autorização
 geral do ViewSet continua anterior a esses controles. Não há tela, BFF,
-aprovação visual, disponibilização operacional nem rotação de chave nesta
+disponibilização operacional nem rotação de chave nesta
 etapa. D-GE5A-11 e prazo de backup seguem pendentes.
 
 A idade é calculada na data de início dos três dias e congelada no snapshot

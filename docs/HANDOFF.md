@@ -1,5 +1,12 @@
 # Handoff 
 
+## Atualização de 2026-12-12 (pós-D44)
+
+O humano informou testes manuais e de interface: criou Encontro com equipes canônicas e o fluxo funcionou. Sem inscritos com saúde, usou script fora do repositório em banco de desenvolvimento para criar pessoas e fichas fictícias, gravadas diretamente no banco, inclusive um caso que o formulário não permite criar.
+Informou que viu o PDF com saúde e tudo apareceu certo: D44 aprovada; não informou defeito de layout. Há alterações desejadas para mais adiante, ainda sem lista. Nem ARCH nem QA viram o PDF.
+Não verificados: recusa na tela a usuário sem o grupo Saúde do Quadrante, tempo de download e conferência item a item do roteiro.
+Continuam pendentes validação institucional e jurídica (D-GE5A-11) antes de uso com dados reais, prazo de guarda de backups, chave própria para produção, fotos e, no GE-8, build e regressão PostgreSQL completa. Não há rotação de chave; PDF baixado sai do sistema. D45/GE-5c3d não foi aberto.
+
 ## Atualização de 2026-12-11 (pós-GE-5c3c)
 
 GE-5c3c `d07a18e` entrega a tela e o BFF do PDF com saúde; detalhes no [domínio](domain/ENCOUNTER_QUADRANTE.md).
@@ -240,7 +247,7 @@ Meta aprovada: substituir o SIA legado preservando os dados históricos. A estra
 
 - O Quadrante foi especificado e homologado em GE-5a; grupos por cores,
   versões e PDFs sem saúde, armazenamento protegido e tela e BFF do PDF com saúde
-  foram implementados. Faltam aprovação visual humana (D44) e eventual ajuste de layout (GE-5c3d, D45). Limite de L-11, motivos de acesso e
+  foram implementados. Eventual ajuste de layout (GE-5c3d, D45) permanece; veja [pós-D44](#atualização-de-2026-12-12-pós-d44). Limite de L-11, motivos de acesso e
   superuser foram decididos em D33, D35 e D36. Permanecem pendentes backup,
   validação institucional e jurídica e conferências técnicas. O visual dos PDFs sem saúde foi aprovado em amostras
   fictícias, conforme informado. Consulte

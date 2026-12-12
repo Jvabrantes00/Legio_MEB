@@ -27,7 +27,7 @@ Depois de aplicar os AGENTS pertinentes, use [[00_HOME]] para selecionar
 somente a documentação necessária à tarefa atual.
 
 Para Quadrante, com grupos por cores, versões, PDFs sem saúde e armazenamento
-protegido, o PDF com saúde está disponível na API e na tela; aprovação visual pendente;
+protegido, o PDF com saúde está disponível na API e na tela; aprovação visual informada (D44);
 outras partes ainda não foram implementadas. Consulte
 [domínio](domain/ENCOUNTER_QUADRANTE.md),
 [plano GE-5](workplans/GE_5_QUADRANTE.md) e

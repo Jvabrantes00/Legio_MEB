@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-12 (pós-D44)
+
+D44 aprovada pelo humano, conforme informado; nenhum próximo pacote autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-pós-d44).
+
 ## Atualização de 2026-12-11 (pós-GE-5c3c)
 
 - GE-5c3c publicado na branch, segundo humano/ARCH; aprovação visual humana do PDF com saúde pendente.
