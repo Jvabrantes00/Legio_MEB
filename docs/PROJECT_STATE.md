@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-12 (GE-8)
+
+GE-8 encerrado: regressão sem falhas e homologação funcional conforme informado pelo humano, com limites registrados; próximo item do roadmap é o layout definitivo, sem pacote autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-ge-8).
+
 ## Atualização de 2026-12-12 (roadmap)
 
 Sequência prevista revista pelo humano, com foco imediato no GE-8; nenhum pacote de implementação autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-roadmap).

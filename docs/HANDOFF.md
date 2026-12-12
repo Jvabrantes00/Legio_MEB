@@ -1,5 +1,24 @@
 # Handoff 
 
+## Atualização de 2026-12-12 (GE-8)
+
+GE-8 executado sobre `35831c6`, com dados fictícios. Sem alteração de código, merge ou deploy.
+
+Regressão executada pelo humano, com relatórios e hashes conferidos pelo ARCH:
+
+- SQLite: 1204 testes, 76 pulados, sem falhas; check sem problemas e nenhuma migration pendente.
+- PostgreSQL descartável: 1204 testes, 3 pulados, sem falhas. Somando as duas execuções, todo teste rodou em ao menos um banco.
+- Frontend: tipos sem erros; lint sem erros e com 2 avisos anteriores; 659 testes em 45 arquivos aprovados.
+- Build de produção concluído sem avisos, com acesso à rede.
+
+Homologação funcional, conforme informado pelo humano: o roteiro foi executado, tudo estava certo e nenhum defeito foi relatado. Não houve detalhamento por cenário, tipo de Encontro e fase, casos de recusa e perfis, concorrência e recarga, tempos dos PDFs ou auditoria; ARCH e QA não viram as telas nem os PDFs.
+
+Não homologados pela tela, por não haver interface (exercitados por scripts que chamam os serviços do sistema, quando usados): mudança de etapa do Encontro, resolução cadastral da inscrição, convite e confirmação de participantes, resultado de participação e consulta da auditoria.
+
+Fora do aceite: publicação anual do calendário (BUG-CAL-01), AVC e Acampamento, campanha e entrega de convites e o layout definitivo. Erros encontrados em uso posterior serão informados pelo humano.
+
+Pendentes para produção: validação institucional e jurídica (D-GE5A-11), prazo e restauração de backups, chave de saúde própria e rotação, catálogo real de equipes e funções e configuração de produção.
+
 ## Atualização de 2026-12-12 (roadmap)
 
 Antes da migração dos dados legados haverá uma etapa de consolidação visual e operacional do SIA 2.0.
