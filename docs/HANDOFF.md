@@ -1,5 +1,18 @@
 # Handoff 
 
+## Atualização de 2026-12-12 (identidade visual)
+
+Decisões de identidade visual tomadas pelo humano entre 10 e 12/12/2026, em sessão de design paralela ao desenvolvimento, e registradas sem alteração de código.
+
+- Normativo: [ADR-003](decisions/ADR-003-identidade-visual.md). Especificação: [Identidade visual](design/IDENTIDADE_VISUAL.md).
+- Aprovado: paleta global, tipografia (Plus Jakarta Sans + Inter), componentes base, navegação por barra superior, símbolo oficial sem fundo, ícones próprios v1, ficha pública e Início por pasta no desktop.
+- Proposta aguardando aprovação: lista de Encontros e Encontro › Visão geral.
+- Não especificadas: as demais abas do Encontro, Alpinistas, ficha pública além da etapa de cuidado, Login e o alinhamento do Calendário à navegação nova.
+- Divergências com o implementado: o código ainda usa o tema `escalada.*` no `tailwind.config.ts` e a `Sidebar.tsx`; acesso único por pasta e "agir como pasta" do Suporte não existem no backend e exigem decisão de arquitetura própria.
+- Pendente no repositório: tokens globais, componentes de ícone e os SVGs limpos do símbolo.
+
+Corresponde ao item 2 da sequência registrada abaixo (roadmap). Este registro não autoriza pacotes de implementação.
+
 ## Atualização de 2026-12-12 (GE-8)
 
 GE-8 executado sobre `35831c6`, com dados fictícios. Sem alteração de código, merge ou deploy.

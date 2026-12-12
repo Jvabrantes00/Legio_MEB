@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-12 (identidade visual)
+
+Identidade visual definitiva registrada no [ADR-003](decisions/ADR-003-identidade-visual.md), conforme aprovada pelo humano; telas em especificação incremental; nenhum pacote de implementação autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-identidade-visual).
+
 ## Atualização de 2026-12-12 (GE-8)
 
 GE-8 encerrado: regressão sem falhas e homologação funcional conforme informado pelo humano, com limites registrados; próximo item do roadmap é o layout definitivo, sem pacote autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-ge-8).
@@ -560,6 +564,17 @@ O fechamento histórico consolidado está em `docs/PHASE_0_CLOSURE.md`.
 - A visualização pelo calendário não amplia a permissão no objeto de origem.
 - Referência normativa:
   [[decisions/ADR-001-calendario-institucional]].
+
+### Identidade visual
+
+- Uma única identidade para o sistema inteiro, derivada da paleta da D.6D;
+  o tema `escalada.*` e a sidebar azul sólida estão aposentados.
+- Navegação por barra superior, símbolo oficial nas cores originais sem
+  fundo e família própria de ícones.
+- A adoção no código depende de pacote autorizado e não altera a autorização
+  implementada.
+- Referência normativa: [[decisions/ADR-003-identidade-visual]];
+  especificação: [[design/IDENTIDADE_VISUAL]].
 
 ### Dashboard
 

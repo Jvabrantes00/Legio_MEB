@@ -165,6 +165,17 @@ direta de `TrabalhoEncontro`, equipe oficial, alocação, elegibilidade ou
 histórico de trabalho. Consulte `docs/AUTHORIZATION_MATRIX.md` somente quando a
 tarefa envolver permissões. Não carregue outros domínios indiscriminadamente.
 
+### Identidade visual e layout definitivo
+
+Se a tarefa envolver cores, tipografia, navegação, ícones, símbolo, layout de
+telas ou a adoção do layout definitivo, leia nesta ordem:
+
+1. `docs/decisions/ADR-003-identidade-visual.md`;
+2. `docs/design/IDENTIDADE_VISUAL.md`.
+
+O ADR-003 não autoriza implementação. Telas não especificadas no documento de
+design não devem ser redesenhadas por inferência.
+
 ### Arquitetura
 
 Para decisões ou mudanças arquiteturais, consulte:
@@ -226,6 +237,8 @@ AGENTS aplicáveis.
 - [[AUTHORIZATION_MATRIX]] — autorização implementada.
 - [[decisions/ADR-001-calendario-institucional]] — decisão do Calendário
   Institucional.
+- [[decisions/ADR-003-identidade-visual]] — identidade visual e layout
+  definitivo; especificação em [[design/IDENTIDADE_VISUAL]].
 - [[PHASE_0_CLOSURE]] — fechamento histórico da Fase 0.
 - [[workplans/DEV_SEED]] — dataset controlado para testes manuais em
   desenvolvimento.

@@ -36,6 +36,10 @@ conforme o [[../decisions/ADR-001-calendario-institucional|ADR-001]] e
 - Frontend canônico das D.2–D.5.
 - Exportação Excel, importação de planilha ou calendário externo.
 - Redesenho geral do sistema ou aplicação antecipada de nova paleta.
+  Superado em 12/12/2026 pelo
+  [[../decisions/ADR-003-identidade-visual|ADR-003]]: a paleta da D.6D passa a
+  ser a identidade do sistema inteiro. O registro acima permanece como
+  histórico do escopo da D.6.
 
 ## Blocos
 

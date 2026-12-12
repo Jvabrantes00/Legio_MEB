@@ -4,6 +4,10 @@
 - Para contexto de projeto, comece por `../docs/00_HOME.md` e carregue somente
   a documentação relacionada ao frontend ou contrato afetado.
 - Stack: Next.js 16 App Router, React 19, TypeScript, Tailwind e Vitest.
+- Identidade visual: siga `../docs/decisions/ADR-003-identidade-visual.md` e
+  `../docs/design/IDENTIDADE_VISUAL.md`. Não use o tema `escalada.*` nem a
+  sidebar antiga em telas novas. A migração das telas existentes só ocorre em
+  pacote autorizado, preservando as funcionalidades homologadas.
 - O browser não acessa Django diretamente; use o BFF e `siaFetch`.
 - Nunca entregue JWT ao JavaScript e nunca crie autenticação em
   `localStorage` ou `sessionStorage`.
