@@ -395,3 +395,11 @@ A homologação visual do design já ocorreu e não se confunde com a implementa
 | `SIA_Layout_Homologacao_2026-12-15` | 22 (21 + manifesto) | 21/21 OK | `83d837108667601d65ccf2426582258c55f4283db8ecaa611d8cf986ef1ff17f` |
 
 Referência anterior do repositório citada pelos pacotes: commit `c99eaeda525eca542576a77e157f911a936cef35`. Os blobs do ADR-003 (`9c82c05b…`) e da especificação visual (`f645243c…`) citados no pacote coincidem com os do HEAD de 15/12/2026.
+
+## 12. Decisões posteriores de 16/12/2026
+
+- IMP-L09 (opção B): saneamento controlado dos tokens antes da fundação visual.
+- IMP-L08 (opção B): botão destrutivo contornado para solicitar a ação e preenchido para a confirmação final.
+- IMP-L13 (opção A): homologação integral dos refinamentos visuais.
+
+Os valores estão no [Adendo de tokens homologados](IDENTIDADE_VISUAL.md#adendo-de-tokens-homologados-16122026). A linha "Tokens para revisão do design system", no item G da seção 6, fica respondida por esse adendo; a tabela é preservada como registro de 15/12/2026. A implementação no código segue pendente e não está autorizada por este registro.

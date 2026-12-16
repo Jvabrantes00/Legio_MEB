@@ -101,7 +101,7 @@ Regras:
   - Primário: azul cheio.
   - Secundário: branco com borda Linha.
   - Discreto: texto azul.
-  - Destrutivo: borda vermelha.
+  - Destrutivo: borda vermelha. (Estados e confirmação: ver o [Adendo de tokens de 16/12/2026](#adendo-de-tokens-homologados-16122026).)
 - Chips de status: Confirmado (verde), Pendente (âmbar), Em preparação (azul
   suave), Recusado (vermelho claro), Uso interno (neutro).
 - Mini-card do Calendário: fundo azul suave, borda esquerda `#005EE9`, sobe
@@ -974,3 +974,33 @@ A aprovação se limita à aparência, composição, navegação, interações r
 - Boards antigos do canvas Visual definitivo são históricos e não servem como especificação vigente.
 
 Ressalvas visuais não bloqueantes, pendências técnicas e divergências documentais estão no registro. Nenhuma foi declarada resolvida pela homologação visual.
+
+## Adendo de tokens homologados (16/12/2026)
+
+Valores homologados pelo humano em 16/12/2026 (IMP-L08, opção B, e IMP-L13, opção A). Complementam as seções de cores, tipografia e componentes; onde houver diferença com os desenhos dos canvases, valem estes. Os canvases não foram alterados. Este adendo não autoriza implementação; o código ainda não foi ajustado.
+
+| Item | Uso | Valor |
+|---|---|---|
+| RF-01 | Texto secundário informativo | `#4A5B6E` (6,97:1 sobre branco) |
+| RF-01 | Somente controle efetivamente desativado | `#8496A9` (3,04:1); nunca para informação relevante |
+| RF-02 | Azul de ação: normal | `#005EE9` |
+| RF-02 | Azul de ação: hover e pressionado | `#0047B3` |
+| RF-03 | Sucesso, texto e elementos semânticos, inclusive no Login | `#0E7A4D` sobre `#E3F3EB` (4,68:1) |
+| RF-04 | Chip neutro | fundo `#EEF2F6`, texto `#4A5B6E` (6,20:1) |
+| RF-05 | Título de folha inferior (bottom sheet) | Plus Jakarta Sans, 18px, 600, `#001C38` |
+| RF-06 | Selo de proposta nas referências de design | texto `#8A4700`, fundo `#FDF0E1` (6,28:1) |
+
+- RF-02: manter a indicação de foco por teclado e um retorno perceptível da interação. Como hover e pressionado têm a mesma cor, o retorno do pressionado não pode depender só dela.
+- RF-06: o selo é anotação de design. Não justifica disponibilizar na aplicação uma funcionalidade inexistente.
+- RF-07: a situação do AVC segue como pendência funcional dos Encontros; nenhum valor é homologado aqui.
+
+### Botões destrutivos
+
+| Momento | Fundo | Borda | Texto |
+|---|---|---|---|
+| Solicitar a ação | `#FFFFFF` | 1px `#FD1E2E` | `#C8000F` (6,06:1) |
+| Confirmação final | `#C8000F` | sem borda própria | `#FFFFFF` (6,06:1) |
+| Confirmação em hover e pressionado | `#A3000C` | sem borda própria | `#FFFFFF` (8,19:1) |
+
+- `#FD1E2E` permanece nos usos de marca e semânticos já estabelecidos, respeitado o contraste: com 3,89:1 sobre branco, não serve para texto de tamanho normal.
+- Toda confirmação explica as consequências da ação e oferece retorno seguro.
