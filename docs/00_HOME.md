@@ -12,6 +12,12 @@ PostgreSQL completa no HEAD, o build, a homologação com usuários reais e a
 estratégia de migração do legado. Consulte o [README](../README.md), o
 [handoff](HANDOFF.md) e o [estado detalhado](PROJECT_STATE.md).
 
+> Nota de 2026-12-15: o estado acima é um snapshot histórico de 24/11/2026 e é
+> preservado como registro. O estado vigente da branch `sia/gestao-encontros`
+> e a ordem vigente do roadmap estão no [handoff](HANDOFF.md) (atualização de
+> 2026-12-15). O layout definitivo foi homologado visualmente em 15/12/2026; a
+> implementação não está autorizada.
+
 ## Estado atual
 
 > Snapshot histórico de 11/nov/2026 — não descreve o estado atual.
@@ -172,6 +178,10 @@ telas ou a adoção do layout definitivo, leia nesta ordem:
 
 1. `docs/decisions/ADR-003-identidade-visual.md`;
 2. `docs/design/IDENTIDADE_VISUAL.md`.
+3. `docs/design/LAYOUT_HOMOLOGACAO_2026-12-15.md` (decisões homologadas do
+   layout, retificações, divergências e pendências);
+4. `docs/design/layout-2026-12/README.md` (proveniência, somente leitura; só
+   quando for preciso auditar a origem das decisões).
 
 O ADR-003 não autoriza implementação. Telas não especificadas no documento de
 design não devem ser redesenhadas por inferência.

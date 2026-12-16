@@ -157,6 +157,8 @@ próprios antes da interface:
 - a visibilidade por pasta descrita aqui deve ser conferida, item a item,
   contra a [[../AUTHORIZATION_MATRIX]].
 
+> **[Superado em 15/12/2026]** O acesso único por pasta e o "agir como pasta" do Suporte, tratados acima como divergências em aberto, estão superados pelas decisões ROD-DL-01 (contas individuais), ROD-DL-02 e ROD-DL-03/03.1; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico. Nada aqui autoriza implementação.
+
 ## Início por pasta (aprovado em 12/12/2026, todas as pastas)
 
 Referência visual: canvas "SIA 2.0 — Início por pasta", com uma página por
@@ -238,6 +240,9 @@ próprios são **[Proposta]**, salvo o que cada item abaixo marca.
   "Indicar para o retiro" na conversa da aba.
 - **Comunicação**: galeria com fotos aguardando revisão e álbuns (Rascunho /
   Publicado).
+
+> **[Superado em 15/12/2026]** CAT-DL-14, opção A: revisão editorial formal, estados Rascunho/Publicado e álbuns personalizados ficam fora da entrega inicial; permanece a galeria interna simples por etapas. O desenho-alvo é preservado; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 - **Secretaria**: **dois inventários**, porque a Secretaria guarda todos os
   materiais do Movimento:
   - **Inventário do Encontro**: o que vai para aquele Encontro, com a
@@ -365,6 +370,9 @@ Encontro › Visão geral (o humano gostou do acompanhamento como está):
   do Calendário) e dados (vagas, local, entrada, faixa etária). A regra geral
   do Início tirou o "Precisa de você" das pastas; confirmar se ele fica ou
   sai da Visão geral do Encontro.
+
+> **[Superado em 15/12/2026]** ROD-DL-22 retificada: o "Precisa de você" é removido de todas as telas, sem bloco equivalente; os indicadores próprios das funcionalidades permanecem e não há módulo de tarefas; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 - No celular: etapa atual em barra de 5 segmentos, abas roláveis, frentes em
   lista com barra.
 
@@ -472,6 +480,9 @@ Feitas com liberdade de desenho a pedido do humano, a partir do branch
   área de arrastar [Backend: adicionar, substituir, remover, listar];
   agrupamento por dia [Proposta: precisa guardar o dia de cada foto]; aviso
   de que as fotos ficam protegidas e sem link público.
+
+> **[Superado em 15/12/2026]** O agrupamento por dia, descrito acima, está superado por ROD-DL-14.1: a galeria é organizada por etapa da agenda, com classificação e reclassificação das fotos, fotos ainda sem classificação, envio individual e múltiplo, substituição, remoção e acesso exclusivamente interno e autorizado; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 
 ### Painéis e estados (12/12/2026)
 
@@ -650,6 +661,9 @@ ficha, histórico e exclusão), `components/AlpinistaSummaryPanel.tsx`,
   opção, decidir para onde vão os cadastros que hoje estão como Confirmado.
 - O grupo segue como texto livre até a migração dos grupos pós-Encontro.
 - Confirmar o comportamento da exclusão no backend.
+
+> **[Superado em 15/12/2026]** ROD-DL-04, opção C: "Confirmado" é retirado do cadastro definitivo (Ativo, Inativo, Pendente); o destino dos registros antigos não foi decidido. CAT-DL-19, opção B: inativação como regra e exclusão definitiva controlada, justificada e auditada; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 
 ## Calendário — alinhado à navegação nova (proposta de 12/12/2026)
 
@@ -842,6 +856,8 @@ e a nota do mapa de capacidade. Referência no código:
 `frontend/src/app/login/page.tsx`, `app/api/auth/login/route.ts`, `proxy.ts` e
 `components/SiaSessionProvider.tsx`.
 
+> **[Superado em 15/12/2026]** Os textos "Use o acesso da sua pasta", "ex.: fichas", "o acesso é da pasta" e "Acesso sem pasta (403)", desta seção, estão superados por ROD-DL-01 e ROD-DL-24 (conta pessoal; a pasta é o ambiente de trabalho); ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 Tela A, desktop:
 
 - **Painel navy à esquerda** (até 640px): símbolo oficial + "SIA" no topo; no
@@ -891,6 +907,8 @@ entrar com Google e criar conta.
 
 ## Estado das telas
 
+> **[Superado em 15/12/2026]** O quadro abaixo registra o estado de 12/12/2026. O estado vigente (homologação visual dos oito itens em 15/12/2026) está no Adendo de homologação; ver o Adendo de homologação, ao final deste documento. O texto anterior é preservado como registro histórico.
+
 | Tela | Estado |
 |---|---|
 | Fundamentos, navegação, símbolo, ícones, ficha pública | Aprovado |
@@ -912,3 +930,47 @@ entrar com Google e criar conta.
 Telas não especificadas não devem ser redesenhadas por inferência. Cada
 conversa de aba começa com o mapa de capacidade da aba ([Existe] / [Backend]
 / [Proposta]) e registra aqui o resultado.
+
+## Adendo de homologação (15/12/2026)
+
+Este adendo acrescenta, sem alterar o texto anterior, o resultado da homologação visual humana de 15/12/2026. Registro completo: [Layout — homologação e decisões](LAYOUT_HOMOLOGACAO_2026-12-15.md). Proveniência: [layout-2026-12](layout-2026-12/README.md).
+
+### Homologação
+
+> Homologo visualmente os oito itens do checklist de finalização do layout do SIA 2.0, nas versões indicadas no relatório consolidado de 15/12/2026. Vamos prosseguir para a consolidação documental, sem iniciar a implementação.
+
+A aprovação se limita à aparência, composição, navegação, interações representadas e responsividade. Não implica homologação funcional, de segurança, jurídica, de banco nem execução de código. **A implementação do layout não está autorizada.**
+
+### Estado das telas em 15/12/2026
+
+| Item do checklist | Estado |
+|---|---|
+| Fundamentos e identidade visual | Homologado visualmente |
+| Login | Homologado visualmente (painel A; ilustração provisória) |
+| Início por pasta | Homologado visualmente |
+| Encontros | Homologado visualmente |
+| Alpinistas | Homologado visualmente |
+| Calendário | Homologado visualmente |
+| Inscrição pública | Homologada visualmente |
+| Consistência geral | Homologada visualmente |
+
+### Versões de canvas homologadas (informadas por relatório; os canvases não foram acessados pelo ARCH)
+
+| Canvas | Versão |
+|---|---|
+| Login | `1797360011-d128` |
+| Início por pasta | `1797360263-98e5` |
+| Encontros | `1797360763-c1a3` |
+| Alpinistas | `1797343750-55c3` |
+| Calendário | `1797360765-fc20` |
+| Visual definitivo / inscrição pública | `1797360766-3ccb` |
+
+### Retificações e esclarecimentos em vigor
+
+- ROD-DL-01: contas individuais; a pasta é o espaço de trabalho compartilhado.
+- ROD-DL-22: sem "Precisa de você" e sem bloco equivalente, em nenhuma tela vigente.
+- ROD-DL-20: desenhos de funcionalidades futuras são preservados como desenho-alvo, sem autorizar implementação.
+- Galeria de fotos: organização por etapas da agenda, classificação e reclassificação, fotos sem classificação, envio individual e múltiplo, substituição, remoção e acesso interno autorizado; revisão editorial, Rascunho/Publicado e álbuns ficam fora da entrega inicial (CAT-DL-14, opção A).
+- Boards antigos do canvas Visual definitivo são históricos e não servem como especificação vigente.
+
+Ressalvas visuais não bloqueantes, pendências técnicas e divergências documentais estão no registro. Nenhuma foi declarada resolvida pela homologação visual.

@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-15 (homologação visual do layout e consolidação documental)
+
+O humano homologou visualmente, em 15/12/2026, os oito itens do checklist do layout definitivo (seis canvases do Claude Design). A homologação é visual e não autoriza implementação, nem equivale a homologação funcional. As decisões, retificações, divergências documentais e pendências técnicas estão em [Layout — homologação e decisões](design/LAYOUT_HOMOLOGACAO_2026-12-15.md); a proveniência (pacotes de 12/12 e 15/12) está em [layout-2026-12](design/layout-2026-12/README.md). Ordem vigente do roadmap e demais registros: [Handoff](HANDOFF.md). Nenhum pacote de implementação está autorizado.
+
 ## Atualização de 2026-12-12 (identidade visual)
 
 Identidade visual definitiva registrada no [ADR-003](decisions/ADR-003-identidade-visual.md), conforme aprovada pelo humano; telas em especificação incremental; nenhum pacote de implementação autorizado. Detalhes no [Handoff](HANDOFF.md#atualização-de-2026-12-12-identidade-visual).

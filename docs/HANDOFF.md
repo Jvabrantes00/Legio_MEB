@@ -1,5 +1,15 @@
 # Handoff 
 
+## Atualização de 2026-12-15 (homologação visual do layout e consolidação documental)
+
+Em 15/12/2026 o humano homologou visualmente os oito itens do checklist de finalização do layout do SIA 2.0 (fundamentos e identidade visual, Login, Início por pasta, Encontros, Alpinistas, Calendário, inscrição pública e consistência geral), em seis canvases do Claude Design. A homologação se limita à aparência, composição, navegação, interações representadas e responsividade. Não é homologação funcional, de segurança, jurídica nem de banco, e não é execução de código.
+
+- Registro das decisões: [Layout — homologação e decisões](design/LAYOUT_HOMOLOGACAO_2026-12-15.md). Proveniência (pacotes de 12/12 e de 15/12, bytes preservados): [layout-2026-12](design/layout-2026-12/README.md).
+- Decisões incorporadas: 32 decisões elementares em 26 blocos ROD-DL; cinco decisões complementares (CAT-DL-14, 15, 17 e 19; ROD-DL-03.1); retificações (ROD-DL-22: sem "Precisa de você" e sem bloco equivalente; ROD-DL-01: contas individuais) e o esclarecimento da galeria por etapas. CAT-DL e ROD-DL são identificadores distintos e não são intercambiáveis.
+- Ordem vigente do roadmap, conforme homologada pelo humano: 1) Gestão de Encontros, GE-1 a GE-8, com as ressalvas existentes; 2) consolidação documental das decisões; 3) implementação incremental do layout definitivo, após planejamento técnico e autorização humana; 4) refinamento dos Encontros e consolidação do modelo canônico; 5) retirada das opções operacionais legadas, preservando a compatibilidade histórica; 6) estabilização e preparação operacional; 7) migração histórica dos dados; 8) Gestão de Eventos; 9) expansão dos demais módulos. Esta ordem substitui, sem apagar, a sequência de 8 itens registrada em 12/12/2026 (roadmap) e a ressalva de ordem do ADR-003.
+- **A implementação do layout NÃO está autorizada.** A homologação visual não equivale a implementação nem a homologação funcional. As pendências técnicas e documentais estão inventariadas no registro; nenhuma foi declarada resolvida.
+- Rastreabilidade: os commits `9f375c6` e `c99eaed` (12/12/2026) tiveram origem externa ao fluxo ARCH → DEV → QA e não receberam auditoria independente contemporânea do QA. Foram conferidos em leitura pelo ARCH em 15/12/2026 e registrados retroativamente no AUT-LEDGER (HOM-LAYOUT-04), sem atribuir autorização ou homologação retroativa.
+
 ## Atualização de 2026-12-12 (identidade visual)
 
 Decisões de identidade visual tomadas pelo humano entre 10 e 12/12/2026, em sessão de design paralela ao desenvolvimento, e registradas sem alteração de código.

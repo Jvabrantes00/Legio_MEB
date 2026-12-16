@@ -307,3 +307,7 @@ abrange Suporte, Fichas, Coordenação Geral do mesmo Encontro e superuser.
 Não se aplica ao Quadrante; a autorização de versões GE-5c1 é própria e as
 consulta de saúde permanece pendente. Ver
 [especificação](domain/ENCOUNTER_QUADRANTE.md).
+
+## Nota de 2026-12-15 — decisões de layout homologadas e não implementadas
+
+Esta matriz descreve apenas a autorização **implementada**. As decisões do layout definitivo homologadas visualmente em 15/12/2026 não alteram esta matriz e não estão implementadas: contas individuais com a pasta como espaço de trabalho (ROD-DL-01); atuação contextual do Suporte com auditoria (ROD-DL-02); alternância entre vínculos autorizados (ROD-DL-03); Diretoria com consulta por pasta sem herdar permissões (ROD-DL-03.1); criação de Encontros somente por Diretoria e Suporte (ROD-DL-07); matriz de acesso por área e operação (ROD-DL-08); proteção de dados por categoria (ROD-DL-16). A mudança de qualquer permissão exige decisão de arquitetura, pacote próprio e autorização humana. Ver [Layout — homologação e decisões](design/LAYOUT_HOMOLOGACAO_2026-12-15.md).

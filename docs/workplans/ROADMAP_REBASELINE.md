@@ -3,6 +3,10 @@
 > Registro histórico. Não descreve o estado atual; consulte
 > [docs/PROJECT_STATE.md](../PROJECT_STATE.md) (bloco 'Estado verificado em 2026-11-24').
 
+> Nota de 2026-12-15: a sequência vigente do roadmap está em
+> [HANDOFF](../HANDOFF.md) (atualização de 2026-12-15). Este documento
+> permanece como registro histórico.
+
 ## Status
 
 ### Atualização documental

@@ -71,5 +71,30 @@ estado de cada tela, está em
   precisarão migrar para os novos tokens e componentes quando houver pacote.
 - Os SVGs limpos do símbolo (cor, monocromático e negativo) ainda não estão no
   repositório.
+
+> Errata de 2026-12-15: os três SVGs do símbolo (cor, mono navy e negativo)
+> foram adicionados ao repositório, em `frontend/public/brand/`, pelo commit
+> `c99eaed` (12/12/2026), posterior ao registro original deste ADR. A frase
+> acima é preservada como histórico. A existência dos arquivos não comprova
+> a integração no frontend.
 - Telas ainda sem especificação não devem ser redesenhadas por inferência: a
   lista de telas e o estado de cada uma ficam na especificação.
+
+## Nota de status (2026-12-15)
+
+A identidade visual definida neste ADR foi homologada visualmente pelo humano
+em 15/12/2026, no conjunto dos seis canvases do Claude Design (ver
+[Layout — homologação e decisões](../design/LAYOUT_HOMOLOGACAO_2026-12-15.md)).
+Esta nota não altera a decisão e não autoriza implementação.
+
+- Onde a seção "Limites" trata o acesso único por pasta e o "agir como pasta" do
+  Suporte como divergências em aberto, vigoram as decisões ROD-DL-01 (contas
+  individuais, com a pasta como espaço de trabalho compartilhado), ROD-DL-02
+  (atuação contextual do Suporte, com identidade real preservada e auditoria),
+  ROD-DL-03 e ROD-DL-03.1 (alternância entre vínculos autorizados; Diretoria
+  com consulta por pasta sem herdar permissões). Elas continuam sem
+  implementação e dependem de decisão de arquitetura e de pacote próprios.
+- A ressalva sobre a ordem do roadmap (item 2 ou item 3) foi superada pela
+  ordem vigente homologada pelo humano, registrada em [Handoff](../HANDOFF.md)
+  (atualização de 2026-12-15).
+- Os documentos históricos preservados não substituem as decisões vigentes.
