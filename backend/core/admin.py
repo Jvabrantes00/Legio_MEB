@@ -25,7 +25,20 @@ class TechnicalAdminSite(admin.AdminSite):
 technical_admin_site = TechnicalAdminSite(name='technical_admin')
 technical_admin_site.register(User, UserAdmin)
 technical_admin_site.register(Group, GroupAdmin)
-technical_admin_site.register(Alpinista)
+
+
+@admin.register(Alpinista, site=technical_admin_site)
+class AlpinistaAdmin(admin.ModelAdmin):
+    def get_deleted_objects(self, objs, request):
+        from .services.protecao_alpinista import MENSAGEM, tem_historico
+
+        deleted, model_count, perms_needed, protected = super().get_deleted_objects(objs, request)
+        for obj in objs:
+            if tem_historico(obj, obj._state.db):
+                protected.append(MENSAGEM)
+        return deleted, model_count, perms_needed, protected
+
+
 @admin.register(Encontro, site=technical_admin_site)
 class EncontroAdmin(admin.ModelAdmin):
     readonly_fields = ('modelo_equipes',)

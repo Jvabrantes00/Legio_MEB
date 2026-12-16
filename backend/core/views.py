@@ -201,6 +201,7 @@ from .roles import (
 
 from django.db.models import Count, Min, Q
 from django.db import IntegrityError, transaction
+from django.db.models.deletion import ProtectedError
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from django_filters import rest_framework as django_filters
@@ -1313,14 +1314,24 @@ class AlpinistaViewSet(viewsets.ModelViewSet):
         )
 
     def perform_destroy(self, instance):
-        alpinista_id = instance.pk
-        instance.delete()
-        LogSistema.objects.create(
-            usuario=self.request.user,
-            acao='DELETE',
-            modulo='Alpinista',
-            descricao=f'Alpinista ID {alpinista_id} excluído.'
-        )
+        from .services.protecao_alpinista import MENSAGEM
+
+        try:
+            with transaction.atomic():
+                instance = Alpinista.objects.select_for_update().get(pk=instance.pk)
+                if instance.pessoa_id is not None:
+                    Pessoa.objects.select_for_update().get(pk=instance.pessoa_id)
+                    list(PerfilAlpinista.objects.select_for_update().filter(pessoa_id=instance.pessoa_id))
+                alpinista_id = instance.pk
+                instance.delete()
+                LogSistema.objects.create(
+                    usuario=self.request.user,
+                    acao='DELETE',
+                    modulo='Alpinista',
+                    descricao=f'Alpinista ID {alpinista_id} excluído.',
+                )
+        except (ProtectedError, IntegrityError):
+            raise ValidationError({'alpinista': [MENSAGEM]})
 
 class EncontroViewSet(viewsets.ModelViewSet):
     queryset = Encontro.objects.all().order_by('-data_referencia') 

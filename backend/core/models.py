@@ -1697,7 +1697,7 @@ class Evento(models.Model):
 class Palestra(models.Model):
     alpinista = models.ForeignKey(
         Alpinista,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='palestras',
     )
     encontro = models.ForeignKey(
@@ -3465,7 +3465,7 @@ class EventoAuditoriaEncontro(models.Model):
 # Relação legada preservada para os contratos atuais de encontristas/equipes.
 class VinculoEncontroLegado(models.Model):
 
-    alpinista = models.ForeignKey('Alpinista', on_delete = models.CASCADE, related_name = 'participacoes_encontros')
+    alpinista = models.ForeignKey('Alpinista', on_delete = models.PROTECT, related_name = 'participacoes_encontros')
     encontro = models.ForeignKey('Encontro', on_delete = models.CASCADE, related_name = 'participacoes')
 
     funcao = models.ForeignKey(FuncaoEncontro, on_delete=models.PROTECT)
@@ -3487,7 +3487,7 @@ class VinculoEncontroLegado(models.Model):
         return f"{self.alpinista.nome} - {self.funcao.nome} no {self.encontro.encontro}"
     
 class ParticipacaoEvento(models.Model):
-    alpinista = models.ForeignKey(Alpinista, on_delete = models.CASCADE, related_name = 'eventos')
+    alpinista = models.ForeignKey(Alpinista, on_delete = models.PROTECT, related_name = 'eventos')
     evento = models.ForeignKey(Evento, on_delete = models.CASCADE, related_name = 'participacoes')
     
     def __str__(self):
