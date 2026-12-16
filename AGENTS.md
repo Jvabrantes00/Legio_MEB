@@ -40,6 +40,16 @@ Frontend:
 - Pendências e prioridades não devem ser inferidas a partir de snapshots
   históricos. Não replique o roadmap inteiro neste arquivo.
 
+> Nota de 2026-12-16: o texto acima descreve o estado de uma fase anterior e é
+> preservado como registro histórico. O estado vigente está em
+> `docs/HANDOFF.md` e `docs/PROJECT_STATE.md` (atualizações de 2026-12-15). A
+> Gestão de Encontros (GE-1 a GE-8) está encerrada com as ressalvas ali
+> registradas. O layout definitivo foi homologado visualmente em 15/12/2026 e
+> **a implementação do layout não está autorizada**. Decisões, retificações e
+> pendências do layout: `docs/design/LAYOUT_HOMOLOGACAO_2026-12-15.md`; norma
+> visual: `docs/decisions/ADR-003-identidade-visual.md` e
+> `docs/design/IDENTIDADE_VISUAL.md`.
+
 ## Regras críticas
 
 - Autorização é **default deny**.

@@ -32,3 +32,11 @@ outras partes ainda não foram implementadas. Consulte
 [domínio](domain/ENCOUNTER_QUADRANTE.md),
 [plano GE-5](workplans/GE_5_QUADRANTE.md) e
 [ADR-002](decisions/ADR-002-quadrante-snapshots-saude.md).
+
+Para identidade visual e layout definitivo (homologado visualmente em
+15/12/2026; implementação não autorizada), consulte o
+[registro de decisões do layout](design/LAYOUT_HOMOLOGACAO_2026-12-15.md), o
+[ADR-003](decisions/ADR-003-identidade-visual.md) e a
+[especificação visual](design/IDENTIDADE_VISUAL.md). A proveniência dos
+pacotes de 12/12 e 15/12/2026 está em
+[layout-2026-12](design/layout-2026-12/README.md) (somente leitura).
