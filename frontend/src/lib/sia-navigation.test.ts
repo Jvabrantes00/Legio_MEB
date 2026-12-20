@@ -14,6 +14,7 @@ describe("navegação para rotas existentes", () => {
   it("Fichas vê os módulos atuais", () => {
     expect(siaNavigation(session("Fichas")).map((item) => item.rota))
       .toEqual(["/", "/alpinistas", "/encontros", "/calendario"]);
+    expect(siaNavigation(session("Fichas"))[0].nome).toBe("Início");
   });
 
   it("Comunicação não vê dashboard nem páginas inexistentes", () => {

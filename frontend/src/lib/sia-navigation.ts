@@ -8,7 +8,7 @@ type NavRoute = "/" | "/alpinistas" | "/encontros" | "/calendario";
 
 export function siaNavigation(session: SiaSession | null): Array<{ nome: string; rota: NavRoute }> {
   return [
-    ...(canViewDashboard(session) ? [{ nome: "Dashboard", rota: "/" as const }] : []),
+    ...(canViewDashboard(session) ? [{ nome: "Início", rota: "/" as const }] : []),
     ...(canViewAlpinistas(session) ? [{ nome: "Alpinistas", rota: "/alpinistas" as const }] : []),
     ...(canViewEncontros(session) ? [{ nome: "Encontros", rota: "/encontros" as const }] : []),
     ...(canViewInstitutionalCalendar(session)

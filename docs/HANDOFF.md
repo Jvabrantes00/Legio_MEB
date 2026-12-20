@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-19 (identidade visual: L2a)
+
+L1a e L1b publicados em `cb8d5b0` e `fdf6222`. L2a troca a barra lateral pela barra superior; L2b e seguintes não autorizados.
+
 ## Atualização de 2026-12-19 (identidade visual: L1a e L1b)
 
 L1a publicado em `cb8d5b0`: tokens, fontes locais, 18 ícones e símbolo. L1b cria os componentes base em `components/ui`, sem uso em telas. L2 em diante não autorizados.

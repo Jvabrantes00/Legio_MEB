@@ -27,8 +27,9 @@ describe("limites dos componentes base", () => {
   it("usa somente cores autorizadas", () => {
     for (const arquivo of arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx"))) expect(readFileSync(arquivo, "utf8"), relative(ui, arquivo)).not.toMatch(proibido);
   });
-  it("não é importado pelo restante de src", () => {
-    for (const arquivo of arquivos(src).filter((nome) => !nome.startsWith(`${ui}/`) && [".ts", ".tsx", ".js", ".jsx"].includes(extname(nome)))) {
+  it("não é importado fora de ui e shell", () => {
+    const shell = resolve(ui, "../shell");
+    for (const arquivo of arquivos(src).filter((nome) => !nome.startsWith(`${ui}/`) && !nome.startsWith(`${shell}/`) && [".ts", ".tsx", ".js", ".jsx"].includes(extname(nome)))) {
       const texto = readFileSync(arquivo, "utf8");
       const imports = texto.matchAll(/(?:from\s*|import\s*\(|import\s*)["']([^"']+)["']/g);
       for (const item of imports) {

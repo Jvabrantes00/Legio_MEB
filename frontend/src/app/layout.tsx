@@ -20,7 +20,7 @@ export default function RootLayout({
     return (
         <html lang="pt-BR">
             <body className={`${inter.className} ${inter.variable} ${titulo.variable} bg-escalada-fundo text-escalada-texto min-h-screen`}>
-                <Toaster position = "bottom-right" reverseOrder={false} />
+                <Toaster position = "bottom-right" reverseOrder={false} containerStyle={{ bottom: "calc(5rem + env(safe-area-inset-bottom))" }} />
                 {children}
             </body>
         </html>
