@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-19 (identidade visual: L3a)
+
+L2b publicado em `095b1f6`; L3a redesenha o Login; L3b em diante não autorizados.
+
 ## Atualização de 2026-12-19 (identidade visual: L2b)
 
 L2a publicado em `65b8d32`; L2b acrescenta a faixa do próximo Encontro. L3 em diante não autorizados.

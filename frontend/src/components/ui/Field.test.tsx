@@ -19,4 +19,12 @@ describe("Field", () => {
     expect(screen.getByLabelText("Grupo").tagName).toBe("SELECT");
     expect(screen.getByLabelText("Nota").id).toBe("nota");
   });
+  it("mantém a associação do rótulo ao renderizar ícone e ação", async () => {
+    const user = userEvent.setup();
+    render(<Field rotulo="Senha" icone={<span>Ícone</span>} acao={<button type="button">Mostrar</button>} />);
+    await user.type(screen.getByLabelText("Senha"), "abc");
+    expect((screen.getByLabelText("Senha") as HTMLInputElement).value).toBe("abc");
+    expect(screen.getByText("Ícone")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Mostrar" })).toBeTruthy();
+  });
 });
