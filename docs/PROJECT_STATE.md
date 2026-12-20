@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-19 (identidade visual: L2b)
+
+L2a publicado em `65b8d32`; L2b acrescenta a faixa do próximo Encontro. L3 em diante não autorizados.
+
 ## Atualização de 2026-12-19 (identidade visual: L2a)
 
 L1a e L1b publicados em `cb8d5b0` e `fdf6222`. L2a troca a barra lateral pela barra superior; L2b e seguintes não autorizados.
