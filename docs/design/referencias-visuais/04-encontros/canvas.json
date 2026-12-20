@@ -1,0 +1,553 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T03:40:00Z"
+ },
+ "title": "SIA 2.0 — Encontros",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "visao",
+   "name": "Lista e Visão geral"
+  },
+  {
+   "id": "encontristas",
+   "name": "Encontristas"
+  },
+  {
+   "id": "pre",
+   "name": "Pré-Encontro"
+  },
+  {
+   "id": "equipe",
+   "name": "Equipe e Formação"
+  },
+  {
+   "id": "quadrante",
+   "name": "Quadrante"
+  },
+  {
+   "id": "fotos",
+   "name": "Fotos"
+  },
+  {
+   "id": "paineis",
+   "name": "Painéis e estados"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1260,
+   "title": "Encontros · lista (desktop)",
+   "expand": "fill",
+   "page": "visao"
+  },
+  "ListaCelular.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1240,
+   "title": "Encontros · lista (celular)",
+   "page": "visao"
+  },
+  "Encontro.dc.html": {
+   "x": 0,
+   "y": 1720,
+   "w": 1440,
+   "h": 1200,
+   "title": "Encontro › Visão geral (desktop · Diretoria)",
+   "expand": "fill",
+   "page": "visao"
+  },
+  "EncontroCelular.dc.html": {
+   "x": 1520,
+   "y": 1720,
+   "w": 390,
+   "h": 1120,
+   "title": "Encontro › Visão geral (celular)",
+   "page": "visao"
+  },
+  "Pastas.dc.html": {
+   "x": 0,
+   "y": 3520,
+   "w": 1440,
+   "h": 1460,
+   "title": "O que cada pasta vê no Encontro",
+   "page": "visao"
+  },
+  "Encontristas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "Encontristas · Fichas (desktop)",
+   "expand": "fill",
+   "page": "encontristas"
+  },
+  "PreEncontro.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2340,
+   "title": "Pré-Encontro · Fichas no dia (desktop)",
+   "expand": "fill",
+   "page": "pre"
+  },
+  "PreEncontroCelular.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1040,
+   "title": "Pré-Encontro · Fichas no celular",
+   "page": "pre"
+  },
+  "PreEncontroFotos.dc.html": {
+   "x": 1990,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "Pré-Encontro · fotos do perfil (Comunicação)",
+   "page": "pre"
+  },
+  "Equipe.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1520,
+   "title": "Equipe e Formação · Equipes",
+   "expand": "fill",
+   "page": "equipe"
+  },
+  "EquipeConvites.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1290,
+   "title": "Equipe e Formação · Convites de trabalho (avisos em destaque)",
+   "expand": "fill",
+   "page": "equipe"
+  },
+  "EquipeFormacao.dc.html": {
+   "x": 0,
+   "y": 1640,
+   "w": 1440,
+   "h": 1540,
+   "title": "Equipe e Formação · Formação",
+   "expand": "fill",
+   "page": "equipe"
+  },
+  "EquipePresenca.dc.html": {
+   "x": 1520,
+   "y": 1640,
+   "w": 1440,
+   "h": 920,
+   "title": "Equipe e Formação · Presença nas reuniões preparatórias (cenário: depois da 1ª reunião)",
+   "expand": "fill",
+   "page": "equipe"
+  },
+  "Quadrante.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1480,
+   "title": "Quadrante · grupos por cor, versões e PDFs (semana do Encontro)",
+   "expand": "fill",
+   "page": "quadrante"
+  },
+  "Fotos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1760,
+   "title": "Fotos · galeria do Encontro por etapa da agenda (cenário: depois do Encontro)",
+   "expand": "fill",
+   "page": "fotos"
+  },
+  "PaineisPre.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "title": "Painéis · Pré-Encontro",
+   "page": "paineis"
+  },
+  "PaineisEquipe.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "Painéis · Equipe",
+   "page": "paineis"
+  },
+  "PaineisOutros.dc.html": {
+   "x": 1520,
+   "y": 1440,
+   "w": 1440,
+   "h": 2060,
+   "title": "Painéis · Inscrições, Formação e Quadrante",
+   "page": "paineis"
+  },
+  "Estados.dc.html": {
+   "x": 0,
+   "y": 2520,
+   "w": 1440,
+   "h": 2400,
+   "title": "Estados das abas",
+   "page": "paineis"
+  },
+  "ListaFichas.dc.html": {
+   "x": 2380,
+   "y": 0,
+   "w": 1440,
+   "h": 720,
+   "title": "Encontros · lista da pasta Fichas (sem “Novo Encontro”) e filtro de status aberto",
+   "page": "visao"
+  },
+  "EncontroSuporte.dc.html": {
+   "x": 2380,
+   "y": 1720,
+   "w": 1440,
+   "h": 1260,
+   "title": "Encontro › Visão geral · Suporte agindo como Fichas (faixa fixa)",
+   "expand": "fill",
+   "page": "visao"
+  },
+  "PreEncontroGrupos.dc.html": {
+   "x": 0,
+   "y": 2420,
+   "w": 1440,
+   "h": 1350,
+   "title": "Pré-Encontro · grupos 1–6 antes do dia",
+   "expand": "fill",
+   "page": "pre"
+  },
+  "EquipePropostas.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1440,
+   "h": 1620,
+   "title": "Equipe · análise das propostas do MME pela Fichas",
+   "expand": "fill",
+   "page": "equipe"
+  },
+  "CelEncontristas.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Encontristas · resumo, filtros, dados da pessoa e seleção",
+   "page": "encontristas"
+  },
+  "CelPreGrupos.dc.html": {
+   "x": 1520,
+   "y": 2420,
+   "w": 880,
+   "h": 1140,
+   "title": "Celular — Pré-Encontro · grupos antes do dia",
+   "page": "pre"
+  },
+  "PreAutorizacao.dc.html": {
+   "x": 0,
+   "y": 3960,
+   "w": 2020,
+   "h": 900,
+   "title": "Pré-Encontro · autorização excepcional e completar cadastro (desktop)",
+   "page": "pre"
+  },
+  "CelPreAtendimento.dc.html": {
+   "x": 0,
+   "y": 4960,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Pré-Encontro · autorização excepcional e dados do cadastro",
+   "page": "pre"
+  },
+  "CelEquipes.dc.html": {
+   "x": 0,
+   "y": 5140,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Equipe e Formação · Equipes",
+   "page": "equipe"
+  },
+  "CelConvites.dc.html": {
+   "x": 1800,
+   "y": 5140,
+   "w": 1306,
+   "h": 1140,
+   "title": "Celular — Equipe e Formação · Convites de trabalho",
+   "page": "equipe"
+  },
+  "CelFormacao.dc.html": {
+   "x": 0,
+   "y": 6360,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Equipe e Formação · Formação e presença",
+   "page": "equipe"
+  },
+  "CelPropostas.dc.html": {
+   "x": 1800,
+   "y": 6360,
+   "w": 1306,
+   "h": 1140,
+   "title": "Celular — Equipe e Formação · propostas de Violeiros do MME",
+   "page": "equipe"
+  },
+  "CelQuadranteGrupos.dc.html": {
+   "x": 0,
+   "y": 1700,
+   "w": 1306,
+   "h": 1140,
+   "title": "Celular — Quadrante · composição e grupos por cor",
+   "page": "quadrante"
+  },
+  "CelQuadranteVersoes.dc.html": {
+   "x": 0,
+   "y": 2920,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Quadrante · versões, PDFs e dados protegidos",
+   "page": "quadrante"
+  },
+  "CelFotos.dc.html": {
+   "x": 0,
+   "y": 1980,
+   "w": 1732,
+   "h": 1140,
+   "title": "Celular — Fotos",
+   "page": "fotos"
+  },
+  "CelEstrutura.dc.html": {
+   "x": 0,
+   "y": 5140,
+   "w": 2158,
+   "h": 1140,
+   "title": "Celular — Estrutura compartilhada",
+   "page": "paineis"
+  },
+  "CelEstados.dc.html": {
+   "x": 0,
+   "y": 6360,
+   "w": 2158,
+   "h": 996,
+   "title": "Celular — Estados (prancha compartilhada)",
+   "page": "paineis"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ListaCelular.dc.html",
+  "Encontro.dc.html",
+  "EncontroCelular.dc.html",
+  "Pastas.dc.html",
+  "Encontristas.dc.html",
+  "PreEncontro.dc.html",
+  "PreEncontroCelular.dc.html",
+  "PreEncontroFotos.dc.html",
+  "Equipe.dc.html",
+  "EquipeConvites.dc.html",
+  "EquipeFormacao.dc.html",
+  "EquipePresenca.dc.html",
+  "Quadrante.dc.html",
+  "Fotos.dc.html",
+  "PaineisPre.dc.html",
+  "PaineisEquipe.dc.html",
+  "PaineisOutros.dc.html",
+  "Estados.dc.html",
+  "ListaFichas.dc.html",
+  "EncontroSuporte.dc.html",
+  "PreEncontroGrupos.dc.html",
+  "EquipePropostas.dc.html",
+  "CelEncontristas.dc.html",
+  "CelPreGrupos.dc.html",
+  "PreAutorizacao.dc.html",
+  "CelPreAtendimento.dc.html",
+  "CelEquipes.dc.html",
+  "CelConvites.dc.html",
+  "CelFormacao.dc.html",
+  "CelPropostas.dc.html",
+  "CelQuadranteGrupos.dc.html",
+  "CelQuadranteVersoes.dc.html",
+  "CelFotos.dc.html",
+  "CelEstrutura.dc.html",
+  "CelEstados.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Lista de Encontros",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "visao"
+  },
+  "n1": {
+   "x": 1990,
+   "y": 0,
+   "w": 300,
+   "text": "“Novo Encontro” aparece só para Diretoria e Suporte, que criam o Encontro pelo Calendário. As outras pastas veem a lista sem esse botão.\n\nDesenhado ao lado: a lista como a Fichas vê (sem “Novo Encontro”) e o filtro de status aberto. Adiados e cancelados são consultados por esse filtro; o Histórico por ano mostra só os finalizados.",
+   "fill": "blue",
+   "page": "visao"
+  },
+  "t2": {
+   "x": 0,
+   "y": 1460,
+   "text": "Dentro do Encontro · Visão geral",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "visao"
+  },
+  "n2": {
+   "x": 1990,
+   "y": 1720,
+   "w": 300,
+   "text": "No celular as abas rolam na horizontal. O cabeçalho mostra só a etapa atual (3 de 5) em vez da linha completa de etapas.\n\nHomologação de 12/12: o bloco “Precisa de você” saiu da Visão geral, no desktop e no celular, sem substituto. “Como está cada frente” continua com os mesmos indicadores. Ao lado, a mesma tela com o Suporte agindo como Fichas.",
+   "fill": "blue",
+   "page": "visao"
+  },
+  "t3": {
+   "x": 0,
+   "y": 3260,
+   "text": "Pastas e tipos de Encontro",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "visao"
+  },
+  "m-enc": {
+   "x": 1520,
+   "y": 0,
+   "w": 420,
+   "page": "encontristas",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Encontristas\n\n[Existe] lista com busca por nome ou telefone, filtros de situação e origem, colunas situação, origem, Pré-Encontro, aptidão e telefone (este só com permissão de contato); paginação; cartão de configuração das inscrições (vagas, faixa, abertura, encerramento e link público).\n[Existe] no resumo: inscrições recebidas, pendentes e confirmados.\n[Backend] convite para participar, confirmação e resultado (concluiu, faltou, desistiu): existem no backend e no GE-8 foram feitos por script.\n[Proposta] seleção em lote com \"Convidar para participar\", coluna Convite, ficha lateral com o caminho da pessoa, responsável e paróquia na ficha, contagem de convidados no caminho.\n\nAptidão é só a faixa etária (decisão de 12/12): sem \"aguardando decisão\"."
+  },
+  "m-enc-b": {
+   "x": 1520,
+   "y": 760,
+   "w": 420,
+   "page": "encontristas",
+   "fill": "blue",
+   "text": "No AVC a aba se chama \"Convidados\": não há inscrição pública nem configuração de inscrições, e o caminho começa no convite direto."
+  },
+  "m-pre": {
+   "x": 1520,
+   "y": 1260,
+   "w": 860,
+   "page": "pre",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Pré-Encontro\n\n[Existe] configuração (horário, local, observações); busca por nome, CPF, telefone ou inscrição; filtros de presença, pagamento, aptidão e vaga; lista com pessoa, origem, pagamento, vaga/aptidão, foto e cuidados; registrar presença; atendimento a partir de inscrição, pessoa cadastrada ou avulso (hoje pelo botão \"Novo atendimento\"); regularizar atendimento; pagamento pendente/pago/isento com forma e valor; foto (capturar, substituir, usar como foto da Pessoa); cuidados (ver, marcar como conferido, aviso de dados alterados); decisão excepcional de vaga; PDFs da lista operacional e dos dados de cuidado; tela de fotografias da Comunicação com busca e com/sem foto.\n[Existe] no resumo: check-ins e aptos.\n[Proposta] busca única \"Quem chegou?\" no lugar do botão \"Novo atendimento\" (decisão de Vinicius, 12/12): procura entre os inscritos do Encontro e as pessoas cadastradas; o resultado já traz \"Registrar presença\" para quem não chegou, \"Abrir atendimento\" para quem já está presente e \"Atender\" para quem não tem inscrição; o avulso fica num link \"Não achou?\". Junta buscas que já existem (atendimentos, inscrições e pessoas). Também [Proposta]: grupos numerados de 1 a 6 (não existem no backend); contagens de pagamento pendente, sem foto e cuidados a conferir; botão \"Dados conferidos\" da inscrição; filtro por grupo; chip \"Hoje\".\n\nPendência registrada: tirar \"Aguardando decisão da Diretoria\" da aptidão. Aptidão = faixa etária.\nA Comunicação vê só a busca e as fotos: sem saúde, pagamento ou vaga.\nO AVC também tem Pré-Encontro; o Acampamento não.\n\nAtualização da homologação de 12/12 (retifica a pendência acima, sem apagar o histórico):\n[Proposta] 6º indicador “Dados a conferir”.\n[Backend] quem conferiu e quando (conferido_por e conferido_em já existem); [Proposta] mostrar na etiqueta “Dados conferidos”.\n[Proposta] aptidão só pela faixa etária, com o rótulo “idade no início do Encontro”. O código hoje compara a idade mínima com o último dia e a máxima com o primeiro dia: ver divergência no relatório.\n[Proposta] autorização excepcional da Diretoria como estado separado da aptidão (selo com quem, quando e motivo). Não encontrei esse registro no backend.\n[Proposta] lista objetiva de campos do cadastro que faltam, sem percentual.\n[Proposta] grupos 1–6 organizados antes do dia, sem depender da presença; “Sem grupo” vale; um grupo por edição; fora do Quadrante. Sem atribuição em lote (não homologada)."
+  },
+  "m-eq": {
+   "x": 3040,
+   "y": 0,
+   "w": 440,
+   "page": "equipe",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Equipe e Formação\n\n[Existe] equipes e funções do Encontro canônico (templates copiados para a edição), capacidade e composição, coordenação por eh_coordenacao; trabalhos aguardando alocação; alocar, realocar, desalocar, retirar, substituir e registrar resultado (Trabalhou/Faltou); convites de trabalho com busca de alpinista, função opcional, avisos e bloqueios, \"Confirmo os avisos\", respostas Pendente/Confirmado/Recusado/Sem resposta.\n[Existe] Formação: sessões do catálogo fixo, palestrantes Alpinista ou externo, alterar tema, cancelar, registrar realização (ministrou / não ministrou).\n[Existe] no resumo: equipes, funções, vagas estruturais e preenchidas.\n[Backend] presença nas reuniões preparatórias (Presente, Ausente justificado, Ausente sem justificativa); propostas do MME e o aproveitamento pela Fichas.\n[Proposta] cards com vagas livres e \"Alocar\" no próprio card, chips Completa / Abaixo da referência, separação da aba em quatro seções, agrupamento das palestras por bloco (o bloco já existe no catálogo).\n\nOs nomes das equipes e funções vêm do sistema, não ficam fixos na tela. O SIA não envia convite: só registra.\n\nAtualização da homologação de 12/12:\n[Proposta] tela de análise das propostas do MME: a Fichas escolhe pessoa a pessoa, combina propostas e vê indicação, convite, confirmação e alocação separados. Aproveitar não gera convite, confirmação nem alocação. O backend já tem propostas (1 coordenador + até 4 integrantes) e situações dos itens.\n[Proposta] Formação: contato com o palestrante registrado à mão (Sem resposta / Aceitou / Recusou), separado do status da sessão e da realização. O SIA só registra; não envia mensagem. Indicadores separam palestras de palestrantes."
+  },
+  "m-eq-b": {
+   "x": 3040,
+   "y": 1000,
+   "w": 440,
+   "page": "equipe",
+   "fill": "blue",
+   "text": "Os grupos por cores saíram desta aba e foram para o Quadrante, junto com as versões e os PDFs. A função continua a mesma, só muda de lugar."
+  },
+  "m-q": {
+   "x": 1520,
+   "y": 0,
+   "w": 440,
+   "page": "quadrante",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Quadrante\n\n[Existe] grupos por cor: criar, editar nome e cor (únicos no Encontro), remover quando permitido, atribuir, trocar e retirar encontristas; só para Escalada e ESPPA. Hoje ficam na aba Equipe.\n[Existe] versões: histórico, versão atual e anterior, gerar (manual, pode levar minutos, sem barra de progresso), confirmação da remoção por retenção, PDF resumido (guardado), PDF detalhado sem saúde (sob demanda, confidencial) e PDF com saúde (autorização específica, motivo em diálogo sem pré-seleção, auditado).\n[Proposta] os grupos por cor mudam para esta aba; o quadro em colunas com \"Sem grupo\" e \"Atribuir\"; os cartões \"O que entra no Quadrante\" com as contagens de cada módulo.\n\nPermissões: a Fichas gera; a Diretoria só consulta e baixa; o Suporte gera em caráter excepcional, com justificativa. A Coordenação Geral não tem acesso automático. O layout dos PDFs não muda."
+  },
+  "m-f": {
+   "x": 1520,
+   "y": 0,
+   "w": 440,
+   "page": "fotos",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Fotos\n\n[Backend] galeria do Encontro (FotoEncontro: só a imagem): listar, adicionar, substituir, remover e ler, para Suporte, Diretoria e Comunicação. Não há tela hoje.\n[Existe] fotos do perfil no Pré-Encontro (atalho no topo).\n[Proposta] a aba inteira; agrupar por dia (Pré-Encontro, sexta, sábado, domingo) exige guardar a data ou o dia de cada foto; seleção em lote; área de arrastar.\n\nSem álbuns públicos, curtidas ou publicação: as fotos ficam protegidas no SIA. A Fichas não vê esta aba por enquanto.\n\nAtualização da homologação de 12/12 (CAT-DL-14 Opção A, ROD-DL-14.1):\n[Proposta] galeria interna simples por etapa da agenda (reuniões preparatórias, Pré-Encontro, dias do Encontro) com “Sem classificação”; envio de uma ou várias fotos; substituir; remover; só acesso interno autorizado. Classificar por etapa exige guardar a etapa de cada foto (FotoEncontro hoje guarda só a imagem).\nRevisão, rascunho, publicação e álbuns personalizados ficam só como referência futura, rotulada, fora da primeira entrega."
+  },
+  "m-pe": {
+   "x": 3040,
+   "y": 0,
+   "w": 440,
+   "page": "paineis",
+   "fill": "yellow",
+   "text": "Mapa de capacidade · Painéis e estados\n\n[Existe] painel do atendimento em tela cheia no celular; formulário de atendimento avulso; regularizar atendimento; configurar Pré-Encontro; decisão de vaga; diálogos de alocar, realocar, desalocar, retirar, substituir e registrar resultado, com avisos, bloqueios e \"Confirmo os avisos\"; resposta ao convite (\"não envia mensagem\", \"Confirmar registro definitivo\", \"Iniciar trabalho\"); preparar equipes com prontidão e vínculos legados; configuração das inscrições; cancelar sessão; registrar realização; confirmação da remoção por retenção; estado \"Gerando\"; e todos os estados de carregando, vazio, erro, sem permissão, não se aplica e modelo legado (hoje em texto simples).\n[Proposta] o desenho de tudo no visual novo; o diálogo de \"Não aprovar vaga\" (hoje é um confirm do navegador); o esqueleto de carregamento; o link \"Não achou?\" que abre o avulso; o grupo 1–6 no atendimento; a galeria vazia de Fotos.\n\nRegra: vermelho só para erro e ação destrutiva (Retirar, Não aprovar, Cancelar sessão, Remover e gerar); âmbar quando o problema não é da pessoa (dados desatualizados, legado, aviso de elegibilidade); azul suave para consulta e informação."
+  },
+  "tc-enc": {
+   "x": 0,
+   "y": 1480,
+   "text": "Celular — Encontristas",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "encontristas"
+  },
+  "tc-pre": {
+   "x": 1520,
+   "y": 2340,
+   "text": "Celular — grupos antes do dia",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "pre"
+  },
+  "tc-pre2": {
+   "x": 0,
+   "y": 3880,
+   "text": "Pré-Encontro · autorização excepcional e dados do cadastro (desktop e celular)",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "pre"
+  },
+  "tc-eq": {
+   "x": 0,
+   "y": 5060,
+   "text": "Celular — Equipe e Formação",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "equipe"
+  },
+  "tc-q": {
+   "x": 0,
+   "y": 1620,
+   "text": "Celular — Quadrante",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "quadrante"
+  },
+  "tc-f": {
+   "x": 0,
+   "y": 1900,
+   "text": "Celular — Fotos",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "fotos"
+  },
+  "tc-p": {
+   "x": 0,
+   "y": 5060,
+   "text": "Celular — Estrutura compartilhada e estados",
+   "kind": "title1",
+   "maxW": 2160,
+   "page": "paineis"
+  },
+  "mc-fin": {
+   "x": 2240,
+   "y": 5140,
+   "w": 440,
+   "page": "paineis",
+   "fill": "blue",
+   "text": "Finalização do layout · 15/12/2026\n\nAs telas de celular do Encontro estão em pranchas por função, cada celular com legenda. Os padrões que se repetem (folha inferior, diálogo destrutivo, faixa do Suporte, seletor “Ver”, navegação entre abas e estados) estão nas pranchas “Estrutura compartilhada” e “Estados”, e valem para todas as abas.\n\nCelular a 390 px, alvos de 44 px ou mais, situações sempre com texto além da cor. Nenhuma tela tem “Precisa de você”."
+  }
+ },
+ "designSystems": []
+}

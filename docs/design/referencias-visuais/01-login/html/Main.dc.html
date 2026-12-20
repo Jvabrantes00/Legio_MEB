@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login do SIA · painel dividido</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9}a:hover{color:#004BC0}
+input::placeholder{color:#8A9AAB}
+input:focus{outline:none;border-color:#005EE9 !important;box-shadow:0 0 0 3px #CFE0FB}
+button:focus-visible,a:focus-visible{outline:3px solid #CFE0FB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #001C38; background: #F6FAFD">
+
+  <aside style="flex: 1 1 520px; max-width: 640px; min-height: 100vh; box-sizing: border-box; background: #001C38; color: #FFFFFF; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 14px; position: relative">
+      <img src="/_blob/c403d498497c886b0f879cdc791e673a" alt="Símbolo do Movimento Escalada de Brasília" style="width: 52px; height: 52px">
+      <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 0.02em">SIA</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; position: relative; max-width: 440px; margin-bottom: 220px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9FB6CE">Movimento Escalada de Brasília</span>
+      <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.15">Sistema Integrado do Alpinista</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 26px; color: #C7D5E3">Encontros, alpinistas e o trabalho de cada pasta, num só lugar.</p>
+    </div>
+
+    <svg aria-hidden="true" viewBox="0 0 640 300" style="position: absolute; left: 0; right: 0; bottom: 72px; width: 100%; height: auto" fill="none" stroke="#1C4672" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-10 300 L150 120 L230 210 L330 70 L430 190 L500 130 L660 300"></path>
+      <path d="M330 70 V10 M330 10 H392 L376 30 L392 50 H330" stroke="#2A5A8C"></path>
+      <path d="M-10 300 L90 230 L170 280" stroke="#163B62"></path>
+    </svg>
+
+    <p style="margin: 0; font-size: 13px; color: #9FB6CE; position: relative">Uso restrito aos coordenadores, cada um com a sua conta.</p>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; min-height: 100vh; box-sizing: border-box; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+    <form style="width: 100%; max-width: 420px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 40px; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 36px">Entrar no SIA</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 24px; color: #4A5B6E">Entre com a sua conta pessoal.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="usuario" style="font-size: 14px; font-weight: 600">Usuário</label>
+        <div style="position: relative">
+          <svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; left: 14px; top: 14px; width: 20px; height: 20px" fill="none" stroke="#4A5B6E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.9-3.7 3.6-5.8 7-5.8s6.1 2.1 7 5.8"></path></svg>
+          <input id="usuario" name="username" type="text" autocomplete="username" placeholder="Seu usuário" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid #DCE4EC; border-radius: 12px; font: 15px Inter, sans-serif; color: #001C38; background: #FFFFFF">
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="senha" style="font-size: 14px; font-weight: 600">Senha</label>
+        <div style="position: relative">
+          <svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; left: 14px; top: 14px; width: 20px; height: 20px" fill="none" stroke="#4A5B6E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><circle cx="12" cy="15.5" r="1.4"></circle></svg>
+          <input id="senha" name="password" type="{{passType}}" autocomplete="current-password" placeholder="Sua senha" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 96px 0 44px; border: 1px solid #DCE4EC; border-radius: 12px; font: 15px Inter, sans-serif; color: #001C38; background: #FFFFFF">
+          <button type="button" onClick="{{togglePass}}" aria-pressed="{{showPass}}" style="position: absolute; right: 2px; top: 2px; height: 44px; min-width: 84px; padding: 0 12px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif; cursor: pointer; border-radius: 10px">{{toggleLabel}}</button>
+        </div>
+      </div>
+
+      <button type="submit" style="height: 48px; border: 0; border-radius: 12px; background: #005EE9; color: #FFFFFF; font: 700 15px Inter, sans-serif; cursor: pointer">Entrar</button>
+
+      <div style="border-top: 1px solid #DCE4EC; padding-top: 18px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 14px; font-weight: 600">Esqueceu a senha?</span>
+        <span style="font-size: 14px; line-height: 22px; color: #4A5B6E">Peça ao Suporte para redefinir a sua senha.</span>
+      </div>
+    </form>
+    <p style="margin: 0; font-size: 13px; color: #4A5B6E">SIA 2.0 · Movimento Escalada de Brasília</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const show = !!(this.state && this.state.showPass);
+    return {
+      showPass: show ? 'true' : 'false',
+      passType: show ? 'text' : 'password',
+      toggleLabel: show ? 'Ocultar' : 'Mostrar',
+      togglePass: () => this.setState({ showPass: !show })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Encontro — Suporte agindo como Fichas</title>
+<!-- support.js (runtime do Claude Design) não incluído: ver README -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+.ec:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,28,56,.08)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #DCE4EC;border-radius:16px}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; font-size: 15px; line-height: 24px">
+
+<div role="status" aria-label="Suporte agindo como a pasta Fichas" style="position: sticky; top: 0; z-index: 10; background: #001C38; color: #FFFFFF; border-bottom: 3px solid #E8A33D">
+<div style="max-width: 1320px; margin: 0 auto; padding: 10px 32px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2" fill="#5B9BFF" stroke="#5B9BFF"/><circle cx="9" cy="17" r="2"/></svg>
+<span style="font-size: 11px; line-height: 18px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 0 8px; border-radius: 999px; background: #E8A33D; color: #001C38">Modo Suporte</span>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<strong style="font-size: 15px; line-height: 22px">Você está agindo como Fichas</strong>
+<span style="font-size: 13px; line-height: 18px; color: #C9D6E6">Paulo Henrique · Suporte. O que você fizer aqui fica registrado na auditoria em seu nome.</span>
+</div>
+<a href="#" style="flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 12px; background: #FFFFFF; color: #001C38; font-weight: 700; font-size: 14px">Voltar ao Suporte</a>
+</div>
+</div>
+<div style="background: #001C38; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 6px 32px; min-height: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; line-height: 20px">
+<span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9C4E6; font-weight: 600">Próximo Encontro</span>
+<span style="font-weight: 600">Escalada 2027.1</span>
+<span style="color: #A9C4E6">12 a 14 de março</span>
+<span style="margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums">faltam 90 dias</span>
+</div>
+</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE4EC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 10px 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="#" aria-label="SIA, ir para o Início" style="display: flex; align-items: center; gap: 10px; color: #001C38; min-height: 44px">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #1D79BC; display: block"></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px">SIA</span>
+</a>
+<nav aria-label="Módulos" style="display: flex; gap: 4px; margin: 0 auto; flex-wrap: wrap">
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M10 20.5v-5a2 2 0 0 1 4 0v5"/></svg>Início</a>
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.7 3.6-5.8 7-5.8s6.1 2.1 7 5.8"/></svg>Alpinistas</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #EAF1F7; color: #001C38; font-weight: 600; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9.5 8.5l3.6 5.6 2.4-3.6L21.5 20z"/><path d="M15.5 10.5V3.5"/><path d="M15.5 3.5h4l-1.2 1.6 1.2 1.6h-4z" fill="#005EE9" stroke="#005EE9"/></svg>Encontros</a>
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/><circle cx="15.5" cy="15" r="1.8"/></svg>Calendário</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Buscar" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; display: grid; place-items: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+<button aria-label="Conta de Paulo Henrique, Suporte · agindo como Fichas" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; text-align: left">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">PH</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap">Paulo Henrique</span><span style="font-size: 12px; line-height: 16px; color: #4A5B6E; white-space: nowrap">Suporte · agindo como Fichas</span></span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Caminho" style="font-size: 14px; display: flex; align-items: center; gap: 6px; color: #4A5B6E">
+<a href="Main.dc.html" style="font-weight: 600">Encontros</a>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+<span aria-current="page">Escalada 2027.1</span>
+</nav>
+<div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Escalada · inscrição pública</span>
+<span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Em preparação</span>
+</div>
+<h1 style="margin: 6px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; line-height: 44px; letter-spacing: -0.01em">Escalada 2027.1</h1>
+<p style="margin: 4px 0 0; color: #4A5B6E">12 a 14 de março de 2027 · Nova Betânia · 60 vagas</p>
+</div>
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>Ver no Calendário</a>
+<button style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px">Mais ações
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+
+<ol aria-label="Etapas do Encontro" style="list-style: none; margin: 0; padding: 16px 20px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; line-height: 20px">
+<li style="display: flex; align-items: center; gap: 8px; color: #001C38"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #001C38; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Agendamento</li>
+<li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #001C38"></li>
+<li style="display: flex; align-items: center; gap: 8px; color: #001C38"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #001C38; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Agendado</li>
+<li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #001C38"></li>
+<li aria-current="step" style="display: flex; align-items: center; gap: 8px; color: #001C38; font-weight: 700"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 3px solid #005EE9; background: #FFFFFF; box-sizing: border-box; display: grid; place-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #005EE9"></span></span>Em preparação</li>
+<li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #DCE4EC"></li>
+<li style="display: flex; align-items: center; gap: 8px; color: #4A5B6E"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box"></span>Em andamento</li>
+<li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #DCE4EC"></li>
+<li style="display: flex; align-items: center; gap: 8px; color: #4A5B6E"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box"></span>Finalizado</li>
+<li style="margin-left: 8px; padding-left: 16px; border-left: 1px solid #DCE4EC; color: #4A5B6E">Faltam <strong style="color: #001C38; font-variant-numeric: tabular-nums">90 dias</strong></li>
+</ol>
+</div>
+
+<nav aria-label="Áreas do Encontro" style="display: flex; gap: 4px; border-bottom: 1px solid #DCE4EC; overflow-x: auto; font-size: 15px">
+<a href="#" aria-current="page" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #001C38; font-weight: 700; border-bottom: 3px solid #005EE9; margin-bottom: -1px">Visão geral</a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Encontristas<span style="font-size: 12px; line-height: 18px; font-weight: 600; padding: 0 8px; border-radius: 999px; background: #EAF1F7; color: #001C38; font-variant-numeric: tabular-nums">48</span></a>
+<a href="#" style="flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Pré-Encontro</a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Equipe e Formação<span style="font-size: 12px; line-height: 18px; font-weight: 600; padding: 0 8px; border-radius: 999px; background: #FDF0E1; color: #8A4700">4</span></a>
+<a href="#" style="flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Quadrante</a>
+<a href="#" style="flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Fotos</a>
+</nav>
+
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+
+<section aria-labelledby="fr" style="flex: 2 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<h2 id="fr" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; line-height: 28px">Como está cada frente</h2>
+<span style="font-size: 13px; color: #4A5B6E">cada cartão abre a aba</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5" fill="#005EE9" stroke="#005EE9"/><path d="M5 20c.9-3.7 3.6-5.8 7-5.8s6.1 2.1 7 5.8"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Encontristas</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Fichas</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">48<span style="font-size: 18px; color: #4A5B6E"> / 60</span></span><span style="font-size: 14px; color: #4A5B6E">confirmados</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"><div style="width: 80%; height: 6px; border-radius: 999px; background: #005EE9"></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">6 sem resposta</span><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">3 recusaram</span><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">112 na fila da Escalada</span></div>
+</a>
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 3h6v3H9z"/><circle cx="12" cy="13.2" r="3.6" fill="#005EE9" stroke="#005EE9"/><path d="M10.4 13.3l1.1 1.1 2.2-2.3" stroke="#FFFFFF"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Pré-Encontro</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Fichas · Comunicação</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">0<span style="font-size: 18px; color: #4A5B6E"> / 48</span></span><span style="font-size: 14px; color: #4A5B6E">dados conferidos</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">0 / 48 fotos do perfil</span><span style="font-size: 13px; color: #4A5B6E">7 de março*, daqui a 85 dias</span></div>
+</a>
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="2.8" fill="#005EE9" stroke="#005EE9"/><path d="M7.2 18.5c.6-2.9 2.5-4.6 4.8-4.6s4.2 1.7 4.8 4.6"/><circle cx="5.5" cy="10" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M2.5 18c.3-1.7 1.2-3 2.6-3.5M21.5 18c-.3-1.7-1.2-3-2.6-3.5"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Equipe de trabalho</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Fichas</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">31<span style="font-size: 18px; color: #4A5B6E"> / 44</span></span><span style="font-size: 14px; color: #4A5B6E">alocados nas 7 equipes</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"><div style="width: 70%; height: 6px; border-radius: 999px; background: #005EE9"></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">2 abaixo da referência</span><span style="font-size: 13px; color: #4A5B6E">Vigília 5 de 10 · Dirigentes 4 de 6 · Violeiros 2 de 5</span></div>
+</a>
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.8v13.4c3.6-.3 6.2.2 8 1.8 1.8-1.6 4.4-2.1 8-1.8V4.8c-3.6-.3-6.2.2-8 1.7z"/><path d="M12 6.5V20"/><path d="M15 4.4v5l1.5-1.1L18 9.4v-5" fill="#005EE9" stroke="#005EE9"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Formação</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Formação</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">7<span style="font-size: 18px; color: #4A5B6E"> / 9</span></span><span style="font-size: 14px; color: #4A5B6E">palestras com palestrante</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"><div style="width: 78%; height: 6px; border-radius: 999px; background: #005EE9"></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">2 sem palestrante</span><span style="font-size: 13px; color: #4A5B6E">1 palestrante externo</span></div>
+</a>
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#005EE9" stroke="#005EE9"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Quadrante</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Fichas</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">0<span style="font-size: 18px; color: #4A5B6E"> / 48</span></span><span style="font-size: 14px; color: #4A5B6E">encontristas em grupos</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Ainda não montado</span></div>
+</a>
+
+<a href="#" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; color: #001C38; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/><circle cx="15.5" cy="15" r="1.8" fill="#005EE9" stroke="#005EE9"/></svg></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Reuniões preparatórias</span>
+<span style="margin-left: auto; font-size: 12px; color: #4A5B6E; font-weight: 600">Fichas</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 36px; font-variant-numeric: tabular-nums">1<span style="font-size: 18px; color: #4A5B6E"> / 4</span></span><span style="font-size: 14px; color: #4A5B6E">reuniões feitas</span></div>
+<div style="height: 6px; border-radius: 999px; background: #EAF1F7"><div style="width: 25%; height: 6px; border-radius: 999px; background: #005EE9"></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">2 faltas sem justificativa</span><span style="font-size: 13px; color: #4A5B6E">próxima: 1 de fevereiro*</span></div>
+</a>
+</div>
+</section>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-labelledby="dd" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 8px">
+<h2 id="dd" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; line-height: 26px">Datas do Encontro</h2>
+<span style="font-size: 12px; color: #4A5B6E">do Calendário</span>
+</div>
+<div style="background: #EAF1F7; border-left: 3px solid #005EE9; border-radius: 12px; padding: 8px 12px"><div style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">1 fev · seg</div><div style="font-weight: 600; font-size: 14px">2ª reunião preparatória*</div></div>
+<div style="background: #EAF1F7; border-left: 3px solid #005EE9; border-radius: 12px; padding: 8px 12px"><div style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">7 mar · dom</div><div style="font-weight: 600; font-size: 14px">Pré-Encontro*</div></div>
+<div style="background: #EAF1F7; border-left: 3px solid #005EE9; border-radius: 12px; padding: 8px 12px"><div style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">12 a 14 mar · sex a dom</div><div style="font-weight: 600; font-size: 14px">Escalada 2027.1</div></div>
+<p style="margin: 0; font-size: 12px; color: #4A5B6E">* data provisória</p>
+</section>
+
+<section aria-label="Dados do Encontro" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 20px; font-size: 14px; line-height: 20px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px">
+<div><dt style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Vagas</dt><dd style="margin: 2px 0 0; font-weight: 600">60 · definidas em 3 nov</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Local</dt><dd style="margin: 2px 0 0; font-weight: 600">Nova Betânia</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Entrada</dt><dd style="margin: 2px 0 0; font-weight: 600">Inscrição pública</dd></div>
+<div><dt style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Faixa</dt><dd style="margin: 2px 0 0; font-weight: 600">13 a 17 anos</dd></div>
+</dl>
+</section>
+</aside>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

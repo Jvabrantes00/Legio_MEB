@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de inscrição — Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9}a:hover{color:#0047B3}
+.seg{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;color:#4A5B6E;cursor:pointer;text-align:center;line-height:16px;padding:0 4px}
+.seg input:checked + label{background:#FFFFFF;color:#001C38;box-shadow:0 1px 3px rgba(0,28,56,0.16)}
+.seg input:focus-visible + label{outline:2px solid #005EE9;outline-offset:2px}
+.inp{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #DCE4EC;background:#FFFFFF;font:400 16px Inter,sans-serif;color:#001C38}
+.inp:focus{outline:2px solid #005EE9;outline-offset:1px;border-color:#005EE9}
+.inp[aria-invalid="true"]{border-color:#FD1E2E;border-width:2px}
+.inp:disabled{background:#F6FAFD;color:#4A5B6E}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid #DCE4EC;border-radius:12px;background:#FFFFFF;font-size:15px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:#005EE9;flex:none}
+.opt:has(input:checked){border-color:#005EE9;background:#EAF1F7;font-weight:600}
+@keyframes girar{to{transform:rotate(360deg)}}
+.gira{animation:girar 0.9s linear infinite}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 920px; box-sizing: border-box; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38">
+<header style="background: #001C38; color: #FFFFFF; padding: 32px 24px 96px">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 800; line-height: 38px">Escalada 2027.1</h1><span style="font-size: 15px; color: #C9D6E6">12 a 14 de março</span></div>
+</div>
+</header>
+<main style="max-width: 1080px; margin: -64px auto 0; padding: 0 24px 48px; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+<nav aria-label="Etapas da inscrição" style="flex: 1 1 260px; max-width: 320px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px"><strong style="font-size: 14px">Etapa 1 de 5</strong><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span></div></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px"><li style="display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #EAF1F7" aria-current="step"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #005EE9; color: #FFFFFF; border: 1px solid #005EE9">1</span><span style="font-size: 15px; font-weight: 700; color: #001C38">Sobre você</span></li><li style="display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; background: transparent"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #FFFFFF; color: #4A5B6E; border: 1px solid #DCE4EC">2</span><span style="font-size: 15px; font-weight: 500; color: #4A5B6E">Endereço e responsável</span></li><li style="display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; background: transparent"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #FFFFFF; color: #4A5B6E; border: 1px solid #DCE4EC">3</span><span style="font-size: 15px; font-weight: 500; color: #4A5B6E">Sacramentos</span></li><li style="display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; background: transparent"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #FFFFFF; color: #4A5B6E; border: 1px solid #DCE4EC">4</span><span style="font-size: 15px; font-weight: 500; color: #4A5B6E">Cuidado e acolhimento</span></li><li style="display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; background: transparent"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #FFFFFF; color: #4A5B6E; border: 1px solid #DCE4EC">5</span><span style="font-size: 15px; font-weight: 500; color: #4A5B6E">Revisão</span></li></ol>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F6FAFD; border: 1px solid #DCE4EC"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">Nada é enviado antes da revisão. Se sair agora, os dados não ficam salvos.</p></div>
+</nav>
+<div style="flex: 3 1 520px; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 28px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Que bom ter você aqui!</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">Vamos começar pelos seus dados. Os campos marcados como opcionais podem ficar em branco.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-nome" style="font-size: 14px; font-weight: 600">Nome completo</label>
+<input class="inp" id="d-nome" type="text" value="Lucas Almeida Ribeiro">
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-apelido" style="font-size: 14px; font-weight: 600">Como gosta de ser chamado <span style="font-weight: 400; color: #4A5B6E">(opcional)</span></label>
+<input class="inp" id="d-apelido" type="text" value="Luquinhas">
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-nasc" style="font-size: 14px; font-weight: 600">Data de nascimento</label>
+<input class="inp" id="d-nasc" type="text" value="12/05/2010" placeholder="dd/mm/aaaa" inputmode="numeric">
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-cpf" style="font-size: 14px; font-weight: 600">CPF <span style="font-weight: 400; color: #4A5B6E">(opcional)</span></label>
+<input class="inp" id="d-cpf" type="text" placeholder="000.000.000-00" aria-describedby="d-cpf-h" inputmode="numeric">
+<span id="d-cpf-h" style="font-size: 13px; line-height: 19px; color: #4A5B6E">Se ainda não tiver CPF, pode deixar em branco.</span></div></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 28px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Como falamos com você</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">Informe pelo menos um: WhatsApp ou e-mail. Pode informar os dois.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-whats" style="font-size: 14px; font-weight: 600">WhatsApp</label>
+<input class="inp" id="d-whats" type="tel" value="(61) 9 8123-4567">
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d-email" style="font-size: 14px; font-weight: 600">E-mail</label>
+<input class="inp" id="d-email" type="email" placeholder="nome@exemplo.com">
+</div></div>
+</section>
+<div style="display: flex; justify-content: flex-end; gap: 12px"><button type="button" style="min-width: 220px; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Continuar</button></div>
+</div>
+</main>
+<p style="margin: 0; padding-bottom: 32px; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

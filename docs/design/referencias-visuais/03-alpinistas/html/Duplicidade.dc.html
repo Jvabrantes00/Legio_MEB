@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cadastro repetido — com e sem autorização</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t thead th{background:#F6FAFD;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A5B6E;font-weight:600;padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 720px; box-sizing: border-box; padding: 40px 48px; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; font-size: 15px; line-height: 23px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 36px">Cadastro repetido · dois estados</h1>
+<p style="margin: 0; color: #4A5B6E; max-width: 860px">O nome e o link para o outro cadastro só aparecem para quem tem autorização para ver aquele cadastro. Para os demais, a mensagem é genérica e não diz de quem é o e-mail ou o CPF.</p></div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start"><section style="flex: 1 1 560px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Novo Alpinista · e-mail repetido</h2><span style="margin-left: auto"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Com autorização</span></span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; font-weight: 600">E-mail<span style="color: #C8000F"> *</span></span><input value="carla.m@email.com" placeholder="" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #FD1E2E; border-radius: 12px; font-size: 15px; color: #001C38; background: #FFFFFF"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #C8000F; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>Já existe um Alpinista com este e-mail.</span></label>
+<div role="alert" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: #FDF0E1"><span style="color: #8A4700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span style="flex: 1 1 260px; font-size: 14px; line-height: 21px"><strong>Este e-mail já está no cadastro de Carla Mendes.</strong> Pode ser a mesma pessoa.</span><a href="#" style="font-weight: 600; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Abrir o cadastro de Carla</a></div>
+</section><section style="flex: 1 1 560px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Novo Alpinista · e-mail repetido</h2><span style="margin-left: auto"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Sem autorização</span></span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; font-weight: 600">E-mail<span style="color: #C8000F"> *</span></span><input value="carla.m@email.com" placeholder="" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #FD1E2E; border-radius: 12px; font-size: 15px; color: #001C38; background: #FFFFFF"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #C8000F; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>Este e-mail já está em uso em outro cadastro.</span></label>
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F6FAFD"><span style="color: #001C38; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span style="font-size: 14px; line-height: 21px; color: #4A5B6E">Confira se o e-mail está certo. Se a pessoa já tem cadastro, peça a quem cuida dos cadastros para conferir.</span></div>
+</section></div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start"><section style="flex: 1 1 560px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Editar cadastro · CPF repetido</h2><span style="margin-left: auto"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Com autorização</span></span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; font-weight: 600">CPF (opcional)</span><input value="048.482.311-21" placeholder="" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #FD1E2E; border-radius: 12px; font-size: 15px; color: #001C38; background: #FFFFFF"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #C8000F; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>Este CPF já está cadastrado.</span></label>
+<div role="alert" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: #FDF0E1"><span style="color: #8A4700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span style="flex: 1 1 260px; font-size: 14px; line-height: 21px"><strong>Este CPF já está no cadastro de Bruno Henrique Sales.</strong> Pode ser a mesma pessoa.</span><a href="#" style="font-weight: 600; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Abrir o cadastro de Bruno</a></div>
+</section><section style="flex: 1 1 560px; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Editar cadastro · CPF repetido</h2><span style="margin-left: auto"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Sem autorização</span></span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; font-weight: 600">CPF (opcional)</span><input value="048.482.311-21" placeholder="" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #FD1E2E; border-radius: 12px; font-size: 15px; color: #001C38; background: #FFFFFF"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #C8000F; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>Este CPF já está cadastrado.</span></label>
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F6FAFD"><span style="color: #001C38; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span style="font-size: 14px; line-height: 21px; color: #4A5B6E">Confira se o CPF está certo. O SIA não mostra de quem é o outro cadastro.</span></div>
+</section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

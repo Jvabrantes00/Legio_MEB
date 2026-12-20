@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mais ações aberto</title>
+<!-- support.js (runtime do Claude Design) não incluído: ver README -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t thead th{background:#F6FAFD;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A5B6E;font-weight:600;padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="width: 480px; height: 380px; box-sizing: border-box; padding: 24px; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+<div style="display: flex; gap: 8px"><button style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Editar cadastro</button><button aria-label="Mais ações" aria-expanded="true" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #005EE9; background: #EAF1F7; color: #001C38; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
+<div role="menu" aria-label="Mais ações" style="width: 260px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 14px; padding: 6px; box-shadow: 0 12px 28px rgba(0,28,56,.16); display: flex; flex-direction: column">
+<button role="menuitem" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: none; background: transparent; color: #001C38; font-size: 15px; text-align: left; border-radius: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Trocar foto</button>
+<button role="menuitem" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: none; background: transparent; color: #001C38; font-size: 15px; text-align: left; border-radius: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9.5 17.5V5.5l10-2v12"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg>Editar música</button>
+<button role="menuitem" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: none; background: transparent; color: #001C38; font-size: 15px; text-align: left; border-radius: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6.5 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V8H18z"/><path d="M8.5 12.5h7M8.5 16h5"/></svg>Inativar cadastro</button>
+<div role="separator" style="height: 1px; background: #DCE4EC; margin: 6px 4px"></div>
+<button role="menuitem" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: none; background: transparent; color: #C8000F; font-size: 15px; text-align: left; border-radius: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>Excluir definitivamente</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 480, "height": 380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

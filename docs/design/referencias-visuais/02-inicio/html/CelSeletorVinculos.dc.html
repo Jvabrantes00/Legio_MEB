@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seletor de vínculos no celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; font-size: 15px; line-height: 22px">
+<div style="background: #001C38; color: #FFFFFF; padding: 8px 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px">
+<span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9C4E6; font-weight: 600">Próximo</span>
+<span style="font-weight: 600">Escalada 2027.1</span>
+<span style="margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 28px; display: flex; align-items: center">90 dias</span>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE4EC; padding: 6px 12px 6px 16px; display: flex; align-items: center; gap: 6px">
+<a href="#" aria-label="SIA, ir para o Início" style="display: flex; align-items: center; gap: 8px; color: #001C38; min-height: 44px; flex: none">
+<span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1D79BC; display: block"></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">SIA</span>
+</a>
+
+<button aria-label="Buscar" style="margin-left: auto; width: 44px; height: 44px; border-radius: 12px; border: none; background: transparent; color: #001C38; display: grid; place-items: center; flex: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+<button aria-label="Conta de Mariana Lopes, Pasta Fichas" style="width: 44px; height: 44px; border: none; background: transparent; display: grid; place-items: center; flex: none">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 12px; font-weight: 700">ML</span></button>
+</header>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,28,56,.32)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="sh-t" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 -8px 28px rgba(0,28,56,.18)">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #DCE4EC; margin: 4px 0 8px"></span>
+<div style="display: flex; align-items: center; gap: 8px; padding-bottom: 6px">
+<div style="flex: 1; min-width: 0"><h2 id="sh-t" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; line-height: 24px">Sua conta</h2>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4A5B6E">Toque na pasta em que vai trabalhar agora.</p></div>
+<button aria-label="Fechar" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #F6FAFD; color: #001C38; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 4px 12px; border-bottom: 1px solid #DCE4EC; margin-bottom: 4px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #EAF1F7; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none">ML</span>
+<span style="display: flex; flex-direction: column"><strong style="font-size: 15px; line-height: 20px">Mariana Lopes</strong><span style="font-size: 12px; line-height: 16px; color: #4A5B6E">conta individual</span></span>
+</div>
+<div style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600; padding: 6px 4px">Trabalhar na pasta</div>
+<div role="menu" aria-label="Pasta em que você trabalha" style="display: flex; flex-direction: column; gap: 2px">
+<button role="menuitemradio" aria-checked="true" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border: none; border-radius: 12px; background: #EAF1F7; color: #001C38; text-align: left">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6.5 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8.5 12.5h7M8.5 16h5"/><path d="M13.5 3.5V8H18z" fill="#005EE9" stroke="#005EE9"/></svg></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 15px; line-height: 20px; font-weight: 700">Pasta Fichas</strong><span style="font-size: 12px; line-height: 16px; color: #4A5B6E">ambiente atual</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005EE9" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9.5"/></svg></button>
+<button role="menuitemradio" aria-checked="false" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border: none; border-radius: 12px; background: transparent; color: #001C38; text-align: left">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #EAF1F7; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m3.5 17 5-5 4 4 2.5-2.5 5.5 5"/><circle cx="15.5" cy="9" r="1.8" /></svg></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 15px; line-height: 20px; font-weight: 500">Pasta Comunicação</strong></span></button>
+</div>
+<p style="margin: 8px 4px 0; padding-top: 10px; border-top: 1px solid #DCE4EC; font-size: 12px; line-height: 18px; color: #4A5B6E">Só aparecem as pastas às quais sua conta está vinculada. Ao trocar, a pessoa continua a mesma; muda o ambiente de trabalho e o que ele permite.</p>
+<button style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border: none; border-radius: 12px; background: transparent; color: #001C38; text-align: left; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h3.5A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>Sair</button>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

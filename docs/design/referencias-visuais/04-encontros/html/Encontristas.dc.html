@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Escalada 2027.1 — Encontristas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #DCE4EC;border-radius:16px}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t thead th{background:#F6FAFD;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A5B6E;font-weight:600;padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; font-size: 15px; line-height: 24px">
+
+<div style="background: #001C38; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 6px 32px; min-height: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; line-height: 20px">
+<span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9C4E6; font-weight: 600">Próximo Encontro</span>
+<span style="font-weight: 600">Escalada 2027.1</span>
+<span style="color: #A9C4E6">12 a 14 de março</span>
+<span style="margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums">faltam 90 dias</span>
+</div>
+</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE4EC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 10px 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="#" aria-label="SIA, ir para o Início" style="display: flex; align-items: center; gap: 10px; color: #001C38; min-height: 44px">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #1D79BC; display: block"></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px">SIA</span>
+</a>
+<nav aria-label="Módulos" style="display: flex; gap: 4px; margin: 0 auto; flex-wrap: wrap">
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M10 20.5v-5a2 2 0 0 1 4 0v5"/></svg>Início</a>
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.7 3.6-5.8 7-5.8s6.1 2.1 7 5.8"/></svg>Alpinistas</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #EAF1F7; color: #001C38; font-weight: 600; font-size: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9.5 8.5l3.6 5.6 2.4-3.6L21.5 20z"/><path d="M15.5 10.5V3.5"/><path d="M15.5 3.5h4l-1.2 1.6 1.2 1.6h-4z" fill="#005EE9" stroke="#005EE9"/></svg>Encontros</a>
+<a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 500; font-size: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/><circle cx="15.5" cy="15" r="1.8"/></svg>Calendário</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Buscar" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; display: grid; place-items: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+<button aria-label="Conta de Mariana Lopes, Pasta Fichas" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; text-align: left">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">ML</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap">Mariana Lopes</span><span style="font-size: 12px; line-height: 16px; color: #4A5B6E; white-space: nowrap">Pasta Fichas</span></span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 20px 32px 64px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<nav aria-label="Caminho" style="font-size: 14px; display: flex; align-items: center; gap: 6px; color: #4A5B6E">
+<a href="#" style="font-weight: 600">Encontros</a>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+<span aria-current="page">Escalada 2027.1</span>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 36px; letter-spacing: -0.01em">Escalada 2027.1</h1>
+<span style="font-size: 12px; line-height: 20px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Em preparação</span>
+<span style="font-size: 14px; color: #4A5B6E">12 a 14 de março de 2027 · Nova Betânia · 60 vagas</span>
+</div>
+</div>
+<nav aria-label="Áreas do Encontro" style="display: flex; gap: 4px; border-bottom: 1px solid #DCE4EC; overflow-x: auto; font-size: 15px">
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Visão geral</a>
+<a href="#" aria-current="page" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #001C38; font-weight: 700; border-bottom: 3px solid #005EE9; margin-bottom: -1px">Encontristas<span style="font-size: 12px; line-height: 18px; font-weight: 600; padding: 0 8px; border-radius: 999px; background: #EAF1F7; color: #001C38; font-variant-numeric: tabular-nums">48</span></a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Pré-Encontro</a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Equipe e Formação<span style="font-size: 12px; line-height: 18px; font-weight: 600; padding: 0 8px; border-radius: 999px; background: #FDF0E1; color: #8A4700; font-variant-numeric: tabular-nums">4</span></a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Quadrante</a>
+<a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; color: #4A5B6E; font-weight: 500">Fotos</a>
+</nav>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 14px; "><div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Inscrições</span><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Abertas</span></div>
+<span style="font-size: 14px"><strong>1 de novembro a 15 de janeiro</strong></span>
+<span style="font-size: 14px; color: #4A5B6E">Vagas <strong style="color: #001C38">60</strong></span>
+<span style="font-size: 14px; color: #4A5B6E">Faixa <strong style="color: #001C38">13 a 17 anos</strong></span>
+<span style="margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap">
+<button style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copiar link da inscrição</button>
+<button style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: transparent; color: #005EE9; font-weight: 600; font-size: 14px; white-space: nowrap">Editar configuração</button>
+</span>
+</div></section>
+<section aria-label="Caminho dos encontristas" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<div style="flex: 1 1 150px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Inscrições</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums">86</span><span style="font-size: 13px; line-height: 18px; color: #4A5B6E">recebidas neste período</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex: 1 1 150px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Convidados</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums">57</span><span style="font-size: 13px; line-height: 18px; color: #4A5B6E">para este Encontro</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex: 1 1 150px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Confirmados</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums">48<span style="font-size: 17px; color: #4A5B6E"> / 60</span></span><span style="font-size: 13px; line-height: 18px; color: #4A5B6E">12 vagas livres</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex: 1 1 150px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Pré-Encontro</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums">—</span><span style="font-size: 13px; line-height: 18px; color: #4A5B6E">presença em 7 de março*</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div style="flex: 1 1 150px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Concluíram</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums">—</span><span style="font-size: 13px; line-height: 18px; color: #4A5B6E">registrado depois do Encontro</span></div>
+</section>
+<p style="margin: -8px 0 0; font-size: 13px; color: #4A5B6E">Inscrição não é convite, convite não é confirmação e confirmação não é participação. Quem não for convidado volta para a <a href="#" style="font-weight: 600">fila da Escalada (112 pessoas)</a>.</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+<section aria-labelledby="lst" style="flex: 2 1 760px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 id="lst" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 19px; line-height: 26px">Encontristas</h2><span style="font-size: 13px; color: #4A5B6E">112 na lista</span></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #4A5B6E; flex: 1 1 280px; min-width: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar por nome ou telefone</span>
+<input type="search" placeholder="Buscar por nome ou telefone" style="border: none; outline: none; font: inherit; font-size: 14px; color: #001C38; background: transparent; width: 100%; min-width: 0"></label>
+<div role="group" aria-label="Situação" style="display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCE4EC">
+<button aria-pressed="true" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: #001C38; color: #FFFFFF; font-size: 13px; font-weight: 600; white-space: nowrap">Todos</button>
+<button aria-pressed="false" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: transparent; color: #4A5B6E; font-size: 13px; font-weight: 500; white-space: nowrap">Inscritos</button>
+<button aria-pressed="false" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: transparent; color: #4A5B6E; font-size: 13px; font-weight: 500; white-space: nowrap">Aptos</button>
+<button aria-pressed="false" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: transparent; color: #4A5B6E; font-size: 13px; font-weight: 500; white-space: nowrap">Confirmados</button>
+<button aria-pressed="false" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: transparent; color: #4A5B6E; font-size: 13px; font-weight: 500; white-space: nowrap">Não aptos</button>
+<button aria-pressed="false" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: none; background: transparent; color: #4A5B6E; font-size: 13px; font-weight: 500; white-space: nowrap">Cancelados</button>
+</div>
+<button style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-size: 14px; font-weight: 500; white-space: nowrap">Origem: todas
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div role="status" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 8px 8px 16px; border-radius: 14px; background: #001C38; color: #FFFFFF; font-size: 14px">
+<strong style="font-variant-numeric: tabular-nums">2 selecionados</strong>
+<span style="color: #A9C4E6">Davi Martins, Gabriela Nunes</span>
+<span style="margin-left: auto; display: flex; gap: 6px">
+<button style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: none; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px">Convidar para participar</button>
+<button style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #3A5675; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 14px">Limpar</button>
+</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px; font-size: 14px; line-height: 20px">
+<thead><tr>
+<th scope="col" style="width: 6%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Seleção</span></th>
+<th scope="col" style="width: 27%">Encontrista</th>
+<th scope="col" style="width: 13%">Situação</th>
+<th scope="col" style="width: 14%">Convite</th>
+<th scope="col" style="width: 11%">Pré-Encontro</th>
+<th scope="col" style="width: 12%">Aptidão</th>
+<th scope="col" style="width: 17%">Telefone</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Ana Clara Ribeiro</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">AR</span><div style="min-width: 0"><a href="#" style="color: #001C38">Ana Clara Ribeiro</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">16 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Confirmado</span></td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Confirmado</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 98812-4410</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Bruno Henrique Lima</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">BL</span><div style="min-width: 0"><a href="#" style="color: #001C38">Bruno Henrique Lima</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">15 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Apto</span></td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Convidado</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 99140-2287</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Camila Souza Prado</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">CS</span><div style="min-width: 0"><a href="#" style="color: #001C38">Camila Souza Prado</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">17 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Apto</span></td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">Sem resposta</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 98455-0912</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Davi Martins</span><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">DM</span><div style="min-width: 0"><a href="#" style="color: #001C38">Davi Martins</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">14 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Inscrito</span></td>
+<td style="padding: 8px 14px;"><span style="color: #4A5B6E">—</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 99620-7783</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Eduarda Fernandes</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">EF</span><div style="min-width: 0"><a href="#" style="color: #001C38">Eduarda Fernandes</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">18 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">Não apto</span></td>
+<td style="padding: 8px 14px;"><span style="color: #4A5B6E">—</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><div style="display: flex; flex-direction: column; gap: 2px"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">Não apto</span><span style="font-size: 12px; color: #4A5B6E">fora da faixa</span></div></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 98101-3345</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Felipe Costa</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">FC</span><div style="min-width: 0"><a href="#" style="color: #001C38">Felipe Costa</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">16 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Confirmado</span></td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Confirmado</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 99377-1520</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px; background: #F3F8FD;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Gabriela Nunes</span><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600; background: #F3F8FD;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">GN</span><div style="min-width: 0"><a href="#" style="color: #001C38">Gabriela Nunes</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">13 anos</div></div></div></th>
+<td style="padding: 8px 14px; background: #F3F8FD;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Inscrito</span></td>
+<td style="padding: 8px 14px; background: #F3F8FD;"><span style="color: #4A5B6E">—</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; background: #F3F8FD;">—</td>
+<td style="padding: 8px 14px; background: #F3F8FD;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap; background: #F3F8FD;">(61) 98230-6604</td>
+</tr><tr>
+<td style="padding: 8px 6px 8px 14px;"><label style="display: grid; place-items: center; width: 36px; height: 36px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Selecionar Heitor Alves</span><input type="checkbox" style="width: 18px; height: 18px; accent-color: #005EE9"></label></td>
+<th scope="row" style="padding: 8px 14px; font-weight: 600;"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 11px; font-weight: 700">HA</span><div style="min-width: 0"><a href="#" style="color: #001C38">Heitor Alves</a><div style="font-size: 12px; line-height: 16px; color: #4A5B6E; font-weight: 400">16 anos</div></div></div></th>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Cancelado</span></td>
+<td style="padding: 8px 14px;"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDE8EA; color: #C8000F">Recusado</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E;">—</td>
+<td style="padding: 8px 14px;"><span style="color: #4A5B6E">—</span></td>
+<td style="padding: 8px 14px; color: #4A5B6E; font-variant-numeric: tabular-nums; white-space: nowrap;">(61) 99012-8871</td>
+</tr>
+</tbody></table></div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4A5B6E">
+<span style="margin-right: auto">Mostrando 1–8 de 112</span>
+<button style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap">Anterior</button><button style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap">Próxima</button>
+</div>
+</section>
+<aside aria-label="Ficha de Gabriela Nunes" style="flex: 1 1 320px; min-width: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 12px 32px rgba(0,28,56,.10)">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #EAF1F7; color: #001C38; display: grid; place-items: center; font-size: 16px; font-weight: 700">GN</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; line-height: 24px">Gabriela Nunes</div>
+<div style="font-size: 13px; color: #4A5B6E">13 anos hoje · 14 no início do Encontro</div>
+</div>
+<button aria-label="Fechar ficha" style="width: 40px; height: 40px; border-radius: 10px; border: none; background: transparent; color: #4A5B6E; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Inscrito</span><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #E3F3EB; color: #0E7A4D">Apto</span><span style="display: inline-block; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EAF1F7; color: #001C38">Com inscrição</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; font-size: 14px; line-height: 20px">
+<div><dt><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Telefone</span></dt><dd style="margin: 2px 0 0; font-weight: 600">(61) 98230-6604</dd></div>
+<div><dt><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Responsável</span></dt><dd style="margin: 2px 0 0; font-weight: 600">Marta Nunes</dd></div>
+<div><dt><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Inscrição</span></dt><dd style="margin: 2px 0 0; font-weight: 600">18 nov 2026</dd></div>
+<div><dt><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Paróquia</span></dt><dd style="margin: 2px 0 0; font-weight: 600">São Pedro, Asa Sul</dd></div>
+</dl>
+<div style="border-top: 1px solid #DCE4EC; padding-top: 14px">
+<div style="margin-bottom: 10px"><span style="font-size: 11px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E; font-weight: 600">Caminho neste Encontro</span></div>
+<ol style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: #E3F3EB; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E7A4D" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9.5"/></svg></span><span aria-hidden="true" style="flex: 1; width: 2px; background: #DCE4EC; margin: 2px 0"></span></div><div style="padding-bottom: 14px"><div style="font-weight: 600; font-size: 14px; line-height: 20px;">Inscrição recebida</div><div style="font-size: 12px; line-height: 18px; color: #4A5B6E">18 de novembro, pelo formulário público</div></div></li>
+<li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box; background: #FFFFFF"></span><span aria-hidden="true" style="flex: 1; width: 2px; background: #DCE4EC; margin: 2px 0"></span></div><div style="padding-bottom: 14px"><div style="font-weight: 600; font-size: 14px; line-height: 20px; color: #4A5B6E;">Convite</div><div style="font-size: 12px; line-height: 18px; color: #4A5B6E">ainda não convidada</div></div></li>
+<li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box; background: #FFFFFF"></span><span aria-hidden="true" style="flex: 1; width: 2px; background: #DCE4EC; margin: 2px 0"></span></div><div style="padding-bottom: 14px"><div style="font-weight: 600; font-size: 14px; line-height: 20px; color: #4A5B6E;">Confirmação</div><div style="font-size: 12px; line-height: 18px; color: #4A5B6E">depois do convite</div></div></li>
+<li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box; background: #FFFFFF"></span><span aria-hidden="true" style="flex: 1; width: 2px; background: #DCE4EC; margin: 2px 0"></span></div><div style="padding-bottom: 14px"><div style="font-weight: 600; font-size: 14px; line-height: 20px; color: #4A5B6E;">Pré-Encontro</div><div style="font-size: 12px; line-height: 18px; color: #4A5B6E">7 de março*</div></div></li>
+<li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #DCE4EC; box-sizing: border-box; background: #FFFFFF"></span></div><div style="padding-bottom: 14px"><div style="font-weight: 600; font-size: 14px; line-height: 20px; color: #4A5B6E;">Resultado</div><div style="font-size: 12px; line-height: 18px; color: #4A5B6E">concluiu, faltou ou desistiu</div></div></li>
+</ol>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button style="min-height: 44px; border-radius: 12px; border: none; background: #005EE9; color: #FFFFFF; font-weight: 600; font-size: 15px">Convidar para participar</button>
+<button style="min-height: 44px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px">Ver inscrição completa</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de inscrição — ESPPA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9}a:hover{color:#0047B3}
+.seg{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;color:#4A5B6E;cursor:pointer;text-align:center;line-height:16px;padding:0 4px}
+.seg input:checked + label{background:#FFFFFF;color:#001C38;box-shadow:0 1px 3px rgba(0,28,56,0.16)}
+.seg input:focus-visible + label{outline:2px solid #005EE9;outline-offset:2px}
+.inp{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #DCE4EC;background:#FFFFFF;font:400 16px Inter,sans-serif;color:#001C38}
+.inp:focus{outline:2px solid #005EE9;outline-offset:1px;border-color:#005EE9}
+.inp[aria-invalid="true"]{border-color:#FD1E2E;border-width:2px}
+.inp:disabled{background:#F6FAFD;color:#4A5B6E}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid #DCE4EC;border-radius:12px;background:#FFFFFF;font-size:15px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:#005EE9;flex:none}
+.opt:has(input:checked){border-color:#005EE9;background:#EAF1F7;font-weight:600}
+@keyframes girar{to{transform:rotate(360deg)}}
+.gira{animation:girar 0.9s linear infinite}
+</style>
+</helmet>
+<div style="width: 860px; min-height: 1360px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column">
+<div style="display: flex; gap: 80px; align-items: stretch; background: #FFFFFF"><div style="width: 390px; flex: none; background: #F6FAFD; display: flex; flex-direction: column"><header style="background: #001C38; color: #FFFFFF; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; line-height: 32px">ESPPA 2027</h1><span style="font-size: 14px; color: #C9D6E6">11 a 13 de junho</span></div>
+</header><main style="margin: -32px 16px 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px">
+<div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 2 de 5</strong><span style="color: #4A5B6E">Endereço e estado civil</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span></div>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Onde você mora</h3><span style="font-size: 13px; color: #4A5B6E">7 campos</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">CEP, logradouro, número, complemento, bairro, cidade e UF, como na Escalada.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Estado civil</h2></div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; line-height: 21px; margin-bottom: 10px; padding: 0">Qual é o seu estado civil?</legend>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="ecc-0" name="ecc"><label for="ecc-0">Solteiro(a)</label>
+<input type="radio" id="ecc-1" name="ecc" checked><label for="ecc-1">Casado(a)</label>
+</div>
+</fieldset>
+<div style="height: 1px; background: #DCE4EC"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 22px">Dados do cônjuge</h3></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cj-nome" style="font-size: 14px; font-weight: 600">Nome do cônjuge</label>
+<input class="inp" id="cj-nome" type="text" value="Renata Oliveira Campos">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cj-tel" style="font-size: 14px; font-weight: 600">Telefone do cônjuge</label>
+<input class="inp" id="cj-tel" type="tel" value="(61) 9 9310-7788">
+</div>
+</section>
+
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 15px Inter, sans-serif">Voltar</button>
+<button type="button" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Continuar</button>
+</div>
+
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</main></div><div style="width: 390px; flex: none; background: #F6FAFD; display: flex; flex-direction: column"><header style="background: #001C38; color: #FFFFFF; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; line-height: 32px">ESPPA 2027</h1><span style="font-size: 14px; color: #C9D6E6">11 a 13 de junho</span></div>
+</header><main style="margin: -32px 16px 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px">
+<div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 2 de 5</strong><span style="color: #4A5B6E">Endereço e estado civil</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span></div>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Onde você mora</h3><span style="font-size: 13px; color: #4A5B6E">7 campos</span></div>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">CEP, logradouro, número, complemento, bairro, cidade e UF, como na Escalada.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Estado civil</h2></div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; line-height: 21px; margin-bottom: 10px; padding: 0">Qual é o seu estado civil?</legend>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="ecs-0" name="ecs" checked><label for="ecs-0">Solteiro(a)</label>
+<input type="radio" id="ecs-1" name="ecs"><label for="ecs-1">Casado(a)</label>
+</div>
+</fieldset>
+<div style="height: 1px; background: #DCE4EC"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 22px">Pessoa de referência</h3>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">Alguém que a equipe possa procurar se precisar.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rf-nome" style="font-size: 14px; font-weight: 600">Nome</label>
+<input class="inp" id="rf-nome" type="text" value="Bruno Campos Siqueira">
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 15px; font-weight: 600; line-height: 21px; margin-bottom: 10px; padding: 0">Relação com você</legend>
+<label class="opt"><input type="radio" name="rel">Pai ou mãe</label>
+<label class="opt"><input type="radio" name="rel" checked>Irmão ou irmã</label>
+<label class="opt"><input type="radio" name="rel">Outro familiar</label>
+<label class="opt"><input type="radio" name="rel">Amigo ou amiga</label>
+<label class="opt"><input type="radio" name="rel">Outro</label>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rf-tel" style="font-size: 14px; font-weight: 600">Telefone</label>
+<input class="inp" id="rf-tel" type="tel" value="(61) 9 9442-1035">
+</div>
+</section>
+
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 15px Inter, sans-serif">Voltar</button>
+<button type="button" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Continuar</button>
+</div>
+
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</main></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":860,"height":1360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

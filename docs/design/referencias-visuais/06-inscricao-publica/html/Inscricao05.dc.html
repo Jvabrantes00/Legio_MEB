@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de inscrição — Revisão</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9}a:hover{color:#0047B3}
+.seg{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;color:#4A5B6E;cursor:pointer;text-align:center;line-height:16px;padding:0 4px}
+.seg input:checked + label{background:#FFFFFF;color:#001C38;box-shadow:0 1px 3px rgba(0,28,56,0.16)}
+.seg input:focus-visible + label{outline:2px solid #005EE9;outline-offset:2px}
+.inp{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #DCE4EC;background:#FFFFFF;font:400 16px Inter,sans-serif;color:#001C38}
+.inp:focus{outline:2px solid #005EE9;outline-offset:1px;border-color:#005EE9}
+.inp[aria-invalid="true"]{border-color:#FD1E2E;border-width:2px}
+.inp:disabled{background:#F6FAFD;color:#4A5B6E}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid #DCE4EC;border-radius:12px;background:#FFFFFF;font-size:15px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:#005EE9;flex:none}
+.opt:has(input:checked){border-color:#005EE9;background:#EAF1F7;font-weight:600}
+@keyframes girar{to{transform:rotate(360deg)}}
+.gira{animation:girar 0.9s linear infinite}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2260px; box-sizing: border-box; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column">
+<header style="background: #001C38; color: #FFFFFF; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; line-height: 32px">Escalada 2027.1</h1><span style="font-size: 14px; color: #C9D6E6">12 a 14 de março</span></div>
+</header>
+
+<main style="margin: -32px 16px 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px">
+<div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 5 de 5</strong><span style="color: #4A5B6E">Revisão</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span></div>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Confira antes de enviar</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">Se algo estiver errado, toque em Editar na seção. Nada é enviado antes de você finalizar.</p></div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Sobre você</h3>
+<button type="button" aria-label="Editar sobre você" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Nome completo</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Lucas Almeida Ribeiro</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Como gosta de ser chamado</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Luquinhas</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Data de nascimento</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">12/05/2010</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">CPF</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right"><span style="color: #4A5B6E">Não informado</span></dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Contato</h3>
+<button type="button" aria-label="Editar contato" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">WhatsApp</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">(61) 9 8123-4567</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">E-mail</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right"><span style="color: #4A5B6E">Não informado</span></dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Endereço</h3>
+<button type="button" aria-label="Editar endereço" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Endereço</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500">Rua 12 Sul, 8, Apto 304 · Águas Claras · Brasília/DF · 71900-100</dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Responsável legal</h3>
+<button type="button" aria-label="Editar responsável legal" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Nome</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Patrícia Almeida Ribeiro · Mãe</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">CPF do responsável</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">•••.•••.•••-21</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Contato</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">(61) 9 9654-2210</dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Sacramentos</h3>
+<button type="button" aria-label="Editar sacramentos" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Batismo</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Sim</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Primeira Comunhão</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Sim</dd></div><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Crisma</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Não sei</dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Como conheceu o Movimento</h3>
+<button type="button" aria-label="Editar como conheceu o movimento" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Resposta</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500">Outro · Grupo de jovens da escola</dd></div></dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 12px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Cuidado e acolhimento</h3>
+<button type="button" aria-label="Editar cuidado e acolhimento" style="min-height: 44px; padding: 0 12px; margin-right: -8px; border: 0; background: transparent; color: #005EE9; font: 600 14px Inter, sans-serif">Editar</button>
+</div>
+<dl style="margin: 0"><div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Alergia</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-align: right">Sim · Dipirona e camarão</dd></div><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Intolerância ou restrição alimentar</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500">Não</dd></div><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Medicamento durante o Pré-Encontro ou o Encontro</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500">Não</dd></div><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #DCE4EC"><dt style="font-size: 13px; color: #4A5B6E">Neurodivergência, condição ou necessidade de apoio</dt><dd style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 500">Prefiro não informar</dd></div></dl>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F6FAFD; border: 1px solid #DCE4EC"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">Só a equipe responsável pelo cuidado vê estas respostas.</p></div>
+</section>
+
+<div style="padding: 14px 16px; border-radius: 12px; border: 1px dashed #9FB3C8; background: #FFFFFF; font-size: 13px; line-height: 19px; color: #4A5B6E"><strong style="color: #001C38">[Aviso de privacidade e consentimento]</strong><br>Texto final pendente na R3C. Este espaço fica reservado para ele.</div>
+
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 15px Inter, sans-serif">Voltar e editar</button>
+<button type="button" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Finalizar inscrição</button>
+</div>
+
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

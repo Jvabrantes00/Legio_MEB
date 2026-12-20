@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Excluir definitivamente — cadastro sem vínculos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t thead th{background:#F6FAFD;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A5B6E;font-weight:600;padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="width: 640px; height: 580px; box-sizing: border-box; background: rgba(0,28,56,.32); display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; color: #001C38">
+<div role="dialog" aria-modal="true" aria-labelledby="Excluir-t" style="width: 576px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(0,28,56,.22)">
+<div style="display: flex; align-items: center; gap: 10px"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #EEF2F6; color: #4A5B6E">Sem vínculos · pode ser excluído</span></div>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #FDE8EA; color: #C8000F; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg></span>
+<h2 id="Excluir-t" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; line-height: 28px">Excluir definitivamente o cadastro de Rafael Costa?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 23px; color: #4A5B6E">Use só para cadastro feito por engano, como um cadastro repetido. Para quem se afastou do Movimento, inative o cadastro. A exclusão definitiva não pode ser desfeita.</p>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 600">Motivo da exclusão<span style="color: #C8000F"> *</span></span>
+<textarea rows="3" placeholder="Ex.: cadastro repetido de Rafael Costa Lima" style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #DCE4EC; border-radius: 12px; font: inherit; font-size: 15px; color: #001C38; resize: vertical"></textarea>
+<span style="font-size: 13px; line-height: 18px; color: #4A5B6E">O motivo fica registrado na auditoria com a sua conta e a hora.</span></label>
+<div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px"><button style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap">Cancelar</button><button style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: transparent; color: #005EE9; font-weight: 600; font-size: 14px; white-space: nowrap">Inativar em vez disso</button><button disabled aria-disabled="true" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #F4A3AA; background: #FFFFFF; color: #D97C84; font-weight: 600; font-size: 14px">Excluir definitivamente</button></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 640, "height": 580}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

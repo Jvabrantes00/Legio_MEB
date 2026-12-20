@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Excluir — cadastro com vínculos, oferece inativar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6FAFD}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF}
+.t th,.t td{border-bottom:1px solid #DCE4EC;text-align:left;vertical-align:middle}
+.t thead th{background:#F6FAFD;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A5B6E;font-weight:600;padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="width: 560px; height: 440px; box-sizing: border-box; background: rgba(0,28,56,.32); display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; color: #001C38">
+<div role="dialog" aria-modal="true" aria-labelledby="ExcluirVinculos-t" style="width: 496px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(0,28,56,.22)">
+<div style="display: flex; align-items: center; gap: 10px"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; line-height: 20px; font-weight: 600; padding: 0 10px; border-radius: 999px; background: #FDF0E1; color: #8A4700">Tem vínculos · não pode ser excluído por aqui</span></div>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #FDF0E1; color: #8A4700; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span>
+<h2 id="ExcluirVinculos-t" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; line-height: 28px">O cadastro de Ana Beatriz Lima não pode ser excluído</h2>
+<p style="margin: 0; font-size: 15px; line-height: 23px; color: #4A5B6E">Há registros ligados a este cadastro, como Encontros e trabalhos. Pela operação normal, ele não pode ser excluído. Para que deixe de aparecer como ativo, inative o cadastro.</p>
+<div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px"><button style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font-weight: 600; font-size: 14px; white-space: nowrap">Cancelar</button><button style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: #005EE9; color: #FFFFFF; font-weight: 600; font-size: 14px; white-space: nowrap">Inativar cadastro</button></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 560, "height": 440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

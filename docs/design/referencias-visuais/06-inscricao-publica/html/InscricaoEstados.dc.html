@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de inscrição — Estados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9}a:hover{color:#0047B3}
+.seg{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;color:#4A5B6E;cursor:pointer;text-align:center;line-height:16px;padding:0 4px}
+.seg input:checked + label{background:#FFFFFF;color:#001C38;box-shadow:0 1px 3px rgba(0,28,56,0.16)}
+.seg input:focus-visible + label{outline:2px solid #005EE9;outline-offset:2px}
+.inp{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #DCE4EC;background:#FFFFFF;font:400 16px Inter,sans-serif;color:#001C38}
+.inp:focus{outline:2px solid #005EE9;outline-offset:1px;border-color:#005EE9}
+.inp[aria-invalid="true"]{border-color:#FD1E2E;border-width:2px}
+.inp:disabled{background:#F6FAFD;color:#4A5B6E}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid #DCE4EC;border-radius:12px;background:#FFFFFF;font-size:15px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:#005EE9;flex:none}
+.opt:has(input:checked){border-color:#005EE9;background:#EAF1F7;font-weight:600}
+@keyframes girar{to{transform:rotate(360deg)}}
+.gira{animation:girar 0.9s linear infinite}
+</style>
+</helmet>
+<div style="width: 1760px; min-height: 1020px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column">
+<div style="display: flex; gap: 40px; padding: 40px; align-items: flex-start; background: #FFFFFF"><div style="width: 390px; flex: none; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #005EE9">A · Validação</span><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Campos que faltam</strong><span style="font-size: 13px; line-height: 19px; color: #4A5B6E">Ao tocar em Continuar, um resumo leva a cada campo. A mensagem fica ao lado do campo, em texto e cor.</span></div>
+<div style="background: #F6FAFD; border: 1px solid #DCE4EC; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; padding: 16px 0 0"><div style="margin: 0 16px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px"><div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 1 de 5</strong><span style="color: #4A5B6E">Sobre você</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span></div>
+</div>
+<div role="alert" style="background: #FFFFFF; border: 2px solid #FD1E2E; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 15px; color: #C8000F">Faltam 2 informações para continuar</strong>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li><a href="#nasc">Data de nascimento</a></li><li><a href="#whats">WhatsApp ou e-mail</a></li></ul>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nome" style="font-size: 14px; font-weight: 600">Nome completo</label>
+<input class="inp" id="nome" type="text" value="Lucas Almeida Ribeiro">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nasc" style="font-size: 14px; font-weight: 600">Data de nascimento</label>
+<input class="inp" id="nasc" type="text" placeholder="dd/mm/aaaa" aria-describedby="nasc-e" aria-invalid="true" inputmode="numeric">
+<span id="nasc-e" style="display: flex; gap: 6px; align-items: flex-start; font-size: 13px; line-height: 19px; font-weight: 600; color: #C8000F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8000F" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>Informe sua data de nascimento.</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 22px">Como falamos com você</h3>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">Informe pelo menos um: WhatsApp ou e-mail.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 14px; border: 2px solid #FD1E2E"><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="whats" style="font-size: 14px; font-weight: 600">WhatsApp</label>
+<input class="inp" id="whats" type="tel" placeholder="(61) 9 0000-0000">
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<label for="email" style="font-size: 14px; font-weight: 600">E-mail</label>
+<input class="inp" id="email" type="email" placeholder="nome@exemplo.com">
+</div><span style="font-size: 13px; font-weight: 600; color: #C8000F">Informe pelo menos um contato.</span></div>
+</section></div></div>
+</div><div style="width: 390px; flex: none; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #005EE9">B · Envio</span><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Envio em andamento</strong><span style="font-size: 13px; line-height: 19px; color: #4A5B6E">Os botões ficam bloqueados para não enviar duas vezes.</span></div>
+<div style="background: #F6FAFD; border: 1px solid #DCE4EC; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; padding: 16px 0 0"><div style="margin: 0 16px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px"><div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 5 de 5</strong><span style="color: #4A5B6E">Revisão</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span></div>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Cuidado e acolhimento</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">… demais seções da revisão, como na etapa 5 …</p>
+</section>
+<div style="padding: 14px 16px; border-radius: 12px; border: 1px dashed #9FB3C8; background: #FFFFFF; font-size: 13px; line-height: 19px; color: #4A5B6E"><strong style="color: #001C38">[Aviso de privacidade e consentimento]</strong><br>Texto final pendente na R3C. Este espaço fica reservado para ele.</div>
+<div style="display: flex; gap: 10px">
+<button type="button" disabled style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #4A5B6E; font: 600 15px Inter, sans-serif; opacity: 0.6">Voltar e editar</button>
+<button type="button" disabled aria-busy="true" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px"><svg class="gira" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9" stroke-linecap="round"/></svg>Enviando…</button>
+</div>
+<p role="status" style="margin: 0; text-align: center; font-size: 13px; color: #4A5B6E">Enviando sua inscrição. Não feche esta página.</p></div></div>
+</div><div style="width: 390px; flex: none; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #005EE9">C · Erro</span><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Erro no envio</strong><span style="font-size: 13px; line-height: 19px; color: #4A5B6E">Nada se perde: a pessoa tenta de novo da própria revisão.</span></div>
+<div style="background: #F6FAFD; border: 1px solid #DCE4EC; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; padding: 16px 0 0"><div style="margin: 0 16px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px"><div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 5 de 5</strong><span style="color: #4A5B6E">Revisão</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span></div>
+</div>
+<div role="alert" style="background: #FFFFFF; border: 2px solid #FD1E2E; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8000F" stroke-width="2.2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 15px; color: #C8000F">Não foi possível enviar sua inscrição.</strong><span style="font-size: 14px; line-height: 21px; color: #001C38">Seus dados continuam aqui. Confira sua conexão e tente de novo.</span></div>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Cuidado e acolhimento</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">… demais seções da revisão, como na etapa 5 …</p>
+</section>
+<div style="padding: 14px 16px; border-radius: 12px; border: 1px dashed #9FB3C8; background: #FFFFFF; font-size: 13px; line-height: 19px; color: #4A5B6E"><strong style="color: #001C38">[Aviso de privacidade e consentimento]</strong><br>Texto final pendente na R3C. Este espaço fica reservado para ele.</div>
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 15px Inter, sans-serif">Voltar e editar</button>
+<button type="button" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Tentar novamente</button>
+</div></div></div>
+</div><div style="width: 390px; flex: none; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #005EE9">D · Encerrada</span><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Inscrições encerradas</strong><span style="font-size: 13px; line-height: 19px; color: #4A5B6E">Estado que já existe no contrato atual, só com o visual novo.</span></div>
+<div style="background: #F6FAFD; border: 1px solid #DCE4EC; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; padding: 16px 0 0"><div style="margin-top: -16px"><header style="background: #001C38; color: #FFFFFF; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; line-height: 32px">Escalada 2027.1</h1><span style="font-size: 14px; color: #C9D6E6">12 a 14 de março</span></div>
+</header><main style="margin: -32px 16px 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px">
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 28px 20px 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #EAF1F7; display: flex; align-items: center; justify-content: center; align-self: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#001C38" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+<div style="display: flex; flex-direction: column; gap: 8px; text-align: center"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">As inscrições desta edição estão encerradas</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">Acompanhe as próximas datas no site do Movimento.</p></div>
+<a href="#" style="min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #001C38; font: 600 15px Inter, sans-serif">Ir para o site do Movimento</a>
+</section>
+
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</main></div></div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

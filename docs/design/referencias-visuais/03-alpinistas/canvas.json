@@ -1,0 +1,530 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T18:50:00Z"
+ },
+ "title": "SIA 2.0 — Alpinistas",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "lista",
+   "name": "Lista"
+  },
+  {
+   "id": "ficha",
+   "name": "Ficha do Alpinista"
+  },
+  {
+   "id": "cadastro",
+   "name": "Cadastro"
+  },
+  {
+   "id": "estados",
+   "name": "Painéis e estados"
+  },
+  {
+   "id": "pastas",
+   "name": "O que cada pasta vê"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "Alpinistas · lista da Fichas (desktop)",
+   "expand": "fill",
+   "page": "lista"
+  },
+  "ListaCelular.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1200,
+   "title": "Alpinistas · lista (celular)",
+   "page": "lista"
+  },
+  "ListaResumo.dc.html": {
+   "x": 0,
+   "y": 1360,
+   "w": 1440,
+   "h": 1060,
+   "title": "Alpinistas · lista do MME (perfil resumido)",
+   "expand": "fill",
+   "page": "lista"
+  },
+  "Ficha.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1720,
+   "title": "Ficha completa · Fichas, Diretoria e Suporte (desktop)",
+   "expand": "fill",
+   "page": "ficha"
+  },
+  "FichaCelular.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 1880,
+   "title": "Ficha completa (celular)",
+   "page": "ficha"
+  },
+  "FichaResumo.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 1440,
+   "h": 1180,
+   "title": "Ficha resumida · como o MME vê",
+   "expand": "fill",
+   "page": "ficha"
+  },
+  "Excluir.dc.html": {
+   "x": 1520,
+   "y": 2000,
+   "w": 640,
+   "h": 580,
+   "title": "Excluir · (a) sem vínculos: exclusão definitiva com motivo",
+   "page": "ficha"
+  },
+  "Cadastro.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2480,
+   "title": "Editar cadastro (desktop)",
+   "expand": "fill",
+   "page": "cadastro"
+  },
+  "NovoAlpinista.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 1440,
+   "h": 1180,
+   "title": "Novo Alpinista · e-mail já cadastrado",
+   "expand": "fill",
+   "page": "cadastro"
+  },
+  "DrawerMusica.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Gaveta · editar música (MME)",
+   "page": "estados"
+  },
+  "DrawerFoto.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Gaveta · trocar foto do perfil",
+   "page": "estados"
+  },
+  "MenuAcoes.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 480,
+   "h": 380,
+   "title": "Mais ações aberto (inativar como regra)",
+   "page": "estados"
+  },
+  "CuidadoAberto.dc.html": {
+   "x": 560,
+   "y": 1020,
+   "w": 760,
+   "h": 480,
+   "title": "Cuidado e saúde depois de Mostrar",
+   "page": "estados"
+  },
+  "Preenchimento.dc.html": {
+   "x": 1400,
+   "y": 1020,
+   "w": 520,
+   "h": 420,
+   "title": "Dados que faltam no cadastro (sem percentual)",
+   "page": "estados"
+  },
+  "FiltrosCelular.dc.html": {
+   "x": 2000,
+   "y": 1020,
+   "w": 390,
+   "h": 844,
+   "title": "Filtros e ordem (celular)",
+   "page": "estados"
+  },
+  "EstadosLista.dc.html": {
+   "x": 0,
+   "y": 1620,
+   "w": 1440,
+   "h": 620,
+   "title": "Lista · carregando, sem resultado e erro",
+   "page": "estados"
+  },
+  "Pastas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 760,
+   "title": "O que cada pasta vê em Alpinistas",
+   "page": "pastas"
+  },
+  "PainelRapido.dc.html": {
+   "x": 0,
+   "y": 2540,
+   "w": 1440,
+   "h": 1080,
+   "title": "Consulta rápida lateral · perfil completo (Fichas)",
+   "expand": "fill",
+   "page": "lista"
+  },
+  "PainelRapidoResumo.dc.html": {
+   "x": 1520,
+   "y": 2540,
+   "w": 1440,
+   "h": 1000,
+   "title": "Consulta rápida lateral · perfil resumido (MME)",
+   "expand": "fill",
+   "page": "lista"
+  },
+  "ExcluirVinculos.dc.html": {
+   "x": 2240,
+   "y": 2000,
+   "w": 560,
+   "h": 440,
+   "title": "Excluir · (b) com vínculos: oferece inativar",
+   "page": "ficha"
+  },
+  "CuidadoMotivo.dc.html": {
+   "x": 1520,
+   "y": 1960,
+   "w": 640,
+   "h": 560,
+   "title": "Cuidado e saúde · pede o motivo antes de mostrar",
+   "page": "estados"
+  },
+  "Duplicidade.dc.html": {
+   "x": 0,
+   "y": 3900,
+   "w": 1440,
+   "h": 720,
+   "title": "Cadastro repetido · com e sem autorização",
+   "page": "cadastro"
+  },
+  "PainelRapidoFormacao.dc.html": {
+   "x": 0,
+   "y": 3760,
+   "w": 1440,
+   "h": 980,
+   "title": "Consulta rápida lateral · Formação (desktop)",
+   "expand": "fill",
+   "page": "lista"
+  },
+  "ListaResumoCelular.dc.html": {
+   "x": 0,
+   "y": 5200,
+   "w": 916,
+   "h": 1470,
+   "title": "Celular — Lista do perfil resumido",
+   "page": "lista"
+  },
+  "ConsultaRapidaCelular.dc.html": {
+   "x": 996,
+   "y": 5200,
+   "w": 916,
+   "h": 1150,
+   "title": "Celular — Consulta rápida",
+   "page": "lista"
+  },
+  "FichaResumoFormacao.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1440,
+   "h": 1100,
+   "title": "Perfil resumido · Formação (desktop)",
+   "expand": "fill",
+   "page": "ficha"
+  },
+  "FichaResumoCelular.dc.html": {
+   "x": 0,
+   "y": 4920,
+   "w": 916,
+   "h": 1610,
+   "title": "Celular — Perfil resumido",
+   "page": "ficha"
+  },
+  "CadastroCelular.dc.html": {
+   "x": 0,
+   "y": 5140,
+   "w": 1346,
+   "h": 1150,
+   "title": "Celular — Novo Alpinista e Editar cadastro",
+   "page": "cadastro"
+  },
+  "DuplicidadeCelular.dc.html": {
+   "x": 1426,
+   "y": 5140,
+   "w": 916,
+   "h": 1150,
+   "title": "Celular — Cadastro repetido",
+   "page": "cadastro"
+  },
+  "AcoesCelular.dc.html": {
+   "x": 0,
+   "y": 2980,
+   "w": 2206,
+   "h": 1150,
+   "title": "Celular — Ações do perfil",
+   "page": "estados"
+  },
+  "ProtegidoCelular.dc.html": {
+   "x": 0,
+   "y": 4260,
+   "w": 1776,
+   "h": 1150,
+   "title": "Celular — Acesso protegido",
+   "page": "estados"
+  },
+  "EstadosCelular.dc.html": {
+   "x": 1856,
+   "y": 4260,
+   "w": 1346,
+   "h": 1150,
+   "title": "Celular — Estados da lista",
+   "page": "estados"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ListaCelular.dc.html",
+  "ListaResumo.dc.html",
+  "Ficha.dc.html",
+  "FichaCelular.dc.html",
+  "FichaResumo.dc.html",
+  "Excluir.dc.html",
+  "Cadastro.dc.html",
+  "NovoAlpinista.dc.html",
+  "DrawerMusica.dc.html",
+  "DrawerFoto.dc.html",
+  "MenuAcoes.dc.html",
+  "CuidadoAberto.dc.html",
+  "Preenchimento.dc.html",
+  "FiltrosCelular.dc.html",
+  "EstadosLista.dc.html",
+  "Pastas.dc.html",
+  "PainelRapido.dc.html",
+  "PainelRapidoResumo.dc.html",
+  "ExcluirVinculos.dc.html",
+  "CuidadoMotivo.dc.html",
+  "Duplicidade.dc.html",
+  "PainelRapidoFormacao.dc.html",
+  "ListaResumoCelular.dc.html",
+  "ConsultaRapidaCelular.dc.html",
+  "FichaResumoFormacao.dc.html",
+  "FichaResumoCelular.dc.html",
+  "CadastroCelular.dc.html",
+  "DuplicidadeCelular.dc.html",
+  "AcoesCelular.dc.html",
+  "ProtegidoCelular.dc.html",
+  "EstadosCelular.dc.html"
+ ],
+ "notes": {
+  "t-lista": {
+   "x": 0,
+   "y": -300,
+   "text": "Alpinistas · lista",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "lista"
+  },
+  "m-lista": {
+   "x": 1990,
+   "y": 0,
+   "w": 440,
+   "fill": "yellow",
+   "page": "lista",
+   "text": "Mapa de capacidade · Lista\n\n[Existe] lista paginada de /alpinistas/ com total; busca no servidor (Fichas, Diretoria e Suporte: nome, e-mail, telefone e grupo; demais pastas: nome, telefone e grupo); foto ou inicial; e-mail ou WhatsApp; chip de situação; Novo Alpinista, Editar e Excluir só para Fichas, Diretoria e Suporte.\n[Existe] no contrato completo de cada linha: idade, grupo, telefone, Encontros feitos e trabalhos realizados (resultado TRABALHOU). A tela atual não mostra.\n[Backend] filtros no servidor: situação (Fichas, Diretoria, Suporte; sem Confirmado), violeiro e canta (MME), palestrou (Formação); ordenação por nome, data de nascimento e situação.\n[Proposta] colunas Idade, Grupo, Caminho no Movimento e Música; filtros em chips; ordenar por idade; paginação numerada.\n\nHoje o filtro de situação e a ordenação rodam só na página carregada (20 nomes), não na lista toda. Na implementação, passar para os filtros do servidor que já existem.\n\nCAT-DL-17 (opção B, homologada em 12/12/2026): busca, filtros, ordenação e paginação conforme a permissão de cada pasta; colunas conforme o perfil (completo ou resumido); sem personalizar colunas e sem filtros salvos; \"Agora\" só na ficha; histórico só com o que aconteceu. Para o ARCH: filtro, ordenação e paginação valem para todos os registros que a pasta pode ver, não só para a página carregada."
+  },
+  "n-lista-b": {
+   "x": 1990,
+   "y": 900,
+   "w": 440,
+   "fill": "blue",
+   "page": "lista",
+   "text": "Situação: Confirmado saiu desta aba (decisão de Vinicius, 12/12). No cadastro do Alpinista ele não indica nada; confirmação é do convite de um Encontro, não da pessoa. Ficam Ativo, Pendente e Inativo.\n\nNa implementação: o backend ainda aceita \"confirmado\" (Alpinista.Status) e o filtro de situação também. Antes de tirar a opção, decidir para onde vão os cadastros que hoje estão como Confirmado (provavelmente Ativo)."
+  },
+  "n-lista-c": {
+   "x": 1520,
+   "y": 1360,
+   "w": 400,
+   "fill": "blue",
+   "page": "lista",
+   "text": "As outras pastas recebem o perfil resumido: sem e-mail, endereço, situação e cuidado. Cada uma vê os filtros que o backend libera para ela. O MME vê Violeiro e Canta; a Formação vê Já palestrou; as demais, só a busca."
+  },
+  "t-ficha": {
+   "x": 0,
+   "y": -300,
+   "text": "Ficha do Alpinista",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "ficha"
+  },
+  "m-ficha": {
+   "x": 1990,
+   "y": 0,
+   "w": 460,
+   "fill": "yellow",
+   "page": "ficha",
+   "text": "Mapa de capacidade · Ficha\n\n[Existe] ficha em janela (modal) com contato e dados pessoais, filiação, saúde (restrição, medicação, neurodivergência), grupo e três cartões de histórico: Encontros como encontrista, trabalhos em equipe (só TRABALHOU) e Eventos, com a janela \"Histórico completo\". Perfil resumido para as outras pastas: idade, grupo, WhatsApp, sacramentos, música e responsáveis.\n[Backend] trocar e remover foto (Fichas, Diretoria, Suporte e Comunicação); editar Violeiro e Canta (Fichas, Diretoria, Suporte e MME); histórico de violeiro; histórico de palestras e histórico formativo (Formação); CPF, que existe no contrato e no formulário, mas a ficha não mostra.\n[Proposta] ficha como página própria (/alpinistas/[id]); linha do tempo única do caminho no Movimento com contadores; bloco \"Agora\" com o convite ou trabalho em andamento; cuidado escondido até clicar em Mostrar, com registro de quem abriu; CPF mascarado.\n\nHistórico só com o que aconteceu: convite, alocação e palestra planejada ficam fora. \"Agora\" fica separado do histórico.\n\nDados protegidos (ROD-DL-16): CPF e saúde são revelados de formas diferentes. CPF: \"Mostrar\" para quem tem permissão, com registro na auditoria. Cuidado e saúde: só com autorização específica; \"Mostrar informações\" pede o motivo (mesmo padrão do PDF com saúde do Quadrante) e registra na auditoria. [Proposta] os dois."
+  },
+  "n-ficha-b": {
+   "x": 1520,
+   "y": 2680,
+   "w": 520,
+   "fill": "blue",
+   "page": "ficha",
+   "text": "Exclusão (CAT-DL-19, opção B, homologada em 12/12/2026): inativação como regra, exclusão definitiva controlada.\n(a) Cadastro sem vínculos: exclusão definitiva com confirmação e motivo obrigatório; o botão só libera com o motivo.\n(b) Cadastro com vínculos: não exclui pela operação normal e oferece Inativar.\nNão descrevemos o que acontece com os históricos. Verificação de vínculos, cascata, auditoria, privacidade e retenção ficam com o planejamento técnico (ARCH).\n[Existe] exclusão sem motivo e log de DELETE; [Proposta] os dois estados e o motivo."
+  },
+  "t-cad": {
+   "x": 0,
+   "y": -300,
+   "text": "Cadastro do Alpinista",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "cadastro"
+  },
+  "m-cad": {
+   "x": 1520,
+   "y": 0,
+   "w": 440,
+   "fill": "yellow",
+   "page": "cadastro",
+   "text": "Mapa de capacidade · Cadastro\n\n[Existe] criar e editar em janela: nome, e-mail e telefone obrigatórios; CPF opcional com validação de duplicado; nascimento; endereço; pai e mãe com telefone; restrição de saúde; medicação; grupo (texto livre); como conheceu; neurodivergência; sacramentos (Sim, Não, Não informado); situação só na edição. Registro no log.\n[Backend] Violeiro e Canta são aceitos pelo contrato completo, mas não estão no formulário; foto tem envio próprio.\n[Proposta] cadastro como página com índice das seções; Sim/Não em controle segmentado; cuidado numa seção protegida; erro embaixo de cada campo.\n\nNovo Alpinista usa a mesma tela, sem Situação (começa como Pendente). O grupo segue texto livre até a migração dos grupos pós-Encontro.\n\n15/12/2026: Cuidado e saúde passa a ficar escondido também no Editar cadastro, com \"Mostrar para editar\" (pede o motivo), e o CPF mostrado para edição traz o aviso de auditoria. Mesma linguagem do perfil."
+  },
+  "t-estados": {
+   "x": 0,
+   "y": -300,
+   "text": "Painéis, gavetas e estados",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "estados"
+  },
+  "m-estados": {
+   "x": 3040,
+   "y": 0,
+   "w": 460,
+   "fill": "yellow",
+   "page": "estados",
+   "text": "Mapa de capacidade · Painéis e estados\n\nGaveta de música: [Backend] PATCH /alpinistas/{id}/musica/ (Fichas, Diretoria, Suporte e MME), com log; [Proposta] a gaveta.\nGaveta de foto: [Backend] enviar e remover foto (Fichas, Diretoria, Suporte e Comunicação), limite de 5 MiB, foto protegida; [Proposta] a gaveta e o \"Tirar foto\" (a captura pela câmera já existe no Pré-Encontro).\nMais ações: [Existe] Editar e Excluir; [Proposta] os atalhos Trocar foto, Editar música e Inativar cadastro, e o nome \"Excluir definitivamente\" (CAT-DL-19 B).\nCuidado aberto: [Existe] os dados; [Proposta] esconder, pedir o motivo (prancha ao lado), Mostrar/Esconder e o registro de quem abriu, quando e por quê (ROD-DL-16).\nPreenchimento (ROD-DL-18.3): [Proposta]. Só a lista objetiva dos campos vazios, sem barra, sem \"9 de 12\" e sem percentual. Aparece no topo da coluna direita da ficha só quando falta algo. Quais campos entram fica para definir.\nEstados da lista: [Existe] carregando, vazio e erro, com textos simples; [Proposta] o esqueleto, o \"Ver todas as situações\" e o \"Tentar de novo\". O erro diz que os filtros escolhidos continuam aplicados (não há filtros salvos, CAT-DL-17 B).\nFiltros no celular: [Backend] os mesmos filtros e ordens da lista."
+  },
+  "n-cad-novo": {
+   "x": 1520,
+   "y": 2600,
+   "w": 420,
+   "fill": "blue",
+   "page": "cadastro",
+   "text": "Cadastro repetido (ROD-DL-18.2): o nome e o link \"Abrir o cadastro de …\" só aparecem para quem tem autorização. Os demais recebem mensagem genérica, sem dizer de quem é o e-mail ou o CPF (evita descobrir cadastros por tentativa). Os dois estados estão na prancha \"Cadastro repetido\" abaixo. Esta tela mostra o estado com autorização; o Editar cadastro acima mostra o CPF no estado genérico. [Existe] a recusa de e-mail e CPF repetidos; [Proposta] o nome, o link e as duas mensagens."
+  },
+  "t-pastas": {
+   "x": 0,
+   "y": -300,
+   "text": "Pastas em Alpinistas",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "pastas"
+  },
+  "n-pastas": {
+   "x": 1520,
+   "y": 0,
+   "w": 400,
+   "fill": "blue",
+   "page": "pastas",
+   "text": "Tudo nesta prancha segue a AUTHORIZATION_MATRIX e a AlpinistaQueryPolicy de hoje.\n\nRetificação ROD-DL-01 (12/12/2026): cada coordenador tem conta individual; a pasta é o ambiente de trabalho compartilhado. Substitui o \"acesso único por pasta\" registrado antes.\nROD-DL-03.1: a Diretoria consulta com o perfil que já tem e não herda permissões de outra pasta. Só o Suporte age como outra pasta (ROD-DL-02)."
+  },
+  "n-painel": {
+   "x": 3040,
+   "y": 2540,
+   "w": 460,
+   "fill": "yellow",
+   "page": "lista",
+   "text": "Consulta rápida lateral (ROD-DL-15 e CAT-DL-17 B)\n\nClicar no nome abre o painel ao lado da lista, com a linha marcada. \"Abrir ficha\" continua levando à página completa.\nPerfil completo (Fichas, Diretoria, Suporte): contato, situação, música e os 3 últimos itens do caminho. Sem CPF, endereço, filiação e cuidado e saúde.\nPerfil resumido (ex.: MME): WhatsApp, música e o histórico da própria pasta.\n\"Agora\" fica só na ficha.\n[Proposta] o painel inteiro; os dados já vêm dos contratos completo e resumido.\n\nCelular (15/12/2026): folha que sobe de baixo, sobre a lista. Ver a seção \"Celular — Lista e consulta rápida\" abaixo."
+  },
+  "n-retif": {
+   "x": 2510,
+   "y": 0,
+   "w": 420,
+   "fill": "orange",
+   "page": "lista",
+   "text": "Retificações em vigor (homologação de 12/12/2026)\n\nROD-DL-01: contas individuais. O cabeçalho mostra pessoa + pasta (Mariana Lopes · Pasta Fichas; Tiago Rocha · Pasta MME), como no Início.\nROD-DL-20: tudo marcado [Proposta] nas notas é desenho-alvo. Estar no canvas não autoriza implementação; no SIA real não haverá indicador fictício nem botão sem função.\nROD-DL-22: nenhuma tela desta aba tem \"Precisa de você\", tarefas ou pendências (conferido)."
+  },
+  "t-cel-lista": {
+   "x": 0,
+   "y": 4940,
+   "text": "Celular — Lista e consulta rápida",
+   "kind": "title1",
+   "maxW": 1912,
+   "page": "lista"
+  },
+  "t-cel-ficha": {
+   "x": 0,
+   "y": 4660,
+   "text": "Celular — Perfil resumido",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "ficha"
+  },
+  "t-cel-cad": {
+   "x": 0,
+   "y": 4880,
+   "text": "Celular — Cadastro",
+   "kind": "title1",
+   "maxW": 2342,
+   "page": "cadastro"
+  },
+  "t-cel-est": {
+   "x": 0,
+   "y": 2720,
+   "text": "Celular — Ações, acesso protegido e estados",
+   "kind": "title1",
+   "maxW": 3202,
+   "page": "estados"
+  },
+  "n-form": {
+   "x": 1520,
+   "y": 3760,
+   "w": 440,
+   "fill": "yellow",
+   "page": "lista",
+   "text": "Formação no desktop (15/12/2026)\n\nLista com o filtro \"Já palestrou\" e a consulta rápida com o histórico de palestras realizadas. O perfil completo da Formação está na página Ficha.\n[Backend] filtro palestrou e histórico formativo (palestras realizadas); [Proposta] a consulta rápida."
+  },
+  "n-form-ficha": {
+   "x": 1520,
+   "y": 3800,
+   "w": 440,
+   "fill": "yellow",
+   "page": "ficha",
+   "text": "Perfil resumido da Formação (15/12/2026)\n\nIgual ao do MME, com o histórico de palestras no lugar do histórico de violeiro: tema, Encontro, data e \"Ministrou\". Planejada, convite e cancelada não entram.\n[Backend] histórico formativo; [Proposta] a apresentação."
+  },
+  "n-cel-est": {
+   "x": 3280,
+   "y": 2980,
+   "w": 440,
+   "fill": "yellow",
+   "page": "estados",
+   "text": "Celular (15/12/2026)\n\nPadrão comum: menus, gavetas e diálogos do desktop viram folha que sobe de baixo, com alça, título, botão de fechar e botões em largura total.\nAcesso protegido: CPF com auditoria; cuidado escondido, motivo em folha, aberto com o registro, e o estado sem autorização.\nEstados da lista: carregando, sem resultado e erro, iguais ao desktop.\nMesmo mapa de capacidade das pranchas do desktop."
+  },
+  "n-cel-cad": {
+   "x": 2420,
+   "y": 5140,
+   "w": 440,
+   "fill": "yellow",
+   "page": "cadastro",
+   "text": "Cadastro no celular (15/12/2026)\n\nA barra de seções no topo faz o papel do índice lateral, com \"Seção N de 7\" e \"Próxima: …\" no fim de cada seção. A barra de salvar fica fixa acima da navegação.\nValidação: resumo no topo com atalho para cada campo e erro embaixo do campo, como no desktop.\nCampos protegidos também na edição: CPF mascarado com \"Mostrar para editar\" e Cuidado e saúde escondido, com motivo. O desktop do Editar cadastro recebeu a mesma linguagem."
+  }
+ },
+ "designSystems": []
+}

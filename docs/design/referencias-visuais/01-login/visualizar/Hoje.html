@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login atual do SIA</title>
+<!-- support.js (runtime do Claude Design) não incluído: ver README -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0071BC}a:hover{color:#005a96}
+</style>
+</helmet>
+<div style="width: 560px; height: 700px; box-sizing: border-box; background: #F3F5F8; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 16px">
+  <div style="width: 448px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 20px 25px rgba(0,0,0,0.12); overflow: hidden">
+    <div style="background: #0071BC; padding: 32px; display: flex; flex-direction: column; align-items: center; text-align: center">
+      <div style="width: 96px; height: 96px; background: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+        <span style="color: #ED1C24; font-weight: 700; font-size: 24px">SIA</span>
+      </div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #FFFFFF">Movimento Escalada de Brasília</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #DBEAFE">Sistema Integrado do Alpinista</p>
+    </div>
+    <form style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="u-hoje" style="font-size: 14px; font-weight: 500; color: #374151">Usuário</label>
+        <input id="u-hoje" type="text" placeholder="Digite seu usuário" style="height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 15px">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="s-hoje" style="font-size: 14px; font-weight: 500; color: #374151">Senha</label>
+        <input id="s-hoje" type="password" placeholder="••••••••" style="height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 15px">
+      </div>
+      <button type="submit" style="height: 48px; border: 0; border-radius: 8px; background: #ED1C24; color: #FFFFFF; font-weight: 700; font-size: 15px">Entrar no Sistema</button>
+    </form>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

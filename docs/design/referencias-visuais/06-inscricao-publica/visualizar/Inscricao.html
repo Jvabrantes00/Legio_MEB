@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de inscrição — Escalada</title>
+<!-- support.js (runtime do Claude Design) não incluído: ver README -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9}a:hover{color:#0047B3}
+.seg{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;color:#4A5B6E;cursor:pointer}
+.seg input:checked + label{background:#FFFFFF;color:#001C38;box-shadow:0 1px 3px rgba(0,28,56,0.16)}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1380px; box-sizing: border-box; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column">
+
+<header style="background: #001C38; color: #FFFFFF; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<img src="../../00-fundamentos/simbolo/simbolo-oficial-cores.svg" alt="Movimento Escalada" style="width: 64px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9FB3C8">Ficha de inscrição</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; line-height: 32px">Escalada 2027.1</h1><span style="font-size: 14px; color: #C9D6E6">12 a 14 de março</span></div>
+</header>
+
+<main style="margin: -32px 16px 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px">
+
+<div style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 28, 56, 0.08)">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><strong>Etapa 4 de 5</strong><span style="color: #4A5B6E">Cuidado e acolhimento</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px" aria-hidden="true"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span></div>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; line-height: 26px">Informações importantes para cuidado e acolhimento</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A5B6E">Isso ajuda a equipe a cuidar bem de você. Nenhuma resposta aqui impede sua participação.</p>
+</div>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; margin-bottom: 10px">Você tem alguma alergia?</legend>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="al-n" name="alergia"><label for="al-n">Não</label>
+<input type="radio" id="al-s" name="alergia" checked><label for="al-s">Sim</label>
+</div>
+<label for="al-q" style="font-size: 13px; font-weight: 600; margin-top: 4px">Quais?</label>
+<textarea id="al-q" rows="2" style="box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid #DCE4EC; font: 400 15px Inter, sans-serif; color: #001C38; resize: vertical">Dipirona e camarão</textarea>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; margin-bottom: 10px">Tem intolerância ou restrição alimentar?</legend>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="in-n" name="intol" checked><label for="in-n">Não</label>
+<input type="radio" id="in-s" name="intol"><label for="in-s">Sim</label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; line-height: 21px; margin-bottom: 10px">Vai usar algum medicamento durante o Pré-Encontro ou o Encontro?</legend>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="md-n" name="med" checked><label for="md-n">Não</label>
+<input type="radio" id="md-s" name="med"><label for="md-s">Sim</label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; line-height: 21px; margin-bottom: 6px">Existe alguma neurodivergência, condição ou necessidade de apoio que a equipe deva conhecer?</legend>
+<p style="margin: 0 0 4px; font-size: 13px; line-height: 19px; color: #4A5B6E">Não é preciso ter diagnóstico.</p>
+<div class="seg" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EAF1F7">
+<input type="radio" id="nd-n" name="neuro"><label for="nd-n">Não</label>
+<input type="radio" id="nd-s" name="neuro"><label for="nd-s">Sim</label>
+<input type="radio" id="nd-p" name="neuro" checked><label for="nd-p" style="text-align: center; line-height: 16px">Prefiro não informar</label>
+</div>
+</fieldset>
+
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F6FAFD; border: 1px solid #DCE4EC">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5B6E" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<p style="margin: 0; font-size: 13px; line-height: 19px; color: #4A5B6E">Só a equipe responsável pelo cuidado vê estas respostas.</p>
+</div>
+</section>
+
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; min-height: 52px; border-radius: 14px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 15px Inter, sans-serif">Voltar</button>
+<button type="button" style="flex: 2; min-height: 52px; border-radius: 14px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 15px Inter, sans-serif">Continuar para revisão</button>
+</div>
+
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 18px; color: #4A5B6E">Movimento Escalada de Brasília</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

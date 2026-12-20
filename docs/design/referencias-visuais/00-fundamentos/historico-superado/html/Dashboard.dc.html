@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SIA — Início da pasta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#005EE9;text-decoration:none}a:hover{color:#0047B3;text-decoration:underline}
+.nav a{color:#C9D6E6;text-decoration:none}.nav a:hover{color:#FFFFFF;text-decoration:none;background:rgba(255,255,255,0.06)}
+</style>
+</helmet>
+<div style="min-height: 1040px; background: #F6FAFD; font-family: Inter, system-ui, sans-serif; color: #001C38; display: flex; flex-direction: column">
+
+<div style="background: #001C38; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 32px; font-size: 13px"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #5B9BFF"></span>Encontro ativo: <strong>Escalada 2027.1</strong> · faltam 94 dias</span><a href="#" style="color: #FFFFFF; font-weight: 600">Trocar Encontro</a></div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE4EC; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 10px 32px">
+<a href="Dashboard.dc.html" style="display: flex; align-items: center; gap: 10px; color: #001C38; text-decoration: none"><img src="/_blob/34f2f0ae600c784449e797b4e9117602" alt="" style="width: 34px; height: 34px"><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800">SIA</strong></a>
+<nav aria-label="Navegação principal" style="flex: 1; display: flex; flex-wrap: wrap; gap: 4px"><a href="Dashboard.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #EAF1F7; color: #001C38; font-weight: 700; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="none" stroke="#001C38"/><path d="M10 20.5v-5a2 2 0 0 1 4 0v5" fill="#005EE9" stroke="#005EE9"/></svg>Início</a><a href="Alpinistas.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 600; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5" fill="none" stroke="#4A5B6E"/><path d="M5 20c.9-3.7 3.6-5.8 7-5.8s6.1 2.1 7 5.8" fill="none" stroke="#4A5B6E"/></svg>Alpinistas</a><a href="Workspace.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 600; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20 9.5 8.5l3.6 5.6 2.4-3.6L21.5 20z" fill="none" stroke="#4A5B6E"/><path d="M15.5 10.5V3.5" fill="none" stroke="#4A5B6E"/><path d="M15.5 3.5h4l-1.2 1.6 1.2 1.6h-4z" fill="none" stroke="#4A5B6E"/></svg>Encontros</a><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #4A5B6E; font-weight: 600; font-size: 14px; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#4A5B6E"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4" fill="none" stroke="#4A5B6E"/><circle cx="15.5" cy="15" r="1.8" fill="none" stroke="#4A5B6E"/></svg>Calendário</a></nav>
+<div style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Buscar" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #4A5B6E; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button><button type="button" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #DCE4EC; background: #FFFFFF; color: #001C38; font: 600 13px Inter, sans-serif">Pasta: {{pastaNome}} ▾</button><span style="width: 36px; height: 36px; border-radius: 99px; background: #EAF1F7; color: #001C38; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">VP</span></div>
+</header>
+
+<main style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4A5B6E">Quinta-feira, 10 de dezembro</span>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Bom dia, Vinicius</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #005EE9; color: #FFFFFF; font: 600 14px Inter, sans-serif">{{acaoPrincipal}}</button>
+</div>
+</header>
+
+<section aria-label="Encontro em andamento" style="background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #EAF1F7; color: #005EE9; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20 9.5 8.5l3.6 5.6 2.4-3.6L21.5 20z" fill="none" stroke="#001C38"/><path d="M15.5 10.5V3.5" fill="none" stroke="#001C38"/><path d="M15.5 3.5h4l-1.2 1.6 1.2 1.6h-4z" fill="#005EE9" stroke="#005EE9"/></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px">Escalada 2027.1</strong><span style="font-size: 14px; color: #4A5B6E">14 a 16 de março · Chácara Recanto da Paz</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; background: #EAF1F7; color: #0047B3; font-size: 12px; font-weight: 700">Em preparação</span>
+</div>
+<a href="Workspace.dc.html" style="font-weight: 600; font-size: 14px">Abrir Encontro completo →</a>
+</div>
+<ol aria-label="Etapas do Encontro" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="font-size: 13px; font-weight: 600">Inscrições</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #005EE9"></span><span style="font-size: 13px; font-weight: 600">Convites</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: linear-gradient(90deg, #005EE9 40%, #DCE4EC 40%)"></span><span style="font-size: 13px; font-weight: 600">Equipes</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="font-size: 13px; color: #4A5B6E">Pré-Encontro</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 99px; background: #DCE4EC"></span><span style="font-size: 13px; color: #4A5B6E">Encontro</span></li>
+</ol>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{metricas}}" as="m" hint-placeholder-count="4">
+<div style="border: 1px solid #DCE4EC; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5B6E">{{m.rotulo}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{m.valor}}</span><span style="font-size: 12px; color: #4A5B6E">{{m.nota}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<section style="flex: 3 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">Pendências da pasta {{pastaNome}}</h2><span style="font-size: 13px; color: #4A5B6E">{{qtdPendencias}} itens</span></div>
+<sc-for list="{{pendencias}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #F6FAFD; border: 1px solid #DCE4EC">
+<span style="flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 99px; background: {{p.cor}}"></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">{{p.titulo}}</strong><span style="font-size: 13px; line-height: 19px; color: #4A5B6E">{{p.detalhe}}</span></div>
+<a href="#" style="flex: none; font-size: 14px; font-weight: 600; padding-top: 2px">{{p.acao}}</a>
+</div>
+</sc-for>
+</section>
+
+<section style="flex: 2 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE4EC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">Próximos compromissos</h2><a href="#" style="font-size: 13px; font-weight: 600">Calendário</a></div>
+<sc-for list="{{agenda}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="flex: none; width: 52px; padding: 6px 0; border-radius: 12px; background: #EAF1F7; display: flex; flex-direction: column; align-items: center"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #005EE9">{{a.mes}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">{{a.dia}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{a.titulo}}</strong><span style="font-size: 13px; color: #4A5B6E">{{a.detalhe}}</span></div>
+</div>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 12px; color: #4A5B6E">* Data ainda sujeita a confirmação.</p>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pasta":{"editor":"enum","options":["Fichas","Formação","Comunicação"],"default":"Fichas"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pasta = this.props.pasta ?? 'Fichas';
+    const azul = '#005EE9', ambar = '#A85600', verm = '#FD1E2E';
+    const porPasta = {
+      'Fichas': {
+        acao: 'Nova inscrição manual',
+        metricas: [
+          { rotulo: 'Inscrições', valor: '128', nota: 'recebidas pela ficha pública' },
+          { rotulo: 'Pendentes', valor: '22', nota: 'aguardando decisão' },
+          { rotulo: 'Confirmados', valor: '96', nota: 'de 140 vagas' },
+          { rotulo: 'Convites ativos', valor: '8', nota: 'rodada de reposição' }
+        ],
+        pendencias: [
+          { cor: ambar, titulo: '22 inscrições aguardando decisão', detalhe: 'Inscrições recebidas desde segunda. Decida antes da próxima rodada de convites.', acao: 'Revisar' },
+          { cor: verm, titulo: '8 convites expiram em 2 dias', detalhe: 'Vagas de reposição. Sem resposta, a vaga volta para a fila.', acao: 'Ver convites' },
+          { cor: azul, titulo: '3 fichas sem contato do responsável', detalhe: 'Menores de idade com WhatsApp do responsável em branco.', acao: 'Completar' }
+        ]
+      },
+      'Formação': {
+        acao: 'Nova sessão de formação',
+        metricas: [
+          { rotulo: 'Palestras', valor: '9', nota: 'previstas no Encontro' },
+          { rotulo: 'Com palestrante', valor: '6', nota: 'definidos' },
+          { rotulo: 'Sem palestrante', valor: '3', nota: 'precisam de nome' },
+          { rotulo: 'Ensaios', valor: '2', nota: 'agendados' }
+        ],
+        pendencias: [
+          { cor: ambar, titulo: '3 palestras sem palestrante', detalhe: 'Sábado de manhã concentra as lacunas.', acao: 'Definir' },
+          { cor: azul, titulo: 'Ensaio geral na 2ª Preparatória', detalhe: 'Confirme o roteiro antes de 1º de março.', acao: 'Abrir roteiro' }
+        ]
+      },
+      'Comunicação': {
+        acao: 'Enviar foto',
+        metricas: [
+          { rotulo: 'Fotos de perfil', valor: '71', nota: 'de 96 confirmados' },
+          { rotulo: 'Sem foto', valor: '25', nota: 'antes dos crachás' },
+          { rotulo: 'Galeria', valor: '0', nota: 'abre no Encontro' },
+          { rotulo: 'Calendário', valor: 'v3', nota: 'última versão publicada' }
+        ],
+        pendencias: [
+          { cor: ambar, titulo: '25 confirmados sem foto de perfil', detalhe: 'Os crachás dependem das fotos.', acao: 'Ver lista' },
+          { cor: azul, titulo: 'Divulgar calendário do semestre', detalhe: 'O PDF público está pronto para publicação.', acao: 'Publicar' }
+        ]
+      }
+    };
+    const d = porPasta[pasta] || porPasta['Fichas'];
+    return {
+      pastaNome: pasta,
+      acaoPrincipal: d.acao,
+      metricas: d.metricas,
+      pendencias: d.pendencias,
+      qtdPendencias: String(d.pendencias.length),
+      agenda: [
+        { mes: 'fev', dia: '22', titulo: '1ª Preparatória', detalhe: 'Escalada 2027.1 · 19h30' },
+        { mes: 'mar', dia: '1', titulo: '2ª Preparatória', detalhe: 'Missa de Entrega · 19h' },
+        { mes: 'mar', dia: '8', titulo: 'Pré-Escalada*', detalhe: 'Check-in e entrega de fichas' },
+        { mes: 'mar', dia: '14', titulo: 'Escalada 2027.1', detalhe: 'Sexta-feira a Domingo' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
