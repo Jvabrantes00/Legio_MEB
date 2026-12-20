@@ -9,6 +9,7 @@ const src = resolve(ui, "../..");
 const proibido = /(?:#[\da-f]{3,8}\b|\brgba?\s*\(|\bescalada\b|\b(?!(?:border-(?:[trblxy](?:-\d+(?:\.\d+)?)?|dashed)|ring-inset)(?![\w./-]))(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-(?!sia-|offset-|\d+\b|(?:xs|sm|base|lg|xl|[2-9]xl|left|right|center|justify)\b)[\w\[\]#.-]+|\b(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-sia-[\w-]+\/[^\s"'`}]+)/i;
 const login = resolve(src, "app/login/page.tsx");
 const calendario = [resolve(src, "app/(painel)/calendario/page.tsx"), resolve(src, "components/InstitutionalCalendarHeader.tsx"), resolve(src, "components/InstitutionalCalendarViews.tsx")];
+const importsUiPermitidos = [resolve(src, "components/CalendarEncounterEditor.tsx")];
 
 function arquivos(pasta: string, profundidade = 0, encontrados: string[] = []): string[] {
   if (profundidade > 30 || encontrados.length > 10000) throw new Error("Limite da inspeção excedido");
@@ -37,7 +38,7 @@ describe("limites dos componentes base", () => {
   });
   it("não é importado fora de ui e shell", () => {
     const shell = resolve(ui, "../shell");
-    for (const arquivo of arquivos(src).filter((nome) => nome !== login && !calendario.includes(nome) && !nome.startsWith(`${ui}/`) && !nome.startsWith(`${shell}/`) && [".ts", ".tsx", ".js", ".jsx"].includes(extname(nome)))) {
+    for (const arquivo of arquivos(src).filter((nome) => nome !== login && !calendario.includes(nome) && !importsUiPermitidos.includes(nome) && !nome.startsWith(`${ui}/`) && !nome.startsWith(`${shell}/`) && [".ts", ".tsx", ".js", ".jsx"].includes(extname(nome)))) {
       const texto = readFileSync(arquivo, "utf8");
       const imports = texto.matchAll(/(?:from\s*|import\s*\(|import\s*)["']([^"']+)["']/g);
       for (const item of imports) {

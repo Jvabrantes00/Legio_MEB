@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -57,6 +57,64 @@ function renderEditor(overrides: { onChanged?: () => Promise<void> | void; onCan
 
 beforeEach(() => {
   siaFetchMock.mockResolvedValue(json({ avisos_conflito: [] }));
+});
+
+describe("confirmação do cancelamento do Encontro", () => {
+  it("abre e fecha por Voltar, Fechar ou Escape sem requisição", async () => {
+    const user = userEvent.setup();
+    renderEditor();
+    for (const fechar of ["Voltar", "Fechar", "Escape"]) {
+      await user.click(screen.getByRole("button", { name: "Cancelar Encontro" }));
+      const dialog = screen.getByRole("dialog", { name: "Cancelar este Encontro?" });
+      expect(dialog.textContent).toContain("“Escalada 2034” passará a constar como cancelado. Não é possível desfazer pelo sistema.");
+      expect(siaFetchMock).not.toHaveBeenCalled();
+      if (fechar === "Escape") await user.keyboard("{Escape}");
+      else await user.click(within(dialog).getByRole("button", { name: fechar }));
+      expect(screen.queryByRole("dialog")).toBeNull();
+    }
+    expect(siaFetchMock).not.toHaveBeenCalled();
+  });
+
+  it("envia um único POST mesmo com duplo clique e fecha após sucesso", async () => {
+    let resolveRequest!: (response: Response) => void;
+    siaFetchMock.mockReturnValue(new Promise<Response>((resolve) => { resolveRequest = resolve; }));
+    const onChanged = vi.fn();
+    renderEditor({ onChanged });
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar Encontro" }));
+    const confirmar = screen.getByRole("button", { name: "Sim, cancelar o Encontro" });
+    fireEvent.click(confirmar);
+    fireEvent.click(confirmar);
+    expect(siaFetchMock).toHaveBeenCalledTimes(1);
+    expect(siaFetchMock).toHaveBeenCalledWith("/calendario-institucional/encontros/7/cancelar/", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    });
+    expect((confirmar as HTMLButtonElement).disabled).toBe(true);
+    resolveRequest(json({ avisos_conflito: [] }));
+    await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("mantém erro no diálogo, permite nova tentativa e limpa ao voltar", async () => {
+    siaFetchMock.mockResolvedValueOnce(json({ detail: "Falha controlada" }, 400));
+    const user = userEvent.setup();
+    renderEditor();
+    await user.click(screen.getByRole("button", { name: "Cancelar Encontro" }));
+    await user.click(screen.getByRole("button", { name: "Sim, cancelar o Encontro" }));
+    const dialog = screen.getByRole("dialog");
+    expect((await within(dialog).findByRole("alert")).textContent).toContain("Falha controlada");
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect((within(dialog).getByRole("button", { name: "Sim, cancelar o Encontro" }) as HTMLButtonElement).disabled).toBe(false);
+    await user.click(within(dialog).getByRole("button", { name: "Voltar" }));
+    await user.click(screen.getByRole("button", { name: "Cancelar Encontro" }));
+    expect(within(screen.getByRole("dialog")).queryByRole("alert")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Sim, cancelar o Encontro" }));
+    await waitFor(() => expect(siaFetchMock).toHaveBeenCalledTimes(2));
+  });
+
+  it.each(["cancelado", "finalizado"] as const)("não oferece cancelamento quando %s", (status) => {
+    render(<CalendarEncounterEditor encounter={{ ...encounter, status }} agenda={agenda} onChanged={vi.fn()} onCancel={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "Cancelar Encontro" })).toBeNull();
+  });
 });
 
 afterEach(() => {

@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-20 (confirmação do cancelamento)
+
+L3b1 publicado em `47ccaab`; CONF-01 pede confirmação antes de cancelar um Encontro; L3b2 em diante não autorizados.
+
 ## Atualização de 2026-12-20 (identidade visual: L3b1)
 
 L3a publicado em `014a525`; L3b1 redesenha mês e ano do Calendário; L3b2 em diante não autorizados.

@@ -9,6 +9,7 @@ import {
   type EncounterAgendaItem,
 } from "../lib/institutional-calendar";
 import { siaFetch } from "../lib/sia-api";
+import { ConfirmarAcaoDialog } from "./ui/ConfirmarAcaoDialog";
 
 interface CalendarEncounterEditorProps {
   encounter: CalendarEncounterItem;
@@ -88,6 +89,9 @@ export function CalendarEncounterEditor({ encounter, agenda, onChanged, onCancel
   const [error, setError] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<number>(0);
   const [saved, setSaved] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const cancelBusyRef = useRef(false);
   const savingRef = useRef(false);
   const nextMeetingKey = useRef(1);
   const dirty = serializedDraft(draft) !== serializedDraft(persistedDraft);
@@ -151,6 +155,34 @@ export function CalendarEncounterEditor({ encounter, agenda, onChanged, onCancel
     } catch (caught: unknown) {
       setError(errorMessage(caught, "Não foi possível alterar o calendário."));
     } finally {
+      setLifecycleBusy(null);
+    }
+  };
+
+  const confirmCancellation = async () => {
+    if (cancelBusyRef.current) return;
+    cancelBusyRef.current = true;
+    setLifecycleBusy("cancel");
+    setCancelError(null);
+    setError(null);
+    let cancelled = false;
+    try {
+      const response = await siaFetch(`${base}/cancelar/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      if (!response.ok) throw new Error(await readApiError(response, "Não foi possível alterar o calendário."));
+      setWarnings(await readWarnings(response));
+      cancelled = true;
+      setConfirmCancel(false);
+      await onChanged();
+    } catch (caught: unknown) {
+      const message = errorMessage(caught, "Não foi possível alterar o calendário.");
+      if (cancelled) setError(message);
+      else setCancelError(message);
+    } finally {
+      cancelBusyRef.current = false;
       setLifecycleBusy(null);
     }
   };
@@ -242,8 +274,9 @@ export function CalendarEncounterEditor({ encounter, agenda, onChanged, onCancel
       <section className="flex flex-wrap gap-2 border-t border-slate-200 pt-4" aria-label="Lifecycle do Encontro">
         {encounter.status === "em_agendamento" ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("officialize", `${base}/oficializar/`)} className="rounded-lg bg-blue-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">Oficializar agenda</button> : null}
         {(encounter.status === "agendado" || encounter.status === "em_preparacao") ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("postpone", `${base}/adiar/`)} className="rounded-lg border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-800 disabled:opacity-40">Adiar</button> : null}
-        {!['finalizado', 'cancelado'].includes(encounter.status) ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("cancel", `${base}/cancelar/`)} className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 disabled:opacity-40">Cancelar Encontro</button> : null}
+        {!['finalizado', 'cancelado'].includes(encounter.status) ? <button type="button" disabled={busy || dirty} onClick={() => setConfirmCancel(true)} className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 disabled:opacity-40">Cancelar Encontro</button> : null}
       </section>
+      <ConfirmarAcaoDialog aberto={confirmCancel} titulo="Cancelar este Encontro?" consequencias={<>{`“${encounter.titulo}” passará a constar como cancelado. Não é possível desfazer pelo sistema.`}{cancelError ? <p role="alert">{cancelError}</p> : null}</>} rotuloConfirmar="Sim, cancelar o Encontro" aoConfirmar={() => void confirmCancellation()} aoVoltar={() => { setConfirmCancel(false); setCancelError(null); }} ocupado={lifecycleBusy === "cancel"} />
     </form>
   );
 }

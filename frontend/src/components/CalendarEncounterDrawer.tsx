@@ -87,6 +87,7 @@ export function CalendarEncounterDrawer({ encounter, canManage, onClose, onChang
     const previous = document.activeElement as HTMLElement | null;
     const focusTimer = window.setTimeout(() => closeButton.current?.focus(), 0);
     const keydown = (event: KeyboardEvent) => {
+      if ((event.key === "Escape" || event.key === "Tab") && dialog.current?.querySelector('[role="dialog"]')) return;
       if (event.key === "Escape") onClose();
       keepFocusInsideDialog(event, dialog.current);
     };
