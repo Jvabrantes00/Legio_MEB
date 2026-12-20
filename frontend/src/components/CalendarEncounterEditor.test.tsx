@@ -60,6 +60,11 @@ beforeEach(() => {
 });
 
 describe("confirmação do cancelamento do Encontro", () => {
+  it("mantém a ação de cancelamento acessível", () => {
+    renderEditor();
+    expect(screen.getByRole("button", { name: "Cancelar Encontro" })).toBeTruthy();
+  });
+
   it("abre e fecha por Voltar, Fechar ou Escape sem requisição", async () => {
     const user = userEvent.setup();
     renderEditor();

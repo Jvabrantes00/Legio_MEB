@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-20 (identidade visual: L3b3)
+
+L3b2 publicado em `60f0f47`; L3b3 redesenha o novo compromisso e o editor da agenda. L3c em diante não autorizados.
+
 ## Atualização de 2026-12-20 (identidade visual: L3b2)
 
 L3b1 publicado em `47ccaab` e CONF-01 em `86e589c`; L3b2 redesenha o painel do Encontro e a exportação. L3b3 em diante não autorizados.

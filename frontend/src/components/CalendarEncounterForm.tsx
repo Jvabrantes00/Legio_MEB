@@ -21,7 +21,7 @@ interface CalendarEncounterFormProps {
   onCreated: (warnings: number) => void;
 }
 
-const fieldClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+const fieldClass = "min-h-11 w-full min-w-0 rounded-xl border border-sia-linha bg-sia-branco px-3 py-2 text-sm text-sia-tinta transition focus:border-sia-acao focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao";
 
 export function CalendarEncounterForm({ open, initialDate = "", onClose, onCreated }: CalendarEncounterFormProps) {
   const [values, setValues] = useState<EncounterAgendaFormValues>(() => emptyEncounterAgendaForm(initialDate));
@@ -111,87 +111,88 @@ export function CalendarEncounterForm({ open, initialDate = "", onClose, onCreat
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-stretch justify-end bg-slate-950/45" role="presentation" onMouseDown={(event) => {
+    <div className="fixed inset-0 z-[70] flex items-stretch justify-end" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget && !saving) onClose();
     }}>
-      <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="new-calendar-encounter" tabIndex={-1} className="h-full w-full max-w-2xl overflow-y-auto bg-white shadow-2xl">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-sia-tinta opacity-40" />
+      <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="new-calendar-encounter" tabIndex={-1} className="relative h-full w-full overflow-y-auto bg-sia-branco shadow-flutuante sm:max-w-2xl">
         <form onSubmit={submit} className="min-h-full">
-          <header className="sticky top-0 z-10 flex items-start justify-between border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur">
+          <header className="sticky top-0 z-10 flex items-start justify-between border-b border-sia-linha bg-sia-branco px-5 py-4 backdrop-blur">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Novo compromisso</p>
-              <h2 id="new-calendar-encounter" className="mt-1 text-2xl font-bold text-slate-950">Encontro com Agenda completa</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sia-acao">Novo compromisso</p>
+              <h2 id="new-calendar-encounter" className="mt-1 text-2xl font-bold text-sia-tinta">Encontro com Agenda completa</h2>
             </div>
-            <button type="button" onClick={onClose} disabled={saving} aria-label="Fechar formulário" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"><X /></button>
+            <button type="button" onClick={onClose} disabled={saving} aria-label="Fechar formulário" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sia-texto-sec hover:bg-sia-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"><X /></button>
           </header>
 
           <div className="space-y-8 p-5 sm:p-7">
-            {formError ? <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p> : null}
+            {formError ? <p role="alert" className="rounded-lg border border-sia-vermelho bg-sia-recusado-fundo px-4 py-3 text-sm text-sia-vermelho-texto">{formError}</p> : null}
 
             <fieldset className="space-y-4">
-              <legend className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">Dados do Encontro</legend>
+              <legend className="text-base font-bold text-sia-tinta">Dados do Encontro</legend>
               <div>
-                <label htmlFor="calendar-encounter-name" className="mb-1 block text-sm font-semibold text-slate-700">Nome</label>
+                <label htmlFor="calendar-encounter-name" className="mb-1 block text-sm font-semibold text-sia-tinta">Nome</label>
                 <input ref={firstInput} id="calendar-encounter-name" required value={values.encontro} onChange={(event) => setValues({ ...values, encontro: event.target.value })} className={fieldClass} placeholder="Ex.: Escalada 2027" />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="calendar-encounter-type" className="mb-1 block text-sm font-semibold text-slate-700">Tipo</label>
+                  <label htmlFor="calendar-encounter-type" className="mb-1 block text-sm font-semibold text-sia-tinta">Tipo</label>
                   <select id="calendar-encounter-type" value={values.tipo} onChange={(event) => setValues({ ...values, tipo: event.target.value as EncounterAgendaFormValues["tipo"] })} className={fieldClass}>
                     <option>Escalada</option><option>AVC</option><option>Esppa</option><option>Acampamento</option>
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="calendar-encounter-location" className="mb-1 block text-sm font-semibold text-slate-700">Local</label>
+                  <label htmlFor="calendar-encounter-location" className="mb-1 block text-sm font-semibold text-sia-tinta">Local</label>
                   <input id="calendar-encounter-location" required value={values.local} onChange={(event) => setValues({ ...values, local: event.target.value })} className={fieldClass} />
                 </div>
               </div>
             </fieldset>
 
             <fieldset className="space-y-3">
-              <legend className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">Dias do Encontro</legend>
-              <p className="text-sm text-slate-500">Os rótulos são sugestões editáveis.</p>
+              <legend className="text-base font-bold text-sia-tinta">Dias do Encontro</legend>
+              <p className="text-sm text-sia-texto-sec">Os rótulos são sugestões editáveis.</p>
               {values.dias.map((day, index) => (
-                <div key={index} className="grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_1.2fr_auto]">
-                  <label className="text-xs font-semibold text-slate-600">Data {index + 1}<input aria-label={`Data do Encontro ${index + 1}`} required type="date" value={day.data} onChange={(event) => updateDay(index, "data", event.target.value)} className={`${fieldClass} mt-1`} /></label>
-                  <label className="text-xs font-semibold text-slate-600">Rótulo<input aria-label={`Rótulo do dia ${index + 1}`} value={day.rotulo} onChange={(event) => updateDay(index, "rotulo", event.target.value)} className={`${fieldClass} mt-1`} /></label>
-                  <button type="button" aria-label={`Remover data ${index + 1}`} disabled={values.dias.length === 1} onClick={() => setValues({ ...values, dias: values.dias.filter((_, itemIndex) => itemIndex !== index) })} className="self-end rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={18} /></button>
+                <div key={index} className="grid gap-2 rounded-xl border border-sia-linha bg-sia-suave p-3 sm:grid-cols-[1fr_1.2fr_auto]">
+                  <label className="text-xs font-semibold text-sia-texto-sec">Data {index + 1}<input aria-label={`Data do Encontro ${index + 1}`} required type="date" value={day.data} onChange={(event) => updateDay(index, "data", event.target.value)} className={`${fieldClass} mt-1`} /></label>
+                  <label className="text-xs font-semibold text-sia-texto-sec">Rótulo<input aria-label={`Rótulo do dia ${index + 1}`} value={day.rotulo} onChange={(event) => updateDay(index, "rotulo", event.target.value)} className={`${fieldClass} mt-1`} /></label>
+                  <button type="button" aria-label={`Remover data ${index + 1}`} disabled={values.dias.length === 1} onClick={() => setValues({ ...values, dias: values.dias.filter((_, itemIndex) => itemIndex !== index) })} className="self-end inline-grid h-11 w-11 place-items-center rounded-xl text-sia-vermelho-texto hover:bg-sia-recusado-fundo disabled:text-sia-desativado"><Trash2 size={18} /></button>
                 </div>
               ))}
-              <button type="button" onClick={addDay} className="inline-flex items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"><Plus size={16} />Adicionar data</button>
+              <button type="button" onClick={addDay} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-sia-linha px-3 py-2 text-sm font-semibold text-sia-acao hover:bg-sia-suave"><Plus size={16} />Adicionar data</button>
             </fieldset>
 
             <fieldset>
-              <legend className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">Pré-Encontro</legend>
-              <label className="mt-3 block text-sm font-semibold text-slate-700">Data do Pré-Encontro (opcional)<input aria-label="Data do Pré-Encontro" type="date" value={values.preEncontroData} onChange={(event) => setValues({ ...values, preEncontroData: event.target.value })} className={`${fieldClass} mt-1 max-w-xs`} /></label>
-              <p className="mt-2 text-sm text-slate-500">Item próprio da Agenda, diferente das Preparatórias e dos dias do Encontro.</p>
+              <legend className="text-base font-bold text-sia-tinta">Pré-Encontro</legend>
+              <label className="mt-3 block text-sm font-semibold text-sia-tinta">Data do Pré-Encontro (opcional)<input aria-label="Data do Pré-Encontro" type="date" value={values.preEncontroData} onChange={(event) => setValues({ ...values, preEncontroData: event.target.value })} className={`${fieldClass} mt-1 max-w-xs`} /></label>
+              <p className="mt-2 text-sm text-sia-texto-sec">Item próprio da Agenda, diferente das Preparatórias e dos dias do Encontro.</p>
             </fieldset>
 
             <fieldset className="space-y-3">
-              <legend className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">Preparatórias</legend>
-              {values.reunioes.length === 0 ? <p className="text-sm text-slate-500">Nenhuma preparatória.</p> : null}
+              <legend className="text-base font-bold text-sia-tinta">Preparatórias</legend>
+              {values.reunioes.length === 0 ? <p className="text-sm text-sia-texto-sec">Nenhuma preparatória.</p> : null}
               {values.reunioes.map((meeting, index) => (
-                <div key={index} className="rounded-xl border border-slate-200 p-3">
-                  <div className="mb-3 flex items-center justify-between"><h3 className="font-semibold text-slate-800">{index + 1}ª Preparatória</h3><button type="button" aria-label={`Remover preparatória ${index + 1}`} onClick={() => setValues({ ...values, reunioes: values.reunioes.filter((_, itemIndex) => itemIndex !== index) })} className="rounded-lg p-2 text-red-600 hover:bg-red-50"><Trash2 size={18} /></button></div>
+                <div key={index} className="rounded-xl border border-sia-linha p-3">
+                  <div className="mb-3 flex items-center justify-between"><h3 className="font-semibold text-sia-tinta">{index + 1}ª Preparatória</h3><button type="button" aria-label={`Remover preparatória ${index + 1}`} onClick={() => setValues({ ...values, reunioes: values.reunioes.filter((_, itemIndex) => itemIndex !== index) })} className="inline-grid h-11 w-11 place-items-center rounded-xl text-sia-vermelho-texto hover:bg-sia-recusado-fundo"><Trash2 size={18} /></button></div>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <label className="text-xs font-semibold text-slate-600">Data<input required aria-label={`Data da preparatória ${index + 1}`} type="date" value={meeting.data} onChange={(event) => updateMeeting(index, "data", event.target.value)} className={`${fieldClass} mt-1`} /></label>
-                    <label className="text-xs font-semibold text-slate-600">Horário<input required aria-label={`Horário da preparatória ${index + 1}`} type="time" value={meeting.horario} onChange={(event) => updateMeeting(index, "horario", event.target.value)} className={`${fieldClass} mt-1`} /></label>
-                    <label className="text-xs font-semibold text-slate-600">Local<input required aria-label={`Local da preparatória ${index + 1}`} value={meeting.local} onChange={(event) => updateMeeting(index, "local", event.target.value)} className={`${fieldClass} mt-1`} /></label>
-                    <label className="text-xs font-semibold text-slate-600">Complemento opcional<input aria-label={`Complemento da preparatória ${index + 1}`} value={meeting.complemento} onChange={(event) => updateMeeting(index, "complemento", event.target.value)} className={`${fieldClass} mt-1`} placeholder="Ex.: Missa de Entrega" /></label>
+                    <label className="text-xs font-semibold text-sia-texto-sec">Data<input required aria-label={`Data da preparatória ${index + 1}`} type="date" value={meeting.data} onChange={(event) => updateMeeting(index, "data", event.target.value)} className={`${fieldClass} mt-1`} /></label>
+                    <label className="text-xs font-semibold text-sia-texto-sec">Horário<input required aria-label={`Horário da preparatória ${index + 1}`} type="time" value={meeting.horario} onChange={(event) => updateMeeting(index, "horario", event.target.value)} className={`${fieldClass} mt-1`} /></label>
+                    <label className="text-xs font-semibold text-sia-texto-sec">Local<input required aria-label={`Local da preparatória ${index + 1}`} value={meeting.local} onChange={(event) => updateMeeting(index, "local", event.target.value)} className={`${fieldClass} mt-1`} /></label>
+                    <label className="text-xs font-semibold text-sia-texto-sec">Complemento opcional<input aria-label={`Complemento da preparatória ${index + 1}`} value={meeting.complemento} onChange={(event) => updateMeeting(index, "complemento", event.target.value)} className={`${fieldClass} mt-1`} placeholder="Ex.: Missa de Entrega" /></label>
                   </div>
                 </div>
               ))}
-              <button type="button" onClick={addMeeting} className="inline-flex items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"><Plus size={16} />Adicionar preparatória</button>
+              <button type="button" onClick={addMeeting} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-sia-linha px-3 py-2 text-sm font-semibold text-sia-acao hover:bg-sia-suave"><Plus size={16} />Adicionar preparatória</button>
             </fieldset>
 
             <fieldset>
-              <legend className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">Pós-Encontro</legend>
-              <label className="mt-3 block text-sm font-semibold text-slate-700">Avaliação opcional<input type="date" value={values.avaliacaoData} onChange={(event) => setValues({ ...values, avaliacaoData: event.target.value })} className={`${fieldClass} mt-1 max-w-xs`} /></label>
+              <legend className="text-base font-bold text-sia-tinta">Pós-Encontro</legend>
+              <label className="mt-3 block text-sm font-semibold text-sia-tinta">Avaliação opcional<input type="date" value={values.avaliacaoData} onChange={(event) => setValues({ ...values, avaliacaoData: event.target.value })} className={`${fieldClass} mt-1 max-w-xs`} /></label>
             </fieldset>
           </div>
 
-          <footer className="sticky bottom-0 flex justify-end gap-3 border-t border-slate-200 bg-white px-5 py-4">
-            <button type="button" onClick={onClose} disabled={saving} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
-            <button type="submit" disabled={saving} className="rounded-lg bg-blue-700 px-5 py-2 text-sm font-bold text-white hover:bg-blue-800 disabled:opacity-60">{saving ? "Criando..." : "Criar Encontro"}</button>
+          <footer className="sticky bottom-0 z-10 flex justify-end gap-3 border-t border-sia-linha bg-sia-branco px-5 py-4">
+            <button type="button" onClick={onClose} disabled={saving} className="min-h-11 rounded-xl border border-sia-linha px-4 py-2 text-sm font-semibold text-sia-tinta hover:bg-sia-suave">Cancelar</button>
+            <button type="submit" disabled={saving} className="min-h-11 rounded-xl bg-sia-acao px-5 py-2 text-sm font-bold text-sia-branco hover:bg-sia-acao-forte disabled:bg-sia-desativado">{saving ? "Criando..." : "Criar Encontro"}</button>
           </footer>
         </form>
       </section>

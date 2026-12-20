@@ -136,7 +136,7 @@ export function CalendarEncounterDrawer({ encounter, canManage, onClose, onChang
       if (event.target === event.currentTarget) onClose();
     }}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-sia-tinta opacity-40" />
-      <aside ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-drawer-title" tabIndex={-1} className="relative flex h-full w-full flex-col bg-sia-branco shadow-flutuante sm:max-w-3xl xl:max-w-4xl">
+      <aside ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-drawer-title" tabIndex={-1} className={`relative flex h-full w-full flex-col bg-sia-branco shadow-flutuante sm:max-w-3xl xl:max-w-4xl ${editing && canManage ? "overflow-y-auto sm:overflow-hidden" : ""}`}>
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-sia-linha p-5 sm:p-7">
           <div className="flex gap-3">
             <span className="mt-1 rounded-xl bg-sia-suave p-2 text-sia-acao"><EncounterCategoryIcon label="Categoria Encontro" /></span>
@@ -148,7 +148,7 @@ export function CalendarEncounterDrawer({ encounter, canManage, onClose, onChang
           <button ref={closeButton} type="button" onClick={onClose} aria-label="Fechar detalhes" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sia-tinta hover:bg-sia-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"><X /></button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7">
+        <div className={`p-5 sm:p-7 ${editing && canManage ? "flex-none sm:min-h-0 sm:flex-1 sm:overflow-y-auto" : "min-h-0 flex-1 overflow-y-auto"}`}>
           {loading ? <p role="status" className="text-sm text-sia-texto-sec">Carregando Agenda...</p> : null}
           {loadError ? <div role="alert" className="text-sm text-sia-vermelho-texto">{loadError} <button type="button" onClick={() => void load()} className="font-semibold underline">Tentar novamente</button></div> : null}
           {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} painel /> : null}

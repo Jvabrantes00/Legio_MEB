@@ -9,7 +9,9 @@ const src = resolve(ui, "../..");
 const proibido = /(?:#[\da-f]{3,8}\b|\brgba?\s*\(|\bescalada\b|\b(?!(?:border-(?:[trblxy](?:-\d+(?:\.\d+)?)?|dashed)|ring-inset)(?![\w./-]))(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-(?!sia-|offset-|\d+\b|(?:xs|sm|base|lg|xl|[2-9]xl|left|right|center|justify)\b)[\w\[\]#.-]+|\b(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-sia-[\w-]+\/[^\s"'`}]+)/i;
 const login = resolve(src, "app/login/page.tsx");
 const calendario = [resolve(src, "app/(painel)/calendario/page.tsx"), resolve(src, "components/InstitutionalCalendarHeader.tsx"), resolve(src, "components/InstitutionalCalendarViews.tsx"), resolve(src, "components/CalendarEncounterDrawer.tsx"), resolve(src, "components/CalendarExportDialog.tsx")];
-const importsUiPermitidos = [resolve(src, "components/CalendarEncounterEditor.tsx")];
+const formulario = resolve(src, "components/CalendarEncounterForm.tsx");
+const editor = resolve(src, "components/CalendarEncounterEditor.tsx");
+const importsUiPermitidos = [editor, formulario];
 
 function arquivos(pasta: string, profundidade = 0, encontrados: string[] = []): string[] {
   if (profundidade > 30 || encontrados.length > 10000) throw new Error("Limite da inspeção excedido");
@@ -31,8 +33,9 @@ describe("limites dos componentes base", () => {
     for (const exemplo of ["border-t", "border-r", "border-b", "border-l", "border-x", "border-y", "border-t-2", "border-r-4", "border-b-0", "border-l-2", "border-x-2", "border-y-2", "border-dashed", "ring-inset"]) expect(proibido.test(exemplo)).toBe(false);
   });
   it("usa somente cores autorizadas", () => {
-    for (const arquivo of [...arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx")), login, ...calendario]) {
-      const texto = readFileSync(arquivo, "utf8").replaceAll("Movimento Escalada de Brasília", "Movimento de Brasília");
+    for (const arquivo of [...arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx")), login, ...calendario, formulario, editor]) {
+      const textoOriginal = readFileSync(arquivo, "utf8").replaceAll("Movimento Escalada de Brasília", "Movimento de Brasília");
+      const texto = arquivo === formulario ? textoOriginal.replaceAll('"Escalada"', '"Encontro"').replaceAll(">Escalada<", ">Encontro<").replaceAll("Ex.: Escalada 2027", "Ex.: Encontro 2027") : textoOriginal;
       expect(texto, relative(src, arquivo)).not.toMatch(proibido);
     }
   });

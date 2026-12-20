@@ -9,6 +9,7 @@ import {
   type EncounterAgendaItem,
 } from "../lib/institutional-calendar";
 import { siaFetch } from "../lib/sia-api";
+import { Button } from "./ui/Button";
 import { ConfirmarAcaoDialog } from "./ui/ConfirmarAcaoDialog";
 
 interface CalendarEncounterEditorProps {
@@ -36,7 +37,7 @@ interface CalendarEditorDraft {
   assessmentDate: string;
 }
 
-const fieldClass = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+const fieldClass = "min-h-11 w-full min-w-0 rounded-xl border border-sia-linha bg-sia-branco px-3 py-2 text-sm text-sia-tinta focus:border-sia-acao focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao";
 
 function initialDraft(encounter: CalendarEncounterItem, agenda: EncounterAgendaItem[]): CalendarEditorDraft {
   const days = agenda.filter((item) => item.origem === "DIA_ENCONTRO");
@@ -206,49 +207,49 @@ export function CalendarEncounterEditor({ encounter, agenda, onChanged, onCancel
   const busy = saving || lifecycleBusy !== null;
 
   return (
-    <form onSubmit={save} className="space-y-6 border-t border-slate-200 pt-5">
+    <form onSubmit={save} className="space-y-6 border-t border-sia-linha pt-5">
       <div>
-        <h3 className="font-bold text-slate-900">Editar calendário</h3>
-        <p className="mt-1 text-sm text-slate-500">Faça todas as alterações no rascunho e salve uma única vez.</p>
+        <h3 className="font-bold text-sia-tinta">Editar calendário</h3>
+        <p className="mt-1 text-sm text-sia-texto-sec">Faça todas as alterações no rascunho e salve uma única vez.</p>
       </div>
-      {error ? <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p> : null}
-      {saved && !dirty ? <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">Alterações salvas.</p> : null}
-      {warnings > 0 ? <p className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><AlertTriangle size={17} className="shrink-0" />Existe outro compromisso em {warnings} data(s). O aviso não bloqueou a alteração.</p> : null}
+      {error ? <p role="alert" className="rounded-lg border border-sia-vermelho bg-sia-recusado-fundo p-3 text-sm text-sia-vermelho-texto">{error}</p> : null}
+      {saved && !dirty ? <p role="status" className="rounded-lg border border-sia-sucesso bg-sia-sucesso-fundo p-3 text-sm text-sia-sucesso">Alterações salvas.</p> : null}
+      {warnings > 0 ? <p className="flex gap-2 rounded-lg border border-sia-atencao bg-sia-atencao-fundo p-3 text-sm text-sia-atencao-texto"><AlertTriangle size={17} className="shrink-0" />Existe outro compromisso em {warnings} data(s). O aviso não bloqueou a alteração.</p> : null}
 
       <section className="space-y-3" aria-labelledby="edit-basic-title">
-        <h4 id="edit-basic-title" className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Dados básicos</h4>
-        <label className="block text-xs font-semibold text-slate-600">Nome<input required value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} className={`${fieldClass} mt-1`} /></label>
-        <label className="block text-xs font-semibold text-slate-600">Novo local (opcional)<input value={draft.location} onChange={(event) => setDraft((current) => ({ ...current, location: event.target.value }))} className={`${fieldClass} mt-1`} /></label>
+        <h4 id="edit-basic-title" className="text-base font-bold text-sia-tinta">Dados básicos</h4>
+        <label className="block text-xs font-semibold text-sia-texto-sec">Nome<input required value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} className={`${fieldClass} mt-1`} /></label>
+        <label className="block text-xs font-semibold text-sia-texto-sec">Novo local (opcional)<input value={draft.location} onChange={(event) => setDraft((current) => ({ ...current, location: event.target.value }))} className={`${fieldClass} mt-1`} /></label>
       </section>
 
       {isTemporalEditable ? (
         <section className="space-y-3" aria-labelledby="edit-days-title">
-          <h4 id="edit-days-title" className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Dias do Encontro</h4>
+          <h4 id="edit-days-title" className="text-base font-bold text-sia-tinta">Dias do Encontro</h4>
           {draft.days.map((day, index) => (
-            <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
+            <div key={index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 rounded-xl border border-sia-linha bg-sia-suave p-3">
               <input required aria-label={`Data ${index + 1}`} type="date" value={day.data} onChange={(event) => setDraft((current) => ({ ...current, days: current.days.map((item, itemIndex) => itemIndex === index ? { ...item, data: event.target.value } : item) }))} className={fieldClass} />
               <input aria-label={`Rótulo ${index + 1}`} value={day.rotulo} onChange={(event) => setDraft((current) => ({ ...current, days: current.days.map((item, itemIndex) => itemIndex === index ? { ...item, rotulo: event.target.value } : item) }))} className={fieldClass} />
-              <button type="button" aria-label={`Remover dia ${index + 1}`} disabled={draft.days.length === 1 || busy} onClick={() => setDraft((current) => ({ ...current, days: current.days.filter((_, itemIndex) => itemIndex !== index) }))} className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={17} /></button>
+              <button type="button" aria-label={`Remover dia ${index + 1}`} disabled={draft.days.length === 1 || busy} onClick={() => setDraft((current) => ({ ...current, days: current.days.filter((_, itemIndex) => itemIndex !== index) }))} className="inline-grid h-11 w-11 place-items-center rounded-xl text-sia-vermelho-texto hover:bg-sia-recusado-fundo disabled:text-sia-desativado"><Trash2 size={17} /></button>
             </div>
           ))}
-          <button type="button" disabled={busy} onClick={() => setDraft((current) => ({ ...current, days: [...current.days, { data: "", rotulo: "" }] }))} className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 disabled:opacity-40"><Plus size={15} />Adicionar data</button>
+          <button type="button" disabled={busy} onClick={() => setDraft((current) => ({ ...current, days: [...current.days, { data: "", rotulo: "" }] }))} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-dashed border-sia-linha px-3 text-sm font-semibold text-sia-acao disabled:text-sia-desativado"><Plus size={15} />Adicionar data</button>
         </section>
       ) : null}
 
       <section className="space-y-3" aria-labelledby="edit-pre-encounter-title">
-        <h4 id="edit-pre-encounter-title" className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Pré-Encontro</h4>
-        <label className="block text-xs font-semibold text-slate-600">Data do Pré-Encontro<input aria-label="Data do Pré-Encontro" type="date" value={draft.preEncounterDate} onChange={(event) => setDraft((current) => ({ ...current, preEncounterDate: event.target.value }))} className={`${fieldClass} mt-1 max-w-xs`} /></label>
-        <p className="text-sm text-slate-500">Item canônico próprio, diferente das reuniões preparatórias.</p>
+        <h4 id="edit-pre-encounter-title" className="text-base font-bold text-sia-tinta">Pré-Encontro</h4>
+        <label className="block text-xs font-semibold text-sia-texto-sec">Data do Pré-Encontro<input aria-label="Data do Pré-Encontro" type="date" value={draft.preEncounterDate} onChange={(event) => setDraft((current) => ({ ...current, preEncounterDate: event.target.value }))} className={`${fieldClass} mt-1 max-w-xs`} /></label>
+        <p className="text-sm text-sia-texto-sec">Item canônico próprio, diferente das reuniões preparatórias.</p>
       </section>
 
       <section className="space-y-3" aria-labelledby="edit-meetings-title">
-        <h4 id="edit-meetings-title" className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Preparação</h4>
-        {draft.meetings.length === 0 ? <p className="text-sm text-slate-500">Nenhuma preparatória.</p> : null}
+        <h4 id="edit-meetings-title" className="text-base font-bold text-sia-tinta">Preparação</h4>
+        {draft.meetings.length === 0 ? <p className="text-sm text-sia-texto-sec">Nenhuma preparatória.</p> : null}
         {draft.meetings.map((meeting, index) => (
-          <div key={meeting.key} className="space-y-2 rounded-lg border border-slate-200 p-3">
+          <div key={meeting.key} className="space-y-2 rounded-xl border border-sia-linha bg-sia-suave p-3">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-semibold">{index + 1}ª Preparatória</p>
-              <button type="button" aria-label={`Remover preparatória ${index + 1}`} disabled={busy} onClick={() => setDraft((current) => ({ ...current, meetings: current.meetings.filter((item) => item.key !== meeting.key) }))} className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={17} /></button>
+              <button type="button" aria-label={`Remover preparatória ${index + 1}`} disabled={busy} onClick={() => setDraft((current) => ({ ...current, meetings: current.meetings.filter((item) => item.key !== meeting.key) }))} className="inline-grid h-11 w-11 place-items-center rounded-xl text-sia-vermelho-texto hover:bg-sia-recusado-fundo disabled:text-sia-desativado"><Trash2 size={17} /></button>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <input required aria-label={`Data da preparatória ${index + 1}`} type="date" value={meeting.data} onChange={(event) => setDraft((current) => ({ ...current, meetings: current.meetings.map((item) => item.key === meeting.key ? { ...item, data: event.target.value } : item) }))} className={fieldClass} />
@@ -258,23 +259,23 @@ export function CalendarEncounterEditor({ encounter, agenda, onChanged, onCancel
             </div>
           </div>
         ))}
-        <button type="button" disabled={busy} onClick={addMeeting} className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 disabled:opacity-40"><Plus size={15} />Adicionar preparatória</button>
+        <button type="button" disabled={busy} onClick={addMeeting} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-dashed border-sia-linha px-3 text-sm font-semibold text-sia-acao disabled:text-sia-desativado"><Plus size={15} />Adicionar preparatória</button>
       </section>
 
       <section className="space-y-3" aria-labelledby="edit-assessment-title">
-        <h4 id="edit-assessment-title" className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Pós-Encontro</h4>
+        <h4 id="edit-assessment-title" className="text-base font-bold text-sia-tinta">Pós-Encontro</h4>
         <input aria-label="Data da avaliação" type="date" value={draft.assessmentDate} onChange={(event) => setDraft((current) => ({ ...current, assessmentDate: event.target.value }))} className={fieldClass} />
       </section>
 
-      <footer className="sticky bottom-0 z-10 flex flex-wrap justify-end gap-3 border-t border-slate-200 bg-white py-4">
-        <button type="button" disabled={busy} onClick={cancel} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">Cancelar</button>
-        <button type="submit" disabled={busy || !dirty} className="rounded-lg bg-blue-700 px-5 py-2 text-sm font-bold text-white hover:bg-blue-800 disabled:opacity-40">{saving ? "Salvando..." : "Salvar alterações"}</button>
+      <footer className="sticky bottom-0 z-10 flex flex-wrap justify-end gap-3 border-t border-sia-linha bg-sia-branco py-4">
+        <button type="button" disabled={busy} onClick={cancel} className="min-h-11 rounded-xl border border-sia-linha px-4 py-2 text-sm font-semibold text-sia-tinta hover:bg-sia-suave disabled:text-sia-desativado">Cancelar</button>
+        <button type="submit" disabled={busy || !dirty} className="min-h-11 rounded-xl bg-sia-acao px-5 py-2 text-sm font-bold text-sia-branco enabled:hover:bg-sia-acao-forte disabled:bg-sia-desativado disabled:text-sia-branco">{saving ? "Salvando..." : "Salvar alterações"}</button>
       </footer>
 
-      <section className="flex flex-wrap gap-2 border-t border-slate-200 pt-4" aria-label="Lifecycle do Encontro">
-        {encounter.status === "em_agendamento" ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("officialize", `${base}/oficializar/`)} className="rounded-lg bg-blue-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">Oficializar agenda</button> : null}
-        {(encounter.status === "agendado" || encounter.status === "em_preparacao") ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("postpone", `${base}/adiar/`)} className="rounded-lg border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-800 disabled:opacity-40">Adiar</button> : null}
-        {!['finalizado', 'cancelado'].includes(encounter.status) ? <button type="button" disabled={busy || dirty} onClick={() => setConfirmCancel(true)} className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 disabled:opacity-40">Cancelar Encontro</button> : null}
+      <section className="flex flex-wrap gap-2 border-t border-sia-linha pt-4" aria-label="Lifecycle do Encontro">
+        {encounter.status === "em_agendamento" ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("officialize", `${base}/oficializar/`)} className="min-h-11 rounded-xl bg-sia-acao px-3 py-2 text-sm font-semibold text-sia-branco disabled:bg-sia-desativado disabled:text-sia-branco">Oficializar agenda</button> : null}
+        {(encounter.status === "agendado" || encounter.status === "em_preparacao") ? <button type="button" disabled={busy || dirty} onClick={() => void lifecycleCommand("postpone", `${base}/adiar/`)} className="min-h-11 rounded-xl border border-sia-atencao px-3 py-2 text-sm font-semibold text-sia-atencao-texto disabled:text-sia-desativado">Adiar</button> : null}
+        {!['finalizado', 'cancelado'].includes(encounter.status) ? <Button variante="solicitar-destrutivo" disabled={busy || dirty} onClick={() => setConfirmCancel(true)} className="text-sm font-semibold">Cancelar Encontro</Button> : null}
       </section>
       <ConfirmarAcaoDialog aberto={confirmCancel} titulo="Cancelar este Encontro?" consequencias={<>{`“${encounter.titulo}” passará a constar como cancelado. Não é possível desfazer pelo sistema.`}{cancelError ? <p role="alert">{cancelError}</p> : null}</>} rotuloConfirmar="Sim, cancelar o Encontro" aoConfirmar={() => void confirmCancellation()} aoVoltar={() => { setConfirmCancel(false); setCancelError(null); }} ocupado={lifecycleBusy === "cancel"} />
     </form>
