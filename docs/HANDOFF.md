@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-19 (identidade visual: L1a e L1b)
+
+L1a publicado em `cb8d5b0`: tokens, fontes locais, 18 ícones e símbolo. L1b cria os componentes base em `components/ui`, sem uso em telas. L2 em diante não autorizados.
+
 ## Atualização de 2026-12-15 (homologação visual do layout e consolidação documental)
 
 Em 15/12/2026 o humano homologou visualmente os oito itens do checklist de finalização do layout do SIA 2.0 (fundamentos e identidade visual, Login, Início por pasta, Encontros, Alpinistas, Calendário, inscrição pública e consistência geral), em seis canvases do Claude Design. A homologação se limita à aparência, composição, navegação, interações representadas e responsividade. Não é homologação funcional, de segurança, jurídica nem de banco, e não é execução de código.

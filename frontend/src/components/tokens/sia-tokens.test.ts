@@ -7,6 +7,12 @@ const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf
 const tailwind = readFileSync(new URL("../../../tailwind.config.ts", import.meta.url), "utf8");
 
 describe("tokens SIA", () => {
+  it("define os raios e as famílias tipográficas", () => {
+    expect(tailwind).toContain('"sia-card": "14px"');
+    expect(tailwind).toContain('"sia-card-g": "18px"');
+    expect(tailwind).toContain('texto: ["var(--font-texto)", "sans-serif"]');
+    expect(tailwind).toContain('titulo: ["var(--font-titulo)", "sans-serif"]');
+  });
   const tokens: Record<string, string> = {
     tinta: "#001C38", acao: "#005EE9", "acao-forte": "#0047B3", "acao-noturno": "#5B9BFF",
     vermelho: "#FD1E2E", "vermelho-texto": "#C8000F", "vermelho-forte": "#A3000C",

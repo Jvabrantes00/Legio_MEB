@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-19 (identidade visual: L1a e L1b)
+
+L1a publicado em `cb8d5b0`: tokens, fontes locais, 18 ícones e símbolo. L1b cria os componentes base em `components/ui`, sem uso em telas. L2 em diante não autorizados.
+
 ## Atualização de 2026-12-15 (homologação visual do layout e consolidação documental)
 
 O humano homologou visualmente, em 15/12/2026, os oito itens do checklist do layout definitivo (seis canvases do Claude Design). A homologação é visual e não autoriza implementação, nem equivale a homologação funcional. As decisões, retificações, divergências documentais e pendências técnicas estão em [Layout — homologação e decisões](design/LAYOUT_HOMOLOGACAO_2026-12-15.md); a proveniência (pacotes de 12/12 e 15/12) está em [layout-2026-12](design/layout-2026-12/README.md). Ordem vigente do roadmap e demais registros: [Handoff](HANDOFF.md). Nenhum pacote de implementação está autorizado.

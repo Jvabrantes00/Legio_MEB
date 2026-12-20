@@ -8,7 +8,7 @@ interface SiaIconProps {
   className?: string;
 }
 
-export function SiaIcon({ name, ativo = false, sobreNavy = false, label, className }: SiaIconProps) {
+export function SiaIcon({ name, ativo = false, sobreNavy = false, label, className = "h-5 w-5" }: SiaIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
       strokeLinecap="round" strokeLinejoin="round" className={className}

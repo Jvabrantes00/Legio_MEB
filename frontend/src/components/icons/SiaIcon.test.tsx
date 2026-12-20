@@ -21,6 +21,7 @@ describe("SiaIcon", () => {
     expect(svg.getAttribute("class")).toBe("icone");
     expect(svg.getAttribute("viewBox")).toBe("0 0 24 24");
     rerender(<SiaIcon name={name} />);
+    expect(container.querySelector("svg")?.getAttribute("class")).toBe("h-5 w-5");
     expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("title")).toBeNull();
   });
