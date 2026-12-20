@@ -38,19 +38,19 @@
   }
 
   .calendar-control {
-    @apply inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:hover:border-slate-200 disabled:hover:text-slate-700;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-sia-linha bg-sia-branco p-2 text-sia-tinta transition hover:border-sia-acao hover:text-sia-acao focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao disabled:hover:border-sia-linha disabled:hover:text-sia-tinta;
   }
 
   .calendar-filter {
-    @apply rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-300 disabled:hover:border-slate-200;
+    @apply min-h-11 rounded-full border border-sia-linha bg-sia-branco px-4 py-2 text-sm font-bold text-sia-tinta transition hover:border-sia-acao hover:text-sia-acao focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao disabled:cursor-not-allowed disabled:border-dashed disabled:bg-sia-nevoa disabled:text-sia-texto-sec disabled:hover:border-sia-linha;
   }
 
   .calendar-filter-active {
-    @apply border-blue-700 bg-blue-700 text-white hover:border-blue-800 hover:text-white;
+    @apply border-sia-tinta bg-sia-tinta text-sia-branco hover:border-sia-tinta hover:text-sia-branco;
   }
 
   .calendar-event-card {
-    border: 1px solid color-mix(in srgb, var(--calendar-accent) 22%, white);
+    border: 1px solid var(--sia-linha);
     border-left: 3px solid var(--calendar-accent);
     border-radius: 0.6rem;
     background: var(--calendar-event-soft);
@@ -58,8 +58,8 @@
   }
 
   .calendar-event-card:hover {
-    border-color: color-mix(in srgb, var(--calendar-accent) 42%, white);
-    box-shadow: 0 8px 16px rgb(0 28 56 / 10%);
+    border-color: var(--sia-acao);
+    box-shadow: var(--sia-sombra-flutuante);
     transform: translateY(-2px);
   }
 

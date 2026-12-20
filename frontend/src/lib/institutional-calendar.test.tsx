@@ -88,13 +88,14 @@ describe("contratos e apresentação do Calendário", () => {
     expect(readOnly).toContain('aria-label="Mês anterior"');
     expect(readOnly).toContain("Hoje");
     expect(readOnly).toContain('aria-pressed="true"');
-    expect(readOnly).toMatch(/Eventos<\/button>/);
-    expect(readOnly).toMatch(/Outros<\/button>/);
+    expect(readOnly).toMatch(/<button\b(?=[^>]*\sdisabled="")[^>]*>Eventos\s*<span[^>]*>em breve<\/span><\/button>/);
+    expect(readOnly).toMatch(/<button\b(?=[^>]*\sdisabled="")[^>]*>Outros\s*<span[^>]*>em breve<\/span><\/button>/);
     expect(readOnly).not.toContain("Novo compromisso");
     expect(manager).toContain("Novo compromisso");
     expect(manager).toContain("Exportar");
-    const exportButton = manager.match(/<button[^>]*class="calendar-control gap-2[^>]*>[\s\S]*?Exportar<\/button>/)?.[0] ?? "";
-    expect(exportButton).not.toContain("disabled");
+    const exportButton = manager.match(/<button[^>]*class="calendar-control gap-2[^>]*>[\s\S]*?Exportar<\/span><\/button>/)?.[0];
+    expect(exportButton).toBeDefined();
+    expect(exportButton).not.toContain('disabled=""');
   });
 
   it("mapeia as três modalidades finais sem expor o Modelo A", () => {
@@ -244,7 +245,8 @@ describe("contratos e apresentação do Calendário", () => {
     const html = renderToStaticMarkup(<YearView year={2027} occurrences={[occurrence]} current={{ year: 2027, month: 2 }} onOpenMonth={() => {}} />);
     expect((html.match(/aria-label="Abrir /g) ?? [])).toHaveLength(12);
     expect(html).toContain("Abrir Março de 2027, 1 compromissos");
-    expect(html).toContain("ring-blue-100");
+    expect(html).toMatch(/<button\b(?=[^>]*class="[^"]*\bborder-sia-acao\b)(?=[^>]*aria-label="Abrir Março de 2027, 1 compromissos")[^>]*>/);
+    expect(html).toMatch(/<button\b(?=[^>]*class="[^"]*\bborder-sia-linha\b)(?=[^>]*aria-label="Abrir Abril de 2027")[^>]*>/);
   });
 
   it("Agenda distingue Pré-Encontro, dias, preparação e pós-Encontro", () => {

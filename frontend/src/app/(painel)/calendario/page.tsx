@@ -103,20 +103,20 @@ export default function InstitutionalCalendarPage() {
 
   const openOccurrence = (item: CalendarOccurrence) => setSelectedEncounterId(item.encontro_id);
 
-  if (sessionLoading) return <p className="p-10 text-slate-500" role="status">Carregando sessão...</p>;
-  if (sessionError) return <p className="p-10 text-red-700" role="alert">{sessionError}</p>;
-  if (!canViewInstitutionalCalendar(session)) return <p className="p-10 text-slate-600">Seu papel não permite acessar o Calendário Institucional.</p>;
+  if (sessionLoading) return <p className="p-10 text-sia-texto-sec" role="status">Carregando sessão...</p>;
+  if (sessionError) return <p className="p-10 text-sia-vermelho-texto" role="alert">{sessionError}</p>;
+  if (!canViewInstitutionalCalendar(session)) return <p className="p-10 text-sia-texto-sec">Seu papel não permite acessar o Calendário Institucional.</p>;
 
   return (
     <div className="institutional-calendar space-y-5">
       <InstitutionalCalendarHeader cursor={cursor} view={view} filter={filter} canManage={canManage} onMove={move} onToday={goToday} onView={setView} onFilter={setFilter} onExport={() => setExportOpen(true)} onCreate={() => openCreate()} />
 
-      {conflictNotice > 0 ? <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">Existe outro compromisso em {conflictNotice} data(s). A criação foi concluída; conflitos são consultivos.</p> : null}
-      <p className="text-xs font-medium text-slate-500"><span aria-hidden="true">*</span><span className="sr-only">Asterisco:</span> Data ainda sujeita a confirmação.</p>
+      {conflictNotice > 0 ? <p className="rounded-xl border border-sia-atencao bg-sia-atencao-fundo px-4 py-3 text-sm text-sia-atencao-texto" role="status">Existe outro compromisso em {conflictNotice} data(s). A criação foi concluída; conflitos são consultivos.</p> : null}
+      {view === "month" ? <p className="text-xs font-medium text-sia-texto-sec"><span aria-hidden="true">*</span><span className="sr-only">Asterisco:</span> Data ainda sujeita a confirmação.</p> : null}
 
-      {loading ? <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500" role="status">Carregando calendário...</div> : null}
-      {loadError ? <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-800" role="alert"><p>{loadError}</p><button type="button" onClick={() => setRetry((value) => value + 1)} className="mt-3 font-bold underline">Tentar novamente</button></div> : null}
-      {!loading && !loadError && occurrences.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">Nenhum compromisso neste período.</div> : null}
+      {loading ? <div className="rounded-2xl border border-sia-linha bg-sia-branco p-12 text-center text-sia-texto-sec" role="status">Carregando calendário...</div> : null}
+      {loadError ? <div className="rounded-2xl border border-sia-vermelho bg-sia-recusado-fundo p-6 text-center text-sia-vermelho-texto" role="alert"><p>{loadError}</p><button type="button" onClick={() => setRetry((value) => value + 1)} className="mt-3 font-bold underline">Tentar novamente</button></div> : null}
+      {!loading && !loadError && occurrences.length === 0 ? <div className="rounded-2xl border border-dashed border-sia-linha bg-sia-branco p-10 text-center text-sia-texto-sec">Nenhum compromisso neste período.</div> : null}
 
       {!loading && !loadError && view === "month" ? <MonthView year={cursor.year} month={cursor.month} occurrences={occurrences} canManage={canManage} selectedDate={selectedDate} onSelectDate={setSelectedDate} onOpenEncounter={openOccurrence} onCreateAt={openCreate} /> : null}
       {!loading && !loadError && view === "year" ? <YearView year={cursor.year} occurrences={occurrences} current={{ year: today.year, month: today.month }} onOpenMonth={(month) => { setCursor({ year: cursor.year, month }); setView("month"); setSelectedDate(null); }} /> : null}

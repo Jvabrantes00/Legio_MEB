@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-20 (identidade visual: L3b1)
+
+L3a publicado em `014a525`; L3b1 redesenha mês e ano do Calendário; L3b2 em diante não autorizados.
+
 ## Atualização de 2026-12-19 (identidade visual: L3a)
 
 L2b publicado em `095b1f6`; L3a redesenha o Login; L3b em diante não autorizados.
