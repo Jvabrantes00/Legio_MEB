@@ -8,7 +8,7 @@ const ui = dirname(fileURLToPath(import.meta.url));
 const src = resolve(ui, "../..");
 const proibido = /(?:#[\da-f]{3,8}\b|\brgba?\s*\(|\bescalada\b|\b(?!(?:border-(?:[trblxy](?:-\d+(?:\.\d+)?)?|dashed)|ring-inset)(?![\w./-]))(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-(?!sia-|offset-|\d+\b|(?:xs|sm|base|lg|xl|[2-9]xl|left|right|center|justify)\b)[\w\[\]#.-]+|\b(?:bg|text|border|outline|ring|fill|stroke|decoration|placeholder)-sia-[\w-]+\/[^\s"'`}]+)/i;
 const login = resolve(src, "app/login/page.tsx");
-const calendario = [resolve(src, "app/(painel)/calendario/page.tsx"), resolve(src, "components/InstitutionalCalendarHeader.tsx"), resolve(src, "components/InstitutionalCalendarViews.tsx")];
+const calendario = [resolve(src, "app/(painel)/calendario/page.tsx"), resolve(src, "components/InstitutionalCalendarHeader.tsx"), resolve(src, "components/InstitutionalCalendarViews.tsx"), resolve(src, "components/CalendarEncounterDrawer.tsx"), resolve(src, "components/CalendarExportDialog.tsx")];
 const importsUiPermitidos = [resolve(src, "components/CalendarEncounterEditor.tsx")];
 
 function arquivos(pasta: string, profundidade = 0, encontrados: string[] = []): string[] {

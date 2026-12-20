@@ -64,6 +64,11 @@ export function CalendarEncounterDrawer({ encounter, canManage, onClose, onChang
   const [actionWarnings, setActionWarnings] = useState(0);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLElement>(null);
+  const editor = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (editing) editor.current?.scrollIntoView?.({ block: "start" });
+  }, [editing]);
 
   const load = useCallback(async () => {
     if (!encounter) return;
@@ -127,41 +132,42 @@ export function CalendarEncounterDrawer({ encounter, canManage, onClose, onChang
   const showOfficialize = canOfficializeAgenda(encounter, canManage);
 
   return (
-    <div className="fixed inset-0 z-[60] flex justify-end bg-slate-950/40" role="presentation" onMouseDown={(event) => {
+    <div className="fixed inset-0 z-[60] flex justify-end" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
-      <aside ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-drawer-title" tabIndex={-1} className="h-full w-full overflow-y-auto bg-white p-5 shadow-2xl sm:max-w-3xl sm:p-7 xl:max-w-4xl xl:p-9">
-        <header className="flex items-start justify-between gap-4">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-sia-tinta opacity-40" />
+      <aside ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-drawer-title" tabIndex={-1} className="relative flex h-full w-full flex-col bg-sia-branco shadow-flutuante sm:max-w-3xl xl:max-w-4xl">
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-sia-linha p-5 sm:p-7">
           <div className="flex gap-3">
-            <span className="mt-1 rounded-xl bg-blue-50 p-2 text-blue-700"><EncounterCategoryIcon label="Categoria Encontro" /></span>
+            <span className="mt-1 rounded-xl bg-sia-suave p-2 text-sia-acao"><EncounterCategoryIcon label="Categoria Encontro" /></span>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Encontro · {encounter.tipo}</p>
-              <h2 id="calendar-drawer-title" className="mt-1 text-2xl font-bold text-slate-950">{encounter.titulo}</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sia-acao">Encontro · {encounter.tipo}</p>
+              <h2 id="calendar-drawer-title" className="mt-1 text-2xl font-bold text-sia-tinta">{encounter.titulo}</h2>
             </div>
           </div>
-          <button ref={closeButton} type="button" onClick={onClose} aria-label="Fechar detalhes" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"><X /></button>
+          <button ref={closeButton} type="button" onClick={onClose} aria-label="Fechar detalhes" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sia-tinta hover:bg-sia-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"><X /></button>
         </header>
 
-        <div className="mt-8">
-          {loading ? <p role="status" className="text-sm text-slate-500">Carregando Agenda...</p> : null}
-          {loadError ? <div role="alert" className="text-sm text-red-700">{loadError} <button type="button" onClick={() => void load()} className="font-semibold underline">Tentar novamente</button></div> : null}
-          {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} /> : null}
-          {!loading && !loadError && agenda.length === 0 ? <p className="text-sm text-slate-500">Nenhum item na Agenda.</p> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7">
+          {loading ? <p role="status" className="text-sm text-sia-texto-sec">Carregando Agenda...</p> : null}
+          {loadError ? <div role="alert" className="text-sm text-sia-vermelho-texto">{loadError} <button type="button" onClick={() => void load()} className="font-semibold underline">Tentar novamente</button></div> : null}
+          {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} painel /> : null}
+          {!loading && !loadError && agenda.length === 0 ? <p className="text-sm text-sia-texto-sec">Nenhum item na Agenda.</p> : null}
+          {editing && canManage ? <div ref={editor}><CalendarEncounterEditor key={`${encounter.titulo}:${encounter.status}:${agenda.map((item) => `${item.id}:${item.data}:${item.subtitulo ?? ""}`).join("|")}`} encounter={encounter} agenda={agenda} onChanged={changed} onCancel={() => setEditing(false)} /></div> : null}
         </div>
 
-        <div className="mt-9 space-y-3">
-          {actionError ? <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{actionError}</p> : null}
-          {actionWarnings > 0 ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Existe outro compromisso em {actionWarnings} data(s). O aviso não bloqueou a oficialização.</p> : null}
+        <div className="shrink-0 space-y-3 border-t border-sia-linha bg-sia-branco p-5 sm:p-7">
+          {actionError ? <p role="alert" className="rounded-lg border border-sia-vermelho bg-sia-recusado-fundo px-4 py-3 text-sm text-sia-vermelho-texto">{actionError}</p> : null}
+          {actionWarnings > 0 ? <p role="status" className="rounded-lg border border-sia-atencao bg-sia-atencao-fundo px-4 py-3 text-sm text-sia-atencao-texto">Existe outro compromisso em {actionWarnings} data(s). O aviso não bloqueou a oficialização.</p> : null}
           <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
-            {showOfficialize ? <button type="button" disabled={officializing} onClick={() => void officialize()} className="inline-flex items-center justify-center justify-self-stretch rounded-lg border border-blue-300 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-50 disabled:opacity-60 sm:justify-self-start">{officializing ? "Oficializando..." : "Oficializar agenda"}</button> : null}
+            {showOfficialize ? <button type="button" disabled={officializing} onClick={() => void officialize()} className="inline-flex min-h-11 items-center justify-center justify-self-stretch rounded-xl border border-sia-linha px-4 text-sm font-bold text-sia-tinta hover:bg-sia-suave disabled:text-sia-desativado sm:justify-self-start">{officializing ? "Oficializando..." : "Oficializar agenda"}</button> : null}
             <div className="flex flex-col gap-3 sm:col-start-2 sm:flex-row sm:justify-self-end">
-              {canManage ? <button type="button" onClick={() => setEditing((current) => !current)} className="order-2 inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-50 sm:order-1"><Pencil size={16} />Editar calendário</button> : null}
-              <Link href={`/encontros/${encounter.encontro_id}`} className="order-1 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 sm:order-2">Abrir Encontro completo <ArrowRight size={16} /></Link>
+              {canManage ? <button type="button" onClick={() => setEditing((current) => !current)} className="order-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sia-linha px-4 text-sm font-bold text-sia-tinta hover:bg-sia-suave sm:order-1"><Pencil size={16} />Editar calendário</button> : null}
+              <Link href={`/encontros/${encounter.encontro_id}`} className="order-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sia-acao px-4 text-sm font-bold text-sia-branco hover:bg-sia-acao-forte sm:order-2">Abrir Encontro completo <ArrowRight size={16} /></Link>
             </div>
           </div>
         </div>
 
-        {editing && canManage ? <CalendarEncounterEditor key={`${encounter.titulo}:${encounter.status}:${agenda.map((item) => `${item.id}:${item.data}:${item.subtitulo ?? ""}`).join("|")}`} encounter={encounter} agenda={agenda} onChanged={changed} onCancel={() => setEditing(false)} /> : null}
       </aside>
     </div>
   );

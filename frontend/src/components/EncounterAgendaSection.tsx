@@ -16,7 +16,27 @@ import { EncounterCategoryIcon } from "./icons/EncounterCategoryIcon";
 
 const GROUPS = ["Pré-Encontro", "Dias do Encontro", "Preparação", "Pós-Encontro"] as const;
 
-export function AgendaItems({ items }: { items: EncounterAgendaItem[] }) {
+export function AgendaItems({ items, painel = false }: { items: EncounterAgendaItem[]; painel?: boolean }) {
+  if (painel) return (
+    <div className="space-y-6">
+      {GROUPS.map((group) => {
+        const groupItems = sortAgendaItemsChronologically(items.filter((item) => agendaGroup(item.origem) === group));
+        return <section key={group} aria-labelledby={`agenda-${group.replaceAll(" ", "-")}`}>
+          <h3 id={`agenda-${group.replaceAll(" ", "-")}`} className="text-xs font-bold uppercase tracking-wider text-sia-texto-sec">{group}</h3>
+          {groupItems.length ? <ul className="mt-3 space-y-2">{groupItems.map((item) => {
+            const visibleSubtitle = item.origem === "DIA_ENCONTRO" ? null : item.subtitulo;
+            return <li key={item.id} className="flex items-center gap-4 rounded-sia-card border border-sia-linha p-3 text-sm text-sia-tinta">
+              <time dateTime={item.data} className="flex min-w-16 flex-col items-center rounded-xl bg-sia-suave p-2 font-bold text-sia-tinta">
+                <span className="text-lg">{item.data.slice(8, 10)}</span>
+                <span className="text-xs font-normal text-sia-texto-sec">{formatDateOnly(item.data, { weekday: "short", month: undefined, day: undefined, year: undefined }).replaceAll(".", "")} · {formatDateOnly(item.data, { month: "short", day: undefined, year: undefined }).replaceAll(".", "")}</span>
+              </time>
+              <span className="min-w-0"><span className="block font-medium hyphens-none">{agendaItemDisplayTitle(item)}</span>{visibleSubtitle ? <span className="mt-0.5 block text-xs text-sia-texto-sec">{visibleSubtitle}</span> : null}</span>
+            </li>;
+          })}</ul> : <p className="mt-3 text-sm text-sia-texto-sec">Nenhum item.</p>}
+        </section>;
+      })}
+    </div>
+  );
   return (
     <div
       className="grid gap-5 sm:gap-6"

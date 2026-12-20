@@ -121,7 +121,7 @@ export function PublicationConfirmation({
   onCancel: () => void;
   onPublish: () => void;
 }) {
-  return <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4" role="alertdialog" aria-labelledby="calendar-publish-confirmation"><h3 id="calendar-publish-confirmation" className="font-black text-slate-950">Publicar esta versão do Calendário Institucional?</h3><ul className="mt-2 text-sm text-slate-700">{publicationSummary(selection).map((item) => <li key={item}>{item}</li>)}</ul><p className="mt-3 text-sm font-medium text-slate-700">Esta versão será preservada no histórico e não poderá ser alterada.</p><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={onCancel} disabled={busy} className="calendar-control px-3 text-sm font-bold">Cancelar</button><button type="button" onClick={onPublish} disabled={busy} className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">{busy ? "Publicando..." : "Publicar versão"}</button></div></div>;
+  return <div className="mt-5 rounded-2xl border border-sia-linha bg-sia-suave p-4" role="alertdialog" aria-labelledby="calendar-publish-confirmation"><h3 id="calendar-publish-confirmation" className="font-black text-sia-tinta">Publicar esta versão do Calendário Institucional?</h3><ul className="mt-2 text-sm text-sia-tinta">{publicationSummary(selection).map((item) => <li key={item}>{item}</li>)}</ul><p className="mt-3 text-sm font-medium text-sia-texto-sec">Esta versão será preservada no histórico e não poderá ser alterada.</p><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={onCancel} disabled={busy} className="calendar-control px-3 text-sm font-bold">Cancelar</button><button type="button" onClick={onPublish} disabled={busy} className="min-h-11 rounded-xl bg-sia-acao px-4 text-sm font-bold text-sia-branco disabled:bg-sia-desativado">{busy ? "Publicando..." : "Publicar versão"}</button></div></div>;
 }
 
 function responseFilename(response: Response, fallback: string): string {
@@ -293,52 +293,54 @@ export function CalendarExportDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 p-0 backdrop-blur-sm sm:items-center sm:p-5">
-      <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-export-title" aria-busy={Boolean(busy)} tabIndex={-1} className="max-h-[94vh] w-full overflow-y-auto bg-white p-5 shadow-2xl sm:max-w-3xl sm:rounded-3xl sm:p-7">
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:p-5">
+      <div aria-hidden="true" className="absolute inset-0 bg-sia-tinta opacity-40" />
+      <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="calendar-export-title" aria-busy={Boolean(busy)} tabIndex={-1} className="relative h-full w-full overflow-y-auto bg-sia-branco p-5 shadow-flutuante sm:h-auto sm:max-h-[94vh] sm:max-w-3xl sm:rounded-3xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-700">Calendário Institucional</p>
-            <h2 id="calendar-export-title" className="mt-1 text-2xl font-black text-slate-950">Exportar e publicar</h2>
-            <p className="mt-2 text-sm text-slate-600">Gere um preview antes de criar uma versão imutável no histórico.</p>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-sia-acao">Calendário Institucional</p>
+            <h2 id="calendar-export-title" className="mt-1 text-2xl font-black text-sia-tinta">Exportar e publicar</h2>
+            <p className="mt-2 text-sm text-sia-texto-sec">Gere um preview antes de criar uma versão imutável no histórico.</p>
           </div>
-          <button type="button" onClick={onClose} disabled={Boolean(busy)} aria-label="Fechar exportação" className="calendar-control"><X size={18} /></button>
+          <button type="button" onClick={onClose} disabled={Boolean(busy)} aria-label="Fechar exportação" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sia-tinta hover:bg-sia-suave focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"><X size={18} /></button>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <fieldset>
-            <legend className="text-sm font-black text-slate-900">Escopo</legend>
+            <legend className="text-sm font-black text-sia-tinta">Escopo</legend>
             <div className="mt-3 grid gap-2">
-              {(["PUBLICO", "INTERNO"] as const).map((value) => <label key={value} className="flex cursor-pointer gap-3 rounded-2xl border border-slate-200 p-3 text-sm"><input type="radio" name="calendar-export-scope" value={value} checked={scope === value} onChange={() => updateScope(value)} /><span><strong>{value === "PUBLICO" ? "Público" : "Interno"}</strong><span className="mt-0.5 block text-slate-500">{value === "PUBLICO" ? "Somente agenda publicável externamente." : "Inclui Preparatórias e Avaliação, sem dados pessoais."}</span></span></label>)}
+              {(["PUBLICO", "INTERNO"] as const).map((value) => <label key={value} className={`flex min-h-11 cursor-pointer gap-3 rounded-2xl border p-3 text-sm text-sia-tinta focus-within:outline focus-within:outline-2 focus-within:outline-sia-acao ${scope === value ? "border-sia-acao bg-sia-suave" : "border-sia-linha"}`}><input type="radio" name="calendar-export-scope" value={value} checked={scope === value} onChange={() => updateScope(value)} /><span><strong>{value === "PUBLICO" ? "Público" : "Interno"}</strong><span className="mt-0.5 block text-sia-texto-sec">{value === "PUBLICO" ? "Somente agenda publicável externamente." : "Inclui Preparatórias e Avaliação, sem dados pessoais."}</span></span></label>)}
             </div>
           </fieldset>
 
           <fieldset>
-            <legend className="text-sm font-black text-slate-900">Formato</legend>
+            <legend className="text-sm font-black text-sia-tinta">Formato</legend>
             <div className="mt-3 grid gap-2">
               {(["MONTH", "YEAR_MONTHLY", "YEAR_SUMMARY"] as const).map((value) => {
                 const disabled = value === "MONTH" && view === "year";
-                return <label key={value} className={`flex gap-3 rounded-2xl border border-slate-200 p-3 text-sm ${disabled ? "cursor-not-allowed bg-slate-50 text-slate-400" : "cursor-pointer"}`}><input type="radio" name="calendar-export-format" value={value} checked={format === value} disabled={disabled} onChange={() => updateFormat(value)} /><span><strong>{FORMAT_LABELS[value]}</strong>{value === "MONTH" ? <span className="mt-0.5 block text-slate-500">{disabled ? "Abra um mês para usar esta opção." : `${MONTH_LABELS[month]} de ${year}.`}</span> : null}</span></label>;
+                return <label key={value} className={`flex min-h-11 gap-3 rounded-2xl border p-3 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-sia-acao ${format === value ? "border-sia-acao bg-sia-suave" : "border-sia-linha"} ${disabled ? "cursor-not-allowed bg-sia-nevoa text-sia-desativado" : "cursor-pointer text-sia-tinta"}`}><input type="radio" name="calendar-export-format" value={value} checked={format === value} disabled={disabled} onChange={() => updateFormat(value)} /><span><strong>{FORMAT_LABELS[value]}</strong>{value === "MONTH" ? <span className="mt-0.5 block text-sia-texto-sec">{disabled ? "Abra um mês para usar esta opção." : `${MONTH_LABELS[month]} de ${year}.`}</span> : null}</span></label>;
               })}
             </div>
           </fieldset>
         </div>
 
-        {error ? <p className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p> : null}
-        {success ? <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{success}</p> : null}
+        {error ? <p className="mt-5 rounded-xl border border-sia-vermelho bg-sia-recusado-fundo px-4 py-3 text-sm text-sia-vermelho-texto" role="alert">{error}</p> : null}
+        {success ? <p className="mt-5 rounded-xl border border-sia-sucesso bg-sia-sucesso-fundo px-4 py-3 text-sm text-sia-sucesso" role="status">{success}</p> : null}
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <button type="button" onClick={() => void generatePreview()} disabled={Boolean(busy)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">{busy === "preview" ? <Loader2 className="animate-spin" size={17} /> : <ExternalLink size={17} />}Gerar preview</button>
+        <div className="mt-6 flex flex-col gap-3 border-t border-sia-linha pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" onClick={() => void generatePreview()} disabled={Boolean(busy)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sia-acao px-4 text-sm font-bold text-sia-branco disabled:bg-sia-desativado">{busy === "preview" ? <Loader2 className="animate-spin" size={17} /> : <ExternalLink size={17} />}Gerar preview</button>
           {preview ? <div className="flex flex-col gap-2 sm:flex-row"><a href={preview.url} download={preview.filename} target="_blank" rel="noreferrer" className="calendar-control justify-center gap-2 px-3 text-sm font-bold"><Download size={16} />Abrir/baixar preview</a><button type="button" onClick={() => setConfirming(true)} disabled={Boolean(busy)} className="calendar-control justify-center px-3 text-sm font-bold">Publicar versão</button></div> : null}
         </div>
 
         {confirming ? <PublicationConfirmation selection={selection} busy={busy === "publish"} onCancel={() => setConfirming(false)} onPublish={() => void publish()} /> : null}
 
-        <section className="mt-7 border-t border-slate-100 pt-5" aria-labelledby="calendar-publication-history">
-          <h3 id="calendar-publication-history" className="flex items-center gap-2 font-black text-slate-950"><FileClock size={18} />Histórico de publicações</h3>
-          {historyLoading ? <p className="mt-3 text-sm text-slate-500" role="status">Carregando histórico...</p> : null}
-          {!historyLoading && history.length === 0 ? <p className="mt-3 text-sm text-slate-500">Nenhuma versão publicada.</p> : null}
+        <section className="mt-7 border-t border-sia-linha pt-5" aria-labelledby="calendar-publication-history">
+          <h3 id="calendar-publication-history" className="flex items-center gap-2 font-black text-sia-tinta"><FileClock size={18} />Histórico de publicações</h3>
+          {historyLoading ? <p className="mt-3 text-sm text-sia-texto-sec" role="status">Carregando histórico...</p> : null}
+          {!historyLoading && history.length === 0 ? <p className="mt-3 text-sm text-sia-texto-sec">Nenhuma versão publicada.</p> : null}
+          <div aria-hidden="true" className="mt-3 hidden gap-2 border border-sia-branco px-3 text-xs font-bold text-sia-texto-sec sm:grid sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_5rem]"><span>Escopo</span><span>Período/layout</span><span>Publicado em</span><span>Por</span><span>Hash</span><span>Baixar</span></div>
           <ul className="mt-3 grid gap-2">
-            {history.map((item) => <li key={item.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-bold text-slate-900">{item.escopo === "PUBLICO" ? "Público" : "Interno"} · {formatPublication(item)}</p><p className="mt-1 text-xs text-slate-500">{new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.publicado_em))} · {item.publicado_por} · SHA-256 {item.hash_abreviado}</p></div><button type="button" onClick={() => void downloadPublication(item)} disabled={Boolean(busy)} className="calendar-control justify-center gap-2 px-3 text-sm font-bold"><Download size={15} />Baixar</button></li>)}
+            {history.map((item) => <li key={item.id} className="rounded-2xl border border-sia-linha p-3 text-sm text-sia-tinta sm:grid sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_5rem] sm:items-center sm:gap-2"><span className="font-bold">{item.escopo === "PUBLICO" ? "Público" : "Interno"}</span><span className="sm:hidden"> · </span><span className="font-bold">{formatPublication(item)}</span><span className="mt-1 block text-xs text-sia-texto-sec sm:mt-0">{new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.publicado_em))}</span><span className="block text-xs text-sia-texto-sec">{item.publicado_por}</span><span className="block text-xs text-sia-texto-sec">SHA-256 {item.hash_abreviado}</span><button type="button" onClick={() => void downloadPublication(item)} disabled={Boolean(busy)} className="calendar-control mt-3 justify-center gap-2 px-3 text-sm font-bold sm:mt-0"><Download size={15} />Baixar</button></li>)}
           </ul>
         </section>
       </section>
