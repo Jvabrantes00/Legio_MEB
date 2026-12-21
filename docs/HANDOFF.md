@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-21 (identidade visual: L3c)
+
+BUG-CAL-01 publicado em `a67d187`; L3c redesenha o Início; L3d em diante não autorizados.
+
 ## Atualização de 2026-12-20 (BUG-CAL-01)
 
 L3b publicado em `a4b6263`; corrige a publicação anual do Calendário (mes opcional no serviço).

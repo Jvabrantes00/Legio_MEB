@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Users } from "lucide-react";
+import { SiaIcon } from "../../components/icons/SiaIcon";
+import { Card } from "../../components/ui/Card";
+import { EstadoTela } from "../../components/ui/EstadoTela";
 import { useSiaSession } from "../../components/SiaSessionProvider";
 import { canViewDashboard } from "../../lib/sia-capabilities";
 import { dashboardCards, type DashboardStats } from "../../lib/dashboard-contract";
@@ -36,39 +38,40 @@ export default function Dashboard() {
     return () => controller.abort();
   }, [sessionLoading, session]);
 
-  if (sessionLoading) return <p className="p-10 text-gray-500">Carregando sessão...</p>;
-  if (sessionError) return <p className="p-10 text-red-600">{sessionError}</p>;
-  if (!canViewDashboard(session)) return <p className="p-10 text-gray-600">Seu papel não permite acessar o dashboard. Use os módulos disponíveis no menu.</p>;
-  if (loading) return <p className="p-10 text-gray-500">Carregando panorama do sistema...</p>;
-  if (error || !stats) return <p className="p-10 text-red-600">{error || "Panorama indisponível."}</p>;
+  if (sessionLoading) return <EstadoTela tipo="carregando" titulo="Carregando sessão..." />;
+  if (sessionError) return <EstadoTela tipo="erro" titulo={sessionError} />;
+  if (!canViewDashboard(session)) return <EstadoTela tipo="sem-permissao" titulo="Seu papel não permite acessar o dashboard. Use os módulos disponíveis no menu." />;
+  if (loading) return <EstadoTela tipo="carregando" titulo="Carregando panorama do sistema..." />;
+  if (error || !stats) return <EstadoTela tipo="erro" titulo={error || "Panorama indisponível."} />;
 
   const cards = dashboardCards(stats);
   const nextEncounter = stats.proximosEncontros?.[0];
 
-  return <div className="space-y-8">
+  return <div className="min-w-0 space-y-6 pb-28 md:pb-0">
     <div>
-      <h1 className="text-3xl font-bold text-escalada-texto">Bem-vindo, {stats.usuarioLogado}!</h1>
-      <p className="text-gray-500 mt-1">Panorama baseado nos dados agregados do servidor.</p>
+      <h1 className="break-words text-3xl font-bold text-sia-tinta">Bem-vindo, {stats.usuarioLogado}!</h1>
+      <p className="mt-1 text-sia-texto-sec">Panorama baseado nos dados agregados do servidor.</p>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {cards.map((card) => <div key={card.label} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-        <div className="flex items-center gap-3 text-escalada-azul mb-2"><Users size={22} /><p className="text-sm font-medium text-gray-500">{card.label}</p></div>
-        <p className="text-2xl font-bold text-escalada-texto">{card.value}</p>
-      </div>)}
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-        <div className="flex items-center gap-3 text-escalada-vermelho mb-2"><CalendarDays size={22} /><p className="text-sm font-medium text-gray-500">Próximo Encontro</p></div>
-        <p className="text-xl font-bold text-escalada-texto">{nextEncounter?.nome || "Nenhum encontro futuro"}</p>
-        {nextEncounter && <p className="text-sm text-gray-500 mt-1">{nextEncounter.data}</p>}
-      </div>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card) => <Card key={card.label} className="min-w-0 p-5">
+        <div className="mb-3 flex items-center gap-3 text-sia-acao"><SiaIcon name={card.label === "Fichas pendentes" ? "ficha" : "alpinistas"} /><p className="text-sm font-medium text-sia-texto-sec">{card.label}</p></div>
+        <p className="text-2xl font-bold text-sia-tinta">{card.value}</p>
+      </Card>)}
+      <Card className="min-w-0 p-5">
+        <div className="mb-3 flex items-center gap-3 text-sia-acao"><SiaIcon name="calendario" /><p className="text-sm font-medium text-sia-texto-sec">Próximo Encontro</p></div>
+        <p className="break-words text-xl font-bold text-sia-tinta">{nextEncounter?.nome || "Nenhum encontro futuro"}</p>
+        {nextEncounter && <p className="mt-1 text-sm text-sia-texto-sec">{nextEncounter.data}</p>}
+      </Card>
     </div>
 
-    <div className="bg-white p-6 rounded-2xl border border-gray-100">
-      <h2 className="text-lg font-bold text-escalada-texto mb-3">Consultar módulos</h2>
-      <div className="flex flex-wrap gap-4">
-        <Link href="/alpinistas" className="text-escalada-azul hover:underline flex items-center gap-1">Alpinistas <ArrowRight size={16} /></Link>
-        <Link href="/encontros" className="text-escalada-azul hover:underline flex items-center gap-1">Encontros <ArrowRight size={16} /></Link>
+    <Card className="p-5">
+      <h2 className="mb-3 text-lg font-bold text-sia-tinta">Consultar módulos</h2>
+      <div className="flex flex-wrap gap-x-4">
+        <Link href="/alpinistas" className="inline-flex min-h-11 items-center text-sia-acao hover:underline">Alpinistas</Link>
+        <Link href="/encontros" className="inline-flex min-h-11 items-center text-sia-acao hover:underline">Encontros</Link>
+        <Link href="/calendario" className="inline-flex min-h-11 items-center text-sia-acao hover:underline">Calendário</Link>
       </div>
-    </div>
+    </Card>
   </div>;
 }
