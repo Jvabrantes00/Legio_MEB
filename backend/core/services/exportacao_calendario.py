@@ -478,7 +478,7 @@ def publicar_calendario(
     periodo,
     layout,
     ano,
-    mes,
+    mes=None,
     autor,
 ):
     publicado_em = timezone.now()

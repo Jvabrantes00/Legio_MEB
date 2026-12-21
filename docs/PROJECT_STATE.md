@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-20 (BUG-CAL-01)
+
+L3b publicado em `a4b6263`; corrige a publicação anual do Calendário (mes opcional no serviço).
+
 ## Atualização de 2026-12-20 (identidade visual: L3b3)
 
 L3b2 publicado em `60f0f47`; L3b3 redesenha o novo compromisso e o editor da agenda. L3c em diante não autorizados.

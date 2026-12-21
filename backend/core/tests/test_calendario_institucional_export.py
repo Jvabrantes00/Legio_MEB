@@ -373,6 +373,55 @@ class PublicacaoCalendarioServiceTests(TestCase):
         self.assertEqual(list(Path(self.temp_media.name).rglob('*.pdf')), [])
 
 
+    def test_publicacoes_anuais_preservam_publicacao_mensal(self):
+        mensal = self._publicar()
+        mensal.refresh_from_db()
+        dados_mensal = (mensal.arquivo_pdf.name, mensal.sha256, mensal.snapshot)
+        with mensal.arquivo_pdf.open('rb') as arquivo:
+            bytes_mensal = arquivo.read()
+
+        for layout in ('MENSAL', 'ANUAL_RESUMIDO'):
+            with self.subTest(layout=layout), patch.object(
+                exportacao, 'carregar_logo_oficial', return_value=TEST_LOGO,
+            ):
+                anual = exportacao.publicar_calendario(
+                    escopo='PUBLICO', periodo='ANO', layout=layout,
+                    ano=2027, autor=self.user,
+                )
+                anual.refresh_from_db()
+                self.assertEqual(anual.periodo, 'ANUAL')
+                self.assertEqual(anual.layout, layout)
+                self.assertIsNone(anual.mes)
+                self.assertTrue(anual.arquivo_pdf.storage.exists(anual.arquivo_pdf.name))
+                mensal.refresh_from_db()
+                self.assertEqual(
+                    (mensal.arquivo_pdf.name, mensal.sha256, mensal.snapshot),
+                    dados_mensal,
+                )
+                with mensal.arquivo_pdf.open('rb') as arquivo:
+                    self.assertEqual(arquivo.read(), bytes_mensal)
+
+    def test_falhas_anuais_nao_deixam_registro_nem_arquivo(self):
+        for layout in ('MENSAL', 'ANUAL_RESUMIDO'):
+            for falha in ('render', 'banco'):
+                with self.subTest(layout=layout, falha=falha):
+                    alvo = (
+                        patch.object(exportacao, 'renderizar_pdf', side_effect=RuntimeError('falha'))
+                        if falha == 'render' else
+                        patch.object(PublicacaoCalendarioInstitucional, 'save', side_effect=IntegrityError('falha'))
+                    )
+                    erro = RuntimeError if falha == 'render' else IntegrityError
+                    with patch.object(
+                        exportacao, 'carregar_logo_oficial', return_value=TEST_LOGO,
+                    ), alvo, self.assertRaises(erro):
+                        exportacao.publicar_calendario(
+                            escopo='PUBLICO', periodo='ANO', layout=layout,
+                            ano=2027, autor=self.user,
+                        )
+                    self.assertFalse(PublicacaoCalendarioInstitucional.objects.exists())
+                    self.assertEqual(list(Path(self.temp_media.name).rglob('*.pdf')), [])
+
+
 class PublicacaoCalendarioConstraintTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(username='autor')
@@ -553,6 +602,76 @@ class PublicacaoCalendarioApiTests(APITestCase):
                         format='json',
                     )
                 self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+
+    def test_publicacoes_anuais_por_escopo_e_layout(self):
+        self.client.force_authenticate(self.diretoria)
+        renderizar = exportacao.renderizar_documento
+        paginas = []
+
+        def registrar_documento(*args, **kwargs):
+            documento = renderizar(*args, **kwargs)
+            paginas.append(len(documento.pages))
+            return documento
+
+        with patch.object(
+            exportacao, 'carregar_logo_oficial', return_value=TEST_LOGO,
+        ), patch.object(exportacao, 'renderizar_documento', side_effect=registrar_documento):
+            for escopo in ('PUBLICO', 'INTERNO'):
+                for layout, sufixo, quantidade in (
+                    ('MENSAL', 'mensal', 12),
+                    ('ANUAL_RESUMIDO', 'resumido', 1),
+                ):
+                    with self.subTest(escopo=escopo, layout=layout):
+                        resposta = self.client.post(self.publicacoes_url, {
+                            'escopo': escopo, 'periodo': 'ANO',
+                            'layout': layout, 'ano': 2027,
+                        }, format='json')
+                        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+                        publicacao = PublicacaoCalendarioInstitucional.objects.get(
+                            pk=resposta.json()['id'],
+                        )
+                        self.assertEqual(publicacao.periodo, 'ANUAL')
+                        self.assertEqual(publicacao.layout, layout)
+                        self.assertEqual(publicacao.escopo, escopo)
+                        self.assertIsNone(publicacao.mes)
+                        self.assertIn('/2027/anual/', publicacao.arquivo_pdf.name)
+                        with publicacao.arquivo_pdf.open('rb') as arquivo:
+                            conteudo = arquivo.read()
+                        self.assertEqual(hashlib.sha256(conteudo).hexdigest(), publicacao.sha256)
+                        self.assertEqual(paginas[-1], quantidade)
+                        download = self.client.get(resposta.json()['download_url'])
+                        self.assertEqual(download.status_code, status.HTTP_200_OK)
+                        self.assertEqual(b''.join(download.streaming_content), conteudo)
+                        self.assertIn(
+                            f'calendario-{escopo.lower()}-2027-{sufixo}.pdf',
+                            download['Content-Disposition'],
+                        )
+
+    def test_previews_anuais_nao_persistem(self):
+        self.client.force_authenticate(self.diretoria)
+        with patch.object(exportacao, 'carregar_logo_oficial', return_value=TEST_LOGO):
+            for layout in ('MENSAL', 'ANUAL_RESUMIDO'):
+                with self.subTest(layout=layout):
+                    resposta = self.client.get(self.preview_url, {
+                        'escopo': 'PUBLICO', 'periodo': 'ANO',
+                        'layout': layout, 'ano': 2027,
+                    })
+                    self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+                    self.assertTrue(b''.join(resposta.streaming_content).startswith(b'%PDF-'))
+                    self.assertFalse(PublicacaoCalendarioInstitucional.objects.exists())
+                    self.assertEqual(list(Path(self.temp_media.name).rglob('*.pdf')), [])
+
+    def test_papel_sem_gestao_nao_publica_anual(self):
+        self.client.force_authenticate(self.comunicacao)
+        for layout in ('MENSAL', 'ANUAL_RESUMIDO'):
+            with self.subTest(layout=layout):
+                resposta = self.client.post(self.publicacoes_url, {
+                    'escopo': 'PUBLICO', 'periodo': 'ANO',
+                    'layout': layout, 'ano': 2027,
+                }, format='json')
+                self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertFalse(PublicacaoCalendarioInstitucional.objects.exists())
+        self.assertEqual(list(Path(self.temp_media.name).rglob('*.pdf')), [])
 
     def test_anonimo_recebe_401(self):
         self.client.force_authenticate(user=None)
