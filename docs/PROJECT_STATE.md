@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-22 (layout da aba Encontristas)
+
+O layout da Visão geral foi publicado em `86d83e0`; este pacote aplica o layout à aba Encontristas e mantém o bloco legado. Demais abas e lote 3 não autorizados.
+
 ## Atualização de 2026-12-22 (layout da Visão geral do Encontro)
 
 Lote 2A publicado em `be9e122`; esta amostra aplica o layout ao cabeçalho, às abas e à Visão geral; demais abas e lote 3 não autorizados.

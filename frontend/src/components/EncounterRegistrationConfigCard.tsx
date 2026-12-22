@@ -12,6 +12,9 @@ import {
 } from "../lib/encounter-workspace-contract";
 import { errorMessage, readApiError } from "../lib/form-api-error";
 import { siaFetch } from "../lib/sia-api";
+import { Button } from "./ui/Button";
+import { Card } from "./ui/Card";
+import { StatusChip } from "./ui/StatusChip";
 
 const EMPTY_DRAFT: EncounterRegistrationConfigDraft = {
   capacidade: "",
@@ -176,38 +179,32 @@ export function EncounterRegistrationConfigCard({ encontroId }: { encontroId: st
     }
   }
 
-  if (loading) return <section className="mb-6 rounded-xl border p-5">Carregando inscrições...</section>;
-  if (loadError) return <section className="mb-6 rounded-xl border border-sia-vermelho-texto p-5 text-sia-vermelho-texto">{loadError}</section>;
+  if (loading) return <Card className="mb-6 p-5">Carregando inscrições...</Card>;
+  if (loadError) return <Card className="mb-6 p-5 text-sia-vermelho-texto">{loadError}</Card>;
   if (!capabilities?.consultar_inscricoes || config === null) return null;
 
   const showForm = editing;
   return (
-    <section className="mb-6 rounded-xl border border-sia-linha bg-sia-nevoa p-5" aria-labelledby="registration-config-title">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <Card role="region" className="mb-6 p-5" aria-labelledby="registration-config-title">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div>
-          <h2 id="registration-config-title" className="text-xl font-bold text-sia-tinta">Inscrições</h2>
+          <div className="flex flex-wrap items-center gap-3"><h2 id="registration-config-title" className="text-xl font-bold text-sia-tinta">Inscrições</h2>{config.configurado && !showForm ? <StatusChip status={config.status_janela === "abertas" ? "confirmado" : config.status_janela === "ainda_nao_abriu" ? "preparacao" : "neutro"}>{STATUS_LABELS[config.status_janela]}</StatusChip> : null}</div>
           {!config.configurado && <p className="mt-1 font-semibold text-sia-atencao-texto">Não configuradas</p>}
           {!config.configurado && <p className="mt-1 text-sm text-sia-atencao-texto">Inscrições ainda não configuradas.</p>}
         </div>
-        {!showForm && capabilities.configurar_inscricoes && (
-          <button type="button" onClick={() => setEditing(true)} className="min-h-11 rounded-lg border bg-sia-branco px-3 py-2 text-sm font-semibold">
-            Editar configuração
-          </button>
+        {config.configurado && !showForm && (
+          <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 text-sm text-sia-tinta">
+            <p><strong>Período:</strong> {formatDateTime(config.inscricoes_abrem_em)} — {formatDateTime(config.inscricoes_encerram_em)}</p>
+            <p><strong>Capacidade:</strong> {config.capacidade}</p>
+            <p><strong>Faixa etária:</strong> <span>{config.idade_minima} a {config.idade_maxima} anos</span></p>
+            <p className="min-w-0 break-all"><strong>Link:</strong> /inscricoes/{config.public_id}</p>
+          </div>
         )}
-      </div>
-
-      {config.configurado && !showForm && (
-        <div className="mt-4 space-y-2 text-sm text-sia-tinta">
-          <p><strong>Capacidade:</strong> {config.capacidade}</p>
-          <p><strong>Faixa etária:</strong> {config.idade_minima} a {config.idade_maxima} anos</p>
-          <p><strong>Período:</strong> {formatDateTime(config.inscricoes_abrem_em)} — {formatDateTime(config.inscricoes_encerram_em)}</p>
-          <p><strong>Status:</strong> {STATUS_LABELS[config.status_janela]}</p>
-          <p className="break-all"><strong>Link:</strong> /inscricoes/{config.public_id}</p>
-          <button type="button" onClick={() => void copyLink()} className="min-h-11 rounded-lg border bg-sia-branco px-3 py-2 font-semibold">
-            Copiar link
-          </button>
+        <div className="flex flex-wrap gap-2 sm:ml-auto">
+          {config.configurado && !showForm && <Button variante="secundario" onClick={() => void copyLink()}>Copiar link</Button>}
+          {!showForm && capabilities.configurar_inscricoes && <Button variante="secundario" onClick={() => setEditing(true)} className="text-sm">Editar configuração</Button>}
         </div>
-      )}
+      </div>
 
       {!config.configurado && !capabilities.configurar_inscricoes && (
         <p className="mt-3 text-sm text-sia-texto-sec">A configuração deve ser realizada por um usuário autorizado.</p>
@@ -235,6 +232,6 @@ export function EncounterRegistrationConfigCard({ encontroId }: { encontroId: st
           </div>
         </form>
       )}
-    </section>
+    </Card>
   );
 }

@@ -343,7 +343,7 @@ describe("Workspace canônico do Encontro", () => {
     expect(renderTeam).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole("tab", { name: "Encontristas" }));
-    expect(renderEncontristas).toHaveBeenCalledWith(capabilities);
+    expect(renderEncontristas).toHaveBeenCalledWith(capabilities, summary);
     expect(renderPreEncounter).not.toHaveBeenCalled();
     expect(renderTeam).not.toHaveBeenCalled();
     await user.click(screen.getByRole("tab", { name: "Equipe e Formação" }));

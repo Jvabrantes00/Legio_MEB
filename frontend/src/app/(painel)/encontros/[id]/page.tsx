@@ -91,8 +91,8 @@ function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onRelo
             encontroId={encontroId}
             activeTab={section}
             onTabChange={setSection}
-            renderEncontristas={(workspaceCapabilities) => (
-                <EncounterCandidatesPanel encontroId={encontroId} capabilities={workspaceCapabilities} />
+            renderEncontristas={(workspaceCapabilities, resumo) => (
+                <EncounterCandidatesPanel encontroId={encontroId} capabilities={workspaceCapabilities} resumo={resumo} />
             )}
             renderPreEncounter={() => (
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
@@ -582,13 +582,13 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                     {capabilities.acessar_grupos_cores && <EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} />}
                 </>
             )}
-            renderEncontristas={(workspaceCapabilities) => (
+            renderEncontristas={(workspaceCapabilities, resumo) => (
                 <div className="space-y-6">
                     <EncounterRegistrationConfigCard encontroId={encontroId} />
-                    <EncounterCandidatesPanel encontroId={encontroId} capabilities={workspaceCapabilities} />
+                    <EncounterCandidatesPanel encontroId={encontroId} capabilities={workspaceCapabilities} resumo={resumo} />
                     <section
                         aria-labelledby="legacy-candidate-operations-title"
-                        className="bg-sia-branco p-6 rounded-2xl shadow-sm border border-sia-linha min-h-[400px]"
+                        className="rounded-sia-card border border-sia-linha bg-sia-branco p-4 sm:p-6"
                     >
                         <header className="mb-6 border-b pb-4">
                             <h2 id="legacy-candidate-operations-title" className="text-xl font-bold text-sia-tinta">
@@ -599,13 +599,13 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                             </p>
                         </header>
                         <div className="animate-in fade-in duration-300">
-                        <div className="flex justify-between items-center mb-6 border-b pb-4">
+                        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-sia-linha pb-4">
                             <div>
                                 <h2 className="text-xl font-bold text-sia-tinta">Inscrições Pendentes</h2>
                                 <p className="text-sm text-sia-texto-sec mt-1">Selecione os jovens que confirmaram presença no encontro.</p>
                             </div>
 
-                            <div className="flex gap-2">
+                            <div className="flex flex-wrap gap-2">
                                 <button
                                     onClick={() => { setModoLista("pendentes"); setSelecionados([]); }}
                                     className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm ${modoLista === "pendentes" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}
@@ -638,9 +638,9 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                         <p className="text-sia-texto-sec">Não há inscrições pendentes.</p>
                                     </div>
                                 ) : (
-                                    <div className="overflow-x-auto lg:overflow-x-visible border border-sia-linha rounded-xl">
-                                        <table className="w-full text-left">
-                                            <thead className="bg-sia-nevoa border-b border-sia-linha text-sm text-sia-texto-sec uppercase">
+                                    <div className="border border-sia-linha rounded-xl">
+                                        <table className="block w-full text-left sm:table">
+                                            <thead className="sr-only bg-sia-nevoa border-b border-sia-linha text-sm text-sia-texto-sec uppercase sm:not-sr-only sm:table-header-group">
                                                 <tr>
                                                     <th className="px-4 py-3 w-10 text-center"> <Users size={16} className="mx-auto" /> </th>
                                                     <th className="px-4 py-3 font-semibold">Nome</th>
@@ -648,10 +648,10 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                     <th className="px-6 py-3 font-semibold">Idade / Nasc</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-sia-linha">
+                                            <tbody className="block divide-y divide-sia-linha sm:table-row-group">
                                                 {pendentes.map((alpinista) => (
-                                                    <tr key={alpinista.id} className="hover:bg-sia-suave transition-colors cursor-pointer" onClick={() => toggleSelecao(alpinista.id)}>
-                                                        <td className="px-4 py-4 text-center">
+                                                    <tr key={alpinista.id} className="grid grid-cols-[auto_minmax(0,1fr)] items-center hover:bg-sia-suave transition-colors cursor-pointer sm:table-row" onClick={() => toggleSelecao(alpinista.id)}>
+                                                        <td className="px-4 py-4 text-center sm:table-cell">
                                                             <input 
                                                                 type="checkbox"
                                                                 checked={selecionados.includes(alpinista.id)}
@@ -660,13 +660,13 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                                 onClick={ (e) => e.stopPropagation() }
                                                             />
                                                         </td>
-                                                        <td className="px-4 py-4 font-medium text-sia-tinta">{alpinista.nome}</td>
-                                                        <td className="px-4 py-4 text-sm text-sia-texto-sec">
-                                                            {alpinista.telefone} <br />
+                                                        <td className="min-w-0 px-4 py-4 sm:table-cell font-medium text-sia-tinta"><span aria-hidden="true" className="mr-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-sia-suave text-sm font-bold text-sia-acao-forte">{alpinista.nome.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>{alpinista.nome}</td>
+                                                        <td className="col-span-2 block px-4 py-2 sm:table-cell sm:py-4 text-sm text-sia-texto-sec">
+                                                            <span className="font-semibold sm:hidden">Contato: </span>{alpinista.telefone} <br />
                                                             <span className="text-xs text-sia-texto-sec">{alpinista.email}</span>
                                                         </td>
-                                                        <td className="px-4 py-4 text-sm text-sia-texto-sec">
-                                                            {alpinista.dataNascimento || "-"}
+                                                        <td className="col-span-2 block px-4 py-2 sm:table-cell sm:py-4 text-sm text-sia-texto-sec">
+                                                            <span className="font-semibold sm:hidden">Idade / Nasc: </span>{alpinista.dataNascimento || "-"}
                                                         </td>
                                                     </tr>
                                                 ))}

@@ -117,7 +117,7 @@ describe("integração Workspace e Encontristas", () => {
     await screen.findByText("Página 1");
     await user.click(screen.getByRole("button", { name: "Próxima página" }));
     await screen.findByText("Página 2");
-    await user.selectOptions(screen.getByLabelText("Situação"), "APTO");
+    await user.click(screen.getByRole("button", { name: "Apto" }));
     await waitFor(() => expect(candidatePaths().at(-1)).toBe(`${base}encontristas/?page=1&search=Pessoa&situacao=APTO`));
     await screen.findByText("Página 1");
     await user.click(screen.getByRole("button", { name: "Próxima página" }));

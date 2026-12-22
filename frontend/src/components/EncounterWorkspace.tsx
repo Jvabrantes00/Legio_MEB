@@ -33,7 +33,7 @@ type EncounterWorkspaceProps = {
   encontroId: string;
   activeTab: EncounterWorkspaceTab;
   onTabChange: (tab: EncounterWorkspaceTab) => void;
-  renderEncontristas?: (capabilities: EncounterWorkspaceCapabilities) => ReactNode;
+  renderEncontristas?: (capabilities: EncounterWorkspaceCapabilities, summary: EncounterWorkspaceSummary | null) => ReactNode;
   renderPreEncounter?: () => ReactNode;
   renderTeam?: (capabilities: EncounterWorkspaceCapabilities, equipes: EncounterWorkspaceSummary["equipes"] | null, resumoErro: string | null, context: { tipo: string; lifecycle: string } | null) => ReactNode;
 };
@@ -315,7 +315,7 @@ export function EncounterWorkspace({
                 <button type="button" onClick={() => void loadSummary()} className="mt-2 font-semibold underline">Tentar novamente</button>
               </div>
             ) : <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec">Visão geral indisponível.</p>} />
-        ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities)
+        ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities, summary)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
               : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} saude={capabilities.acessar_saude_quadrante} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />

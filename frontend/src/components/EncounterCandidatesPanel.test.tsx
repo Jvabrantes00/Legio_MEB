@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { EncounterCandidatesPanel } from "./EncounterCandidatesPanel";
 import { siaFetch } from "../lib/sia-api";
-import type { EncounterWorkspaceCapabilities } from "../lib/encounter-workspace-contract";
+import type { EncounterWorkspaceCapabilities, EncounterWorkspaceSummary } from "../lib/encounter-workspace-contract";
 
 vi.mock("../lib/sia-api", () => ({ siaFetch: vi.fn() }));
 
@@ -87,6 +87,16 @@ describe("consulta canônica de Encontristas", () => {
     mockedFetch.mockReset();
   });
   afterEach(() => cleanup());
+
+  it("mostra contagens nos filtros apenas quando há resumo", () => {
+    mockedFetch.mockResolvedValue(json(page()));
+    const resumo = { encontristas: { inscricoes_recebidas: 8, pendentes: 3, confirmados: 2, total_funil: 8, por_situacao: { INSCRITO: 1, CANCELADO: 2, AGUARDANDO_DECISAO: 3, APTO: 4, NAO_APTO: 5, CONFIRMADO: 6 } }, pre_encontro: { capacidade: null, quantidade_checkins: 0 } } as EncounterWorkspaceSummary;
+    const { rerender } = render(<EncounterCandidatesPanel encontroId="37" capabilities={summaryCapabilities} resumo={resumo} />);
+    for (const name of ["Todos 8", "Inscrito 1", "Cancelado 2", "Aguardando decisão 3", "Apto 4", "Não apto 5", "Confirmado 6"]) expect(screen.getByRole("button", { name })).toBeTruthy();
+    rerender(<EncounterCandidatesPanel encontroId="37" capabilities={summaryCapabilities} />);
+    expect(screen.getByRole("button", { name: "Todos" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Apto" })).toBeTruthy();
+  });
 
   it("aplica default deny sem capabilities válidas ou autorizadas", () => {
     const { rerender } = render(
@@ -194,7 +204,7 @@ describe("consulta canônica de Encontristas", () => {
 
     await user.type(screen.getByLabelText("Buscar por nome ou telefone"), "  Pessoa  ");
     await user.click(screen.getByRole("button", { name: "Buscar" }));
-    await user.selectOptions(screen.getByLabelText("Situação"), "APTO");
+    await user.click(screen.getByRole("button", { name: "Apto" }));
     await user.selectOptions(screen.getByLabelText("Origem"), "PESSOA");
 
     await waitFor(() => expect(mockedFetch).toHaveBeenLastCalledWith(
