@@ -253,6 +253,14 @@ describe("Workspace canônico do Encontro", () => {
     expect(screen.getByText("Conteúdo de Pré-Encontro")).toBeTruthy();
   });
 
+  it("não monta a visão geral nem duplica a Agenda sem acesso ao resumo", async () => {
+    arrange({ ...capabilities, consultar_resumo: false, acessar_formacao: false });
+    render(<EncounterWorkspace encontroId="37" activeTab="visao-geral" onTabChange={vi.fn()} renderEncontristas={() => <p>Encontristas</p>} />);
+    await screen.findByTestId("workspace-tabs-scroll");
+    expect(screen.getAllByTestId("calendar-top")).toHaveLength(1);
+    expect(screen.queryByTestId("workspace-overview")).toBeNull();
+  });
+
   it("mantém a Agenda no topo quando não há acesso ao resumo", async () => {
     arrange({ ...capabilities, consultar_resumo: false, acessar_formacao: false });
     render(<WorkspaceHarness />);

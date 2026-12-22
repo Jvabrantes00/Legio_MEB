@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-22 (testes instáveis)
+
+O layout da Formação foi publicado em `c00e844`; este pacote corrige a Agenda montada em duplicidade no Workspace sem resumo e a ordem de foco em um teste do Quadrante.
+
 ## Atualização de 2026-12-22 (layout da Formação)
 
 O layout de Equipes e Convites foi publicado em `d5c1355`; este pacote aplica o layout à Formação; demais abas e lote 3 não autorizados.

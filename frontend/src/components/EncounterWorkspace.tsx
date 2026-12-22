@@ -307,7 +307,7 @@ export function EncounterWorkspace({
             <button type="button" onClick={() => void loadContext()} className="mt-2 font-semibold underline">Tentar novamente</button>
           </div>
         ) : null}
-        {!tabs.length ? <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec" role="status">Nenhuma área disponível para o seu papel neste Encontro.</p> : activeTab === "visao-geral" ? (
+        {!tabs.length ? <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec" role="status">Nenhuma área disponível para o seu papel neste Encontro.</p> : activeTab === "visao-geral" ? capabilities.consultar_resumo ? (
           <EncounterWorkspaceOverview summary={summary} capabilities={capabilities} encontroId={encontroId} tabs={tabs} onTabChange={onTabChange} pending={summaryLoading ? <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec" role="status">Carregando Visão geral...</p>
             : summaryError ? (
               <div className="rounded-xl border border-sia-vermelho-texto bg-sia-recusado-fundo p-4 text-sia-vermelho-texto" role="alert">
@@ -315,7 +315,7 @@ export function EncounterWorkspace({
                 <button type="button" onClick={() => void loadSummary()} className="mt-2 font-semibold underline">Tentar novamente</button>
               </div>
             ) : <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec">Visão geral indisponível.</p>} />
-        ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities, summary)
+        ) : null : activeTab === "encontristas" ? renderEncontristas?.(capabilities, summary)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
               : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} saude={capabilities.acessar_saude_quadrante} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />

@@ -282,6 +282,7 @@ it.each(["Cancelar", "Escape"])("%s fecha a confirmação e devolve foco", async
   render(<EncounterQuadranteSection encontroId={action === "Cancelar" ? 26 : 27} gerar exigirJustificativa={false} context={context} />);
   await screen.findByText(/Versão 2/); fireEvent.click(screen.getByRole("button", { name: "Gerar Quadrante" }));
   const dialog = await screen.findByRole("dialog");
+  await waitFor(() => expect(document.activeElement).toBe(dialog));
   expect(dialog.hasAttribute("aria-modal")).toBe(false);
   if (action === "Cancelar") fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
   else fireEvent.keyDown(dialog, { key: "Escape" });
