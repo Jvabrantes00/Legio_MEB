@@ -82,3 +82,32 @@ describe("painel de equipes", () => {
     expect(screen.getByText("Canônicos preexistentes — não ativos no modelo LEGADO")).toBeTruthy();
   });
 });
+
+describe("seções e situações do painel", () => {
+  beforeEach(() => fetchMock.mockReset());
+  afterEach(cleanup);
+
+  it("mantém equipes visíveis na seção equipes e montadas na seção convites", async () => {
+    fetchMock.mockResolvedValue(json([team]));
+    const view = render(<EncounterTeamPanel encontroId={2} capabilities={caps} equipes={equipes} secao="equipes" />);
+    const pessoa = await screen.findByText("Pessoa Exemplo — Alocado");
+    expect(pessoa.closest("[hidden]")).toBeNull();
+    view.rerender(<EncounterTeamPanel encontroId={2} capabilities={caps} equipes={equipes} secao="convites" />);
+    expect(pessoa.closest("[hidden]")).toBeTruthy();
+    expect(screen.getByText("Pessoa Exemplo — Alocado")).toBe(pessoa);
+    expect(screen.getByText("Equipes", { selector: "h2" }).closest("[hidden]")).toBeTruthy();
+  });
+
+  it("classifica os cartões respeitando a prioridade dos motivos", async () => {
+    const acima = { ...team, id: 2, nome: "Equipe acima", capacidade: { resultado: "AVISO", motivos: [{ codigo: "CAPACIDADE_MAXIMA_EXCEDIDA", categoria: "AVISO", mensagem: "Acima" }] } };
+    const completa = { ...team, id: 3, nome: "Equipe completa", capacidade: { resultado: "ELEGIVEL", motivos: [] } };
+    const sem = { ...completa, id: 4, nome: "Equipe sem referência", capacidade_maxima_recomendada: null };
+    fetchMock.mockResolvedValue(json([team, acima, completa, sem]));
+    render(<EncounterTeamPanel encontroId={2} capabilities={caps} equipes={equipes} secao="equipes" />);
+    await screen.findByText("Equipe acima");
+    expect(screen.getByText("Acima da referência")).toBeTruthy();
+    expect(screen.getAllByText("Abaixo da referência").length).toBeGreaterThan(0);
+    expect(screen.getByText("Completa")).toBeTruthy();
+    expect(screen.getByText("Sem referência")).toBeTruthy();
+  });
+});

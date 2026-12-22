@@ -169,9 +169,13 @@ describe("integração de Encontristas no Workspace", () => {
     render(<DetalhesEncontro />);
     expect(await screen.findByTestId("formation-section")).toBeTruthy();
     const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Equipes" }));
     await user.click(screen.getByRole("button", { name: "Visão canônica" }));
+    await user.click(screen.getByRole("button", { name: "Formação" }));
     expect(screen.getByTestId("formation-section").closest("[hidden]")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Equipes" }));
     await user.click(screen.getByRole("button", { name: "Matriz legada" }));
+    await user.click(screen.getByRole("button", { name: "Formação" }));
     expect(screen.getByTestId("formation-section").closest("[hidden]")).toBeNull();
   });
 

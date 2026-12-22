@@ -9,6 +9,7 @@ import { useSiaSession } from "../../../../components/SiaSessionProvider";
 import { ConfirmedAlpinistasTable } from "../../../../components/ConfirmedAlpinistasTable";
 import { EncounterCandidatesPanel } from "../../../../components/EncounterCandidatesPanel";
 import { EncounterTeamPanel } from "../../../../components/encounter-team/EncounterTeamPanel";
+import { EncounterTeamShortcuts } from "../../../../components/encounter-team/EncounterTeamShortcuts";
 import { EncounterTeamSetup } from "../../../../components/encounter-team/EncounterTeamSetup";
 import { EncounterFormationSection } from "../../../../components/encounter-formation/EncounterFormationSection";
 import { EncounterColorGroupsSection } from "../../../../components/encounter-color-groups/EncounterColorGroupsSection";
@@ -83,6 +84,7 @@ type PreEncounterAccessProps = {
 };
 
 function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onReloadPreCapabilities }: PreEncounterAccessProps) {
+    const { session } = useSiaSession();
     const params = useParams<{ id: string }>();
     const encontroId = params.id;
     const [section, setSection] = useState<EncounterWorkspaceTab>("visao-geral");
@@ -98,11 +100,11 @@ function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onRelo
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
             renderTeam={(capabilities, equipes, resumoErro, context) => (
-                <>
-                    {capabilities.acessar_equipes && <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />}
-                    {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
-                    {capabilities.acessar_grupos_cores && <EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} />}
-                </>
+                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : []), ...(capabilities.acessar_grupos_cores ? [{ id: "grupos" as const, rotulo: "Grupos por cor" }] : [])]}>{(ativa) => <>
+                    {capabilities.acessar_equipes && <div hidden={ativa !== "equipes" && ativa !== "convites"}><EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} secao={ativa === "convites" ? "convites" : "equipes"} /></div>}
+                    {capabilities.acessar_formacao && <div hidden={ativa !== "formacao"}><EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} /></div>}
+                    {capabilities.acessar_grupos_cores && <div hidden={ativa !== "grupos"}><EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} /></div>}
+                </>}</EncounterTeamShortcuts>
             )}
         />
     );
@@ -400,16 +402,16 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
             renderPreEncounter={() => (
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
-            renderTeam={(capabilities, equipes, resumoErro, context) => (
-                <>
-                    {capabilities.acessar_equipes && (() => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return <>
-                    <div role="group" aria-label="Visão de equipes" className="flex flex-wrap gap-2 mb-4">
+            renderTeam={(capabilities, equipes, resumoErro, context) => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return (
+                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) && visaoEfetiva === "canonica" ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : []), ...(capabilities.acessar_grupos_cores ? [{ id: "grupos" as const, rotulo: "Grupos por cor" }] : [])]}>{(ativa) => <>
+                    {capabilities.acessar_equipes && <>
+                    <div hidden={ativa !== "equipes"}><div role="group" aria-label="Visão de equipes" className="flex flex-wrap gap-2 mb-4">
                         <button type="button" aria-pressed={visaoEfetiva === "legada"} onClick={() => setVisaoEquipe({ encontroId, visao: "legada" })} className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sia-acao ${visaoEfetiva === "legada" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}>Matriz legada</button>
                         <button type="button" aria-pressed={visaoEfetiva === "canonica"} onClick={() => setVisaoEquipe({ encontroId, visao: "canonica" })} className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sia-acao ${visaoEfetiva === "canonica" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}>Visão canônica</button>
                     </div>
-                    {visaoEfetiva === "canonica" && <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />}
-                    {visaoEfetiva === "legada" && equipes?.modelo_equipes === "LEGADO" && canManageInstitutionalCalendar(session) && <EncounterTeamSetup encontroId={Number(encontroId)} modelo="LEGADO" canActivate canPrepare={false} onChange={() => window.location.reload()} />}
-                    <div hidden={visaoEfetiva === "canonica"}>
+                    </div>{visaoEfetiva === "canonica" && <div hidden={ativa !== "equipes" && ativa !== "convites"}><EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} secao={ativa === "convites" ? "convites" : "equipes"} /></div>}
+                    <div hidden={ativa !== "equipes"}>{visaoEfetiva === "legada" && equipes?.modelo_equipes === "LEGADO" && canManageInstitutionalCalendar(session) && <EncounterTeamSetup encontroId={Number(encontroId)} modelo="LEGADO" canActivate canPrepare={false} onChange={() => window.location.reload()} />}</div>
+                    <div hidden={visaoEfetiva === "canonica" || ativa !== "equipes"}>
                 <div className="bg-sia-branco p-6 rounded-2xl shadow-sm border border-sia-linha min-h-[400px]">
                     <div className="animate-in fade-in duration-300 relative">
                         
@@ -428,7 +430,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                 Nenhuma função de trabalho cadastrada no sistema. (Ex: Cozinha, Apoio).
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                                 {funcoes.map((funcao) => {
                                     // Filtra os trabalhadores específicos deste card
                                     const trabalhadores = equipeTrabalho.filter(p => p.funcao?.id === funcao.id);
@@ -451,11 +453,11 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                     <ul className="space-y-3">
                                                         {trabalhadores.map((trab) => (
                                                             <li key={trab.id} className="flex justify-between items-center group p-1 -mx-1 hover:bg-sia-nevoa rounded transition-colors">
-                                                                <div className="flex items-center gap-2">
-                                                                    {/* BOTÃO DA COROA */}
+                                                                <div className="flex min-w-0 items-center gap-2">
+                                                                    <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sia-suave text-xs font-bold text-sia-tinta">{(trab.alpinista?.nome ?? "").trim().split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase()}</span>{/* BOTÃO DA COROA */}
                                                                     <button
                                                                         onClick={() => alternarCoordenador(trab.id, trab.coordenador)}
-                                                                        className={`transition-all duration-200 ${trab.coordenador ? 'opacity-100 grayscale-0 scale-110' : 'opacity-0 grayscale group-hover:opacity-100 hover:grayscale-0'}`}
+                                                                        className="min-h-11 min-w-11 rounded-lg text-sia-tinta focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"
                                                                         title={trab.coordenador ? "Remover Coordenação" : "Tornar Coordenador"}
                                                                     >
                                                                         👣
@@ -463,14 +465,14 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                                     
                                                                     {/* NOME DO ALPINISTA (Muda de cor se for coordenador) */}
                                                                     <span className={`text-sm ${trab.coordenador ? 'font-bold text-sia-acao' : 'font-semibold text-sia-tinta'}`}>
-                                                                        {trab.alpinista?.nome}
+                                                                        {trab.alpinista?.nome}{trab.coordenador && <span className="ml-1 text-xs text-sia-texto-sec">Coord.</span>}
                                                                     </span>
                                                                 </div>
                                                                 
                                                                 {/* BOTÃO DE REMOVER (X) */}
                                                                 <button 
                                                                     onClick={() => removerDaEquipe(trab.id)}
-                                                                    className="text-sia-vermelho-texto hover:text-sia-vermelho-texto opacity-0 group-hover:opacity-100 transition-opacity p-1"
+                                                                    className="min-h-11 min-w-11 rounded-lg text-sia-vermelho-texto focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao"
                                                                     title="Remover da Equipe"
                                                                 >
                                                                     ✕
@@ -493,7 +495,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                         setBuscaTemProxima(false);
                                                         setIsModalEquipeOpen(true);
                                                     }}
-                                                    className="w-full py-2 text-sm font-semibold text-sia-acao hover:bg-sia-suave rounded-lg transition-colors flex items-center justify-center gap-1"
+                                                    className="min-h-11 w-full py-2 text-sm font-semibold text-sia-acao hover:bg-sia-suave rounded-lg transition-colors flex items-center justify-center gap-1"
                                                 >
                                                     + Adicionar Membro
                                                 </button>
@@ -577,11 +579,11 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                     </div>
                 </div>
                     </div>
-                    </>; })()}
-                    {capabilities.acessar_formacao && <EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} />}
-                    {capabilities.acessar_grupos_cores && <EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} />}
-                </>
-            )}
+                    </>}
+                    {capabilities.acessar_formacao && <div hidden={ativa !== "formacao"}><EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} /></div>}
+                    {capabilities.acessar_grupos_cores && <div hidden={ativa !== "grupos"}><EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} /></div>}
+                </>}</EncounterTeamShortcuts>
+            ); }}
             renderEncontristas={(workspaceCapabilities, resumo) => (
                 <div className="space-y-6">
                     <EncounterRegistrationConfigCard encontroId={encontroId} />

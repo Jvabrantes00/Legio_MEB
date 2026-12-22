@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { buildWorkActionBody, buildWorkActionPath, parseEligibilityError, parseWorkSubstitution, type EncounterTeam, type WorkAction } from "../../lib/encounter-team/encounter-team-contract";
 import { siaFetch } from "../../lib/sia-api";
+import { Button } from "../ui/Button";
 
 export function EncounterTeamWorkActions({ trabalhoId, teams, currentRoleId, personName, candidates = [], canWithdraw = false, canResult = false, finalizado = false, disabled, onBusy, refresh }: { trabalhoId: number; teams: EncounterTeam[]; currentRoleId?: number; personName?: string; candidates?: { id: number; name: string }[]; canWithdraw?: boolean; canResult?: boolean; finalizado?: boolean; disabled?: boolean; onBusy?: (busy: boolean) => boolean; refresh?: () => void }) {
   const [action, setAction] = useState<WorkAction | null>(null);
@@ -56,7 +57,7 @@ export function EncounterTeamWorkActions({ trabalhoId, teams, currentRoleId, per
       {assessment && <div role="alert"><strong>{blocked ? "Bloqueios" : "Avisos"}</strong>{assessment.motivos.some((reason) => reason.codigo === "QUANTIDADE_ESTRUTURAL_EXCEDIDA") && <p>A função está sem vagas e nada foi alterado.</p>}<ul>{assessment.motivos.map((reason, index) => <li key={index}>{reason.mensagem}</li>)}</ul>{!blocked && <label><input className="min-h-11 min-w-11 accent-sia-acao" type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} /> Confirmo os avisos</label>}</div>}
       {message && <p role="alert">{message}</p>}
       {!blocked && <button className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco disabled:text-sia-desativado" ref={confirm} type="button" disabled={disabled || saving || (!!assessment && !confirmed)} onClick={() => void submit()}>Confirmar</button>}
-      <button className="min-h-11 rounded-lg border border-sia-linha bg-sia-branco px-4 py-2 font-semibold text-sia-tinta disabled:text-sia-desativado" type="button" disabled={saving} onClick={close}>Cancelar</button>
+      <Button variante="secundario" type="button" disabled={saving} onClick={close}>Cancelar</Button>
     </div>}
     {!action && message && <p role="status">{message}</p>}
   </div>;

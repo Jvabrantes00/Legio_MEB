@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-22 (layout de Equipes e Convites)
+
+O layout da aba Encontristas foi publicado em `1c71627`; este pacote aplica o layout a Equipes e Convites com atalhos por seção. Formação, demais abas e lote 3 não autorizados.
+
 ## Atualização de 2026-12-22 (layout da aba Encontristas)
 
 O layout da Visão geral foi publicado em `86d83e0`; este pacote aplica o layout à aba Encontristas e mantém o bloco legado. Demais abas e lote 3 não autorizados.

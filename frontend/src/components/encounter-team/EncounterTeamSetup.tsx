@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { parseActivation, parsePreparation, parseReadiness } from "../../lib/encounter-team/encounter-team-contract";
 import { siaFetch } from "../../lib/sia-api";
+import { Button } from "../ui/Button";
 import { readApiError } from "../../lib/form-api-error";
 
 type Props = { encontroId: number; modelo: "LEGADO" | "CANONICO"; canActivate: boolean; canPrepare: boolean; onChange: () => void };
@@ -49,9 +50,9 @@ export function EncounterTeamSetup({ encontroId, modelo, canActivate, canPrepare
     {modelo === "LEGADO" && canActivate && <>
       {!readiness && !error && <p role="status">Carregando prontidão...</p>}
       {readiness && <><p className="font-semibold text-sia-tinta">{readiness.elegivel ? "Encontro apto à ativação." : "Encontro inapto à ativação."}</p><ul className="space-y-1 text-sm text-sia-atencao-texto">{readiness.motivos.map((m) => <li key={m}>{motivos[m] ?? m}</li>)}</ul>
-        {readiness.elegivel && <div className="space-y-4"><label className="block text-sm font-medium text-sia-tinta">Justificativa <input className="min-h-11 mt-1 block w-full rounded-lg border border-sia-linha bg-sia-branco px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao" value={justificativa} onChange={(e) => setJustificativa(e.target.value)} /></label><label className="flex items-start gap-2 text-sm text-sia-tinta"><input className="min-h-11 min-w-11 mt-1" type="checkbox" checked={confirmado} onChange={(e) => setConfirmado(e.target.checked)} /> Confirmo a ativação do modelo canônico</label><button className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 text-sm font-semibold text-sia-branco focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" type="button" disabled={loading || !confirmado || !justificativa.trim()} onClick={() => void send("modelo-equipes")}>Ativar modelo canônico</button></div>}</>}
+        {readiness.elegivel && <div className="space-y-4"><label className="block text-sm font-medium text-sia-tinta">Justificativa <input className="min-h-11 mt-1 block w-full rounded-lg border border-sia-linha bg-sia-branco px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao" value={justificativa} onChange={(e) => setJustificativa(e.target.value)} /></label><label className="flex items-start gap-2 text-sm text-sia-tinta"><input className="min-h-11 min-w-11 mt-1" type="checkbox" checked={confirmado} onChange={(e) => setConfirmado(e.target.checked)} /> Confirmo a ativação do modelo canônico</label><Button type="button" disabled={loading || !confirmado || !justificativa.trim()} onClick={() => void send("modelo-equipes")}>Ativar modelo canônico</Button></div>}</>}
     </>}
-    {modelo === "CANONICO" && canPrepare && <button className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 text-sm font-semibold text-sia-branco focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" type="button" disabled={loading} onClick={() => void send("preparar-equipes")}>Preparar equipes</button>}
+    {modelo === "CANONICO" && canPrepare && <Button type="button" disabled={loading} onClick={() => void send("preparar-equipes")}>Preparar equipes</Button>}
     {loading && <p role="status" className="text-sm text-sia-texto-sec">Processando...</p>}{error && <p role="alert" className="rounded-lg border border-sia-vermelho-texto bg-sia-recusado-fundo px-4 py-3 text-sm text-sia-vermelho-texto">{error}</p>}{success && <p role="status" className="rounded-lg border border-sia-sucesso bg-sia-sucesso-fundo px-4 py-3 text-sm text-sia-sucesso">{success}</p>}
   </section>;
 }
