@@ -134,6 +134,7 @@ describe("Workspace canônico do Encontro", () => {
     arrange();
     const user = userEvent.setup();
     render(<WorkspaceHarness />);
+    await screen.findByText("Inscrições ainda não configuradas.");
     const overview = await screen.findByRole("tab", { name: "Visão geral" });
     const encontristas = screen.getByRole("tab", { name: "Encontristas" });
     expect(screen.getByRole("navigation", { name: "Áreas do Workspace" })).toBeTruthy();
@@ -143,8 +144,7 @@ describe("Workspace canônico do Encontro", () => {
     expect(screen.getByRole("heading", { name: "Encontro" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Pré-Encontro" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Equipe" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Calendário" })).toBeTruthy();
-    expect(screen.getByText("Casa de Encontros")).toBeTruthy();
+    expect(screen.getAllByText("Casa de Encontros").length).toBeGreaterThan(0);
     await user.click(encontristas);
     expect(overview.getAttribute("aria-selected")).toBe("false");
     expect(encontristas.getAttribute("aria-selected")).toBe("true");
@@ -178,7 +178,8 @@ describe("Workspace canônico do Encontro", () => {
     });
     render(<WorkspaceHarness />);
     expect(await screen.findByRole("heading", { name: "Escalada Serra Azul" })).toBeTruthy();
-    expect(screen.getByText("ESCALADA · adiado")).toBeTruthy();
+    expect(screen.getByText("ESCALADA")).toBeTruthy();
+    expect(screen.getByText("Adiado")).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Equipe e Formação" })).toBeTruthy();
     expect(screen.queryByText(/Nenhuma área disponível/)).toBeNull();
     expect(mockedFetch.mock.calls.some(([path]) => path === "/encontros/37/workspace/")).toBe(false);
@@ -194,26 +195,26 @@ describe("Workspace canônico do Encontro", () => {
     expect(await screen.findByRole("heading", { name: "Encontro recuperado" })).toBeTruthy();
   });
 
-  it("exibe somente as quatro abas aprovadas e mantém o Calendário no topo", async () => {
+  it("exibe as quatro abas aprovadas e mantém a Agenda na visão geral", async () => {
     arrange();
     render(<WorkspaceHarness />);
 
     expect(await screen.findByRole("heading", { name: "Escalada Serra Azul" })).toBeTruthy();
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "Visão geral",
-      "Encontristas",
+      "Encontristas12",
       "Pré-Encontro",
-      "Equipe e Formação",
+      "Equipe e Formação4",
     ]);
     expect(screen.queryByRole("tab", { name: "Formação" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Calendário" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Formação" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Formação" })).toBeTruthy();
     expect(mockedFetch.mock.calls.some(([path]) => path === "/encontros/37/workspace/contexto/")).toBe(false);
     expect(screen.getByRole("tab", { name: "Equipe e Formação" })).toBeTruthy();
     const calendar = screen.getByTestId("calendar-top");
     const tabs = screen.getByTestId("workspace-tabs-scroll");
     expect(screen.getAllByTestId("calendar-top")).toHaveLength(1);
-    expect(calendar.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(tabs.compareDocumentPosition(calendar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(tabs.className).toContain("overflow-x-auto");
   });
 
@@ -222,13 +223,13 @@ describe("Workspace canônico do Encontro", () => {
     render(<WorkspaceHarness />);
 
     expect(await screen.findByText("Inscrições ainda não configuradas.")).toBeTruthy();
-    expect(screen.getByText("21")).toBeTruthy();
-    expect(screen.getByText("9")).toBeTruthy();
+    expect(screen.getAllByText("21").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("9").length).toBeGreaterThan(0);
     expect(screen.getAllByText("12").length).toBeGreaterThan(0);
     expect(screen.queryByText("Sessões")).toBeNull();
-    expect(screen.queryByText("Planejadas")).toBeNull();
-    expect(screen.queryByText("Realizadas")).toBeNull();
-    expect(screen.queryByText("Canceladas")).toBeNull();
+    expect(screen.getByText("Planejadas")).toBeTruthy();
+    expect(screen.getByText("sessões realizadas")).toBeTruthy();
+    expect(screen.getByText("Canceladas")).toBeTruthy();
     expect(screen.getByText("Próximo item")).toBeTruthy();
     expect(mockedFetch).toHaveBeenCalledWith("/encontros/37/workspace/", expect.any(Object));
     expect(mockedFetch.mock.calls.some(([path]) => path === "/encontros/37/")).toBe(false);
@@ -246,9 +247,18 @@ describe("Workspace canônico do Encontro", () => {
 
     await screen.findByRole("tab", { name: "Pré-Encontro" });
     expect(screen.queryByRole("tab", { name: "Equipe" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Formação" })).toBeNull();
     expect(screen.queryByTestId("calendar-top")).toBeNull();
     await user.click(screen.getByRole("tab", { name: "Pré-Encontro" }));
     expect(screen.getByText("Conteúdo de Pré-Encontro")).toBeTruthy();
+  });
+
+  it("mantém a Agenda no topo quando não há acesso ao resumo", async () => {
+    arrange({ ...capabilities, consultar_resumo: false, acessar_formacao: false });
+    render(<WorkspaceHarness />);
+    const tabs = await screen.findByTestId("workspace-tabs-scroll");
+    const agenda = screen.getByTestId("calendar-top");
+    expect(agenda.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("renderiza somente o slot da aba ativa e entrega capabilities a Encontristas", async () => {
@@ -281,9 +291,11 @@ describe("Workspace canônico do Encontro", () => {
     arrange();
     render(<WorkspaceHarness includeEncontristas={false} includeTeam={false} />);
 
-    await screen.findByRole("tab", { name: "Visão geral" });
+    await screen.findByText("Inscrições ainda não configuradas.");
     expect(screen.queryByRole("tab", { name: "Encontristas" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Equipe" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Abrir Encontristas" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Abrir Equipe e Formação" })).toBeNull();
     expect(screen.getByRole("tab", { name: "Pré-Encontro" })).toBeTruthy();
   });
 
@@ -347,6 +359,14 @@ describe("Workspace canônico do Encontro", () => {
     expect(screen.getByRole("tab", { name: "Encontristas" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Pré-Encontro" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Equipe e Formação" })).toBeTruthy();
+    expect(screen.getByTestId("workspace-overview").contains(screen.getByTestId("calendar-top"))).toBe(true);
+  });
+
+  it("mantém a Agenda na visão geral enquanto o resumo carrega", async () => {
+    mockedFetch.mockImplementation((path) => path === "/encontros/37/workspace/capabilities/" ? Promise.resolve(json(capabilities)) : new Promise(() => {}));
+    render(<WorkspaceHarness />);
+    expect(await screen.findByText("Carregando Visão geral...")).toBeTruthy();
+    expect(screen.getByTestId("workspace-overview").contains(screen.getByTestId("calendar-top"))).toBe(true);
   });
 
   it("preserva o estado de loading enquanto as capabilities são carregadas", async () => {

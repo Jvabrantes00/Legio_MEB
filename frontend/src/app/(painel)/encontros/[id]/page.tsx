@@ -508,7 +508,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                         {/* MODAL DE BUSCA RÁPIDA DE ALPINISTAS        */}
                         {/* ========================================== */}
                         {isModalEquipeOpen && (
-                            <div className="fixed inset-0 bg-sia-neutro-fundo flex items-center justify-center z-50 p-4">
+                            <div className="fixed inset-0 flex items-center justify-center z-50 p-4"><div aria-hidden="true" className="absolute inset-0 bg-sia-tinta opacity-60" />
                                 <div className="bg-sia-branco rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
                                     <button 
                                         onClick={() => setIsModalEquipeOpen(false)}

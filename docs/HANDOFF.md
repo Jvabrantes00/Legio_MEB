@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-22 (layout da Visão geral do Encontro)
+
+Lote 2A publicado em `be9e122`; esta amostra aplica o layout ao cabeçalho, às abas e à Visão geral; demais abas e lote 3 não autorizados.
+
 ## Atualização de 2026-12-22 (identidade visual: lote 2A, L3f)
 
 Lote 1 publicado em `b8cf8a5`; o 2A redesenha as abas do Encontro; 2B e lote 3 não autorizados.

@@ -14,13 +14,14 @@ const formulario = resolve(src, "components/CalendarEncounterForm.tsx");
 const editor = resolve(src, "components/CalendarEncounterEditor.tsx");
 const encontros = resolve(src, "app/(painel)/encontros/page.tsx");
 const workspace = resolve(src, "components/EncounterWorkspace.tsx");
+const workspaceHeader = resolve(src, "components/EncounterWorkspaceHeader.tsx");
 const preEncontro = resolve(src, "components/PreEncounterCheckin.tsx");
 const interiorEncontro = [resolve(src, "app/(painel)/encontros/[id]/page.tsx"), resolve(src, "components/EncounterCandidatesPanel.tsx"), resolve(src, "components/EncounterRegistrationConfigCard.tsx"), resolve(src, "components/EncounterAgendaSection.tsx"), resolve(src, "components/ConfirmedAlpinistasTable.tsx")];
 const gruposCores = resolve(src, "components/encounter-color-groups/EncounterColorGroupsSection.tsx");
 const equipesEncontro = [resolve(src, "components/encounter-team/EncounterTeamPanel.tsx"), resolve(src, "components/encounter-team/EncounterTeamSetup.tsx"), resolve(src, "components/encounter-team/EncounterTeamInvites.tsx"), resolve(src, "components/encounter-team/EncounterTeamInviteActions.tsx"), resolve(src, "components/encounter-team/EncounterTeamWorkActions.tsx"), gruposCores];
 const quadrante = resolve(src, "components/encounter-quadrante/EncounterQuadranteSection.tsx");
 const formacaoQuadrante = [resolve(src, "components/encounter-formation/EncounterFormationSection.tsx"), resolve(src, "components/encounter-formation/EncounterFormationSessionCard.tsx"), quadrante];
-const importsUiPermitidos = [editor, formulario, inicio, encontros, workspace, preEncontro, ...interiorEncontro, ...equipesEncontro, ...formacaoQuadrante];
+const importsUiPermitidos = [editor, formulario, inicio, encontros, workspace, workspaceHeader, preEncontro, ...interiorEncontro, ...equipesEncontro, ...formacaoQuadrante];
 
 function arquivos(pasta: string, profundidade = 0, encontrados: string[] = []): string[] {
   if (profundidade > 30 || encontrados.length > 10000) throw new Error("Limite da inspeção excedido");
@@ -42,7 +43,7 @@ describe("limites dos componentes base", () => {
     for (const exemplo of ["border-t", "border-r", "border-b", "border-l", "border-x", "border-y", "border-t-2", "border-r-4", "border-b-0", "border-l-2", "border-x-2", "border-y-2", "border-dashed", "ring-inset"]) expect(proibido.test(exemplo)).toBe(false);
   });
   it("usa somente cores autorizadas", () => {
-    for (const arquivo of [...arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx")), login, inicio, ...calendario, formulario, editor, encontros, workspace, preEncontro, ...interiorEncontro, ...equipesEncontro, ...formacaoQuadrante]) {
+    for (const arquivo of [...arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx")), login, inicio, ...calendario, formulario, editor, encontros, workspace, workspaceHeader, preEncontro, ...interiorEncontro, ...equipesEncontro, ...formacaoQuadrante]) {
       const textoOriginal = readFileSync(arquivo, "utf8").replaceAll("Movimento Escalada de Brasília", "Movimento de Brasília");
       const texto = arquivo === gruposCores ? textoOriginal.replaceAll('"#000000"', '"cor inicial"') : arquivo === quadrante ? textoOriginal.replaceAll('["Escalada", "Esppa"]', '["Encontro", "Esppa"]') : arquivo === formulario || arquivo === encontros ? textoOriginal.replaceAll('"Escalada"', '"Encontro"').replaceAll(">Escalada<", ">Encontro<").replaceAll("Ex.: Escalada 2027", "Ex.: Encontro 2027").replaceAll("Movimento Escalada", "Movimento") : textoOriginal;
       expect(texto, relative(src, arquivo)).not.toMatch(proibido);

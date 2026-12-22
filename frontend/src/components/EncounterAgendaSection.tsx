@@ -16,7 +16,7 @@ import { EncounterCategoryIcon } from "./icons/EncounterCategoryIcon";
 
 const GROUPS = ["Pré-Encontro", "Dias do Encontro", "Preparação", "Pós-Encontro"] as const;
 
-export function AgendaItems({ items, painel = false }: { items: EncounterAgendaItem[]; painel?: boolean }) {
+export function AgendaItems({ items, painel = false, lateral = false }: { items: EncounterAgendaItem[]; painel?: boolean; lateral?: boolean }) {
   if (painel) return (
     <div className="space-y-6">
       {GROUPS.map((group) => {
@@ -38,7 +38,7 @@ export function AgendaItems({ items, painel = false }: { items: EncounterAgendaI
     </div>
   );
   return (
-    <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+    <div className={lateral ? "grid gap-4" : "grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4"}>
       {GROUPS.map((group) => {
         const groupItems = sortAgendaItemsChronologically(
           items.filter((item) => agendaGroup(item.origem) === group),
@@ -73,7 +73,7 @@ export function AgendaItems({ items, painel = false }: { items: EncounterAgendaI
   );
 }
 
-export function EncounterAgendaSection({ encontroId }: { encontroId: number | string }) {
+export function EncounterAgendaSection({ encontroId, lateral = false }: { encontroId: number | string; lateral?: boolean }) {
   const [agenda, setAgenda] = useState<EncounterAgendaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -108,7 +108,7 @@ export function EncounterAgendaSection({ encontroId }: { encontroId: number | st
       <div className="mb-4 flex items-center gap-3">
         <span className="rounded-lg bg-sia-suave p-2 text-sia-acao"><EncounterCategoryIcon /></span>
         <div>
-          <h2 id="encontro-agenda-title" className="text-xl font-bold text-sia-tinta">Agenda</h2>
+          <h2 id="encontro-agenda-title" className="text-xl font-bold text-sia-tinta">{lateral ? "Datas do Encontro" : "Agenda"}</h2>
           <p className="text-sm text-sia-texto-sec">Dias, preparação e pós-Encontro na fonte canônica.</p>
         </div>
       </div>
@@ -120,7 +120,7 @@ export function EncounterAgendaSection({ encontroId }: { encontroId: number | st
         </div>
       ) : null}
       {!loading && !loadError && agenda.length === 0 ? <p className="text-sm text-sia-texto-sec">Nenhum item de Agenda cadastrado.</p> : null}
-      {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} /> : null}
+      {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} lateral={lateral} /> : null}
     </section>
   );
 }
