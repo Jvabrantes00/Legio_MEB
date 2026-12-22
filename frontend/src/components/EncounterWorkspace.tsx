@@ -2,15 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Briefcase,
-  FileText,
-  LayoutDashboard,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { SiaIcon } from "./icons/SiaIcon";
+import type { SiaIconName } from "./icons/sia-icon-paths";
+import { Card } from "./ui/Card";
 
 import {
   parseEncounterWorkspaceCapabilities,
@@ -44,7 +39,7 @@ type EncounterWorkspaceProps = {
 type WorkspaceTabDefinition = {
   id: EncounterWorkspaceTab;
   label: string;
-  icon: typeof LayoutDashboard;
+  icon: SiaIconName;
 };
 
 function formatDateOnly(value: string): string {
@@ -78,7 +73,7 @@ export function EncounterWorkspaceOverview({
         <section aria-labelledby="workspace-alerts-title" className="space-y-2">
           <h2 id="workspace-alerts-title" className="sr-only">Alertas do Encontro</h2>
           {summary.alertas.map((alert) => (
-            <div key={alert.codigo} role="alert" className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div key={alert.codigo} role="alert" className="flex gap-3 rounded-xl border border-sia-atencao-texto bg-sia-atencao-fundo px-4 py-3 text-sm text-sia-atencao-texto">
               <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{alert.mensagem}</span>
             </div>
@@ -144,27 +139,27 @@ export function EncounterWorkspaceOverview({
 
 function OverviewMetric({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
-      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
-    </article>
+    <Card className="p-5">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-sia-texto-sec">{label}</p>
+      <p className="mt-2 text-2xl font-bold text-sia-tinta">{value}</p>
+    </Card>
   );
 }
 
 function OverviewCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-4 text-lg font-bold text-slate-900">{title}</h2>
+    <Card className="p-5">
+      <h2 className="mb-4 text-lg font-bold text-sia-tinta">{title}</h2>
       {children}
-    </section>
+    </Card>
   );
 }
 
 function OverviewDetail({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="mt-1 font-semibold text-slate-900">{value}</dd>
+      <dt className="text-sia-texto-sec">{label}</dt>
+      <dd className="mt-1 font-semibold text-sia-tinta">{value}</dd>
     </div>
   );
 }
@@ -259,18 +254,18 @@ export function EncounterWorkspace({
     if (!capabilities) return [];
     return [
       capabilities.consultar_resumo
-        ? { id: "visao-geral", label: "Visão geral", icon: LayoutDashboard }
+        ? { id: "visao-geral", label: "Visão geral", icon: "encontros" }
         : null,
       capabilities.consultar_encontristas && renderEncontristas
-        ? { id: "encontristas", label: "Encontristas", icon: Users }
+        ? { id: "encontristas", label: "Encontristas", icon: "alpinistas" }
         : null,
       capabilities.acessar_pre_encontro && renderPreEncounter
-        ? { id: "pre-encontro", label: "Pré-Encontro", icon: ShieldCheck }
+        ? { id: "pre-encontro", label: "Pré-Encontro", icon: "preencontro" }
         : null,
       (capabilities.acessar_equipes || capabilities.acessar_formacao) && renderTeam
-        ? { id: "equipe", label: capabilities.acessar_formacao ? "Equipe e Formação" : "Equipe", icon: Briefcase }
+        ? { id: "equipe", label: capabilities.acessar_formacao ? "Equipe e Formação" : "Equipe", icon: "equipes" }
         : null,
-      capabilities.acessar_quadrante ? { id: "quadrante", label: "Quadrante", icon: FileText } : null,
+      capabilities.acessar_quadrante ? { id: "quadrante", label: "Quadrante", icon: "quadrante" } : null,
     ].filter((tab): tab is WorkspaceTabDefinition => tab !== null);
   }, [capabilities, renderEncontristas, renderPreEncounter, renderTeam]);
 
@@ -280,13 +275,13 @@ export function EncounterWorkspace({
     }
   }, [activeTab, onTabChange, tabs]);
 
-  if (capabilitiesLoading) return <p className="p-10 text-slate-500" role="status">Carregando Workspace do Encontro...</p>;
+  if (capabilitiesLoading) return <p className="p-10 text-sia-texto-sec" role="status">Carregando Workspace do Encontro...</p>;
   if (capabilitiesError || !capabilities) {
     return (
       <div className="space-y-4 p-6">
-        <Link href="/encontros" className="text-escalada-azul hover:underline">← Voltar aos encontros</Link>
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700" role="alert">{capabilitiesError || "Workspace indisponível."}</div>
-        <button type="button" onClick={() => void loadWorkspace()} className="font-semibold text-escalada-azul underline">Tentar novamente</button>
+        <Link href="/encontros" className="text-sia-acao hover:underline">← Voltar aos encontros</Link>
+        <div className="rounded-xl border border-sia-vermelho-texto bg-sia-recusado-fundo p-4 text-sia-vermelho-texto" role="alert">{capabilitiesError || "Workspace indisponível."}</div>
+        <button type="button" onClick={() => void loadWorkspace()} className="font-semibold text-sia-acao underline">Tentar novamente</button>
       </div>
     );
   }
@@ -294,23 +289,22 @@ export function EncounterWorkspace({
   return (
     <div className="space-y-6">
       <header className="flex items-start gap-4">
-        <Link href="/encontros" aria-label="Voltar aos encontros" className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 transition-colors hover:bg-slate-50">
+        <Link href="/encontros" aria-label="Voltar aos encontros" className="rounded-lg border border-sia-linha bg-sia-branco p-2 text-sia-texto-sec transition-colors hover:bg-sia-suave">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Workspace do Encontro</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">{(summary ?? context)?.encontro.nome || "Encontro"}</h1>
-          {summary ?? context ? <p className="mt-1 text-sm text-slate-500">{(summary ?? context)!.encontro.tipo} · {lifecycleLabel((summary ?? context)!.lifecycle)}</p> : null}
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sia-texto-sec">Workspace do Encontro</p>
+          <h1 className="mt-1 text-2xl font-bold text-sia-tinta sm:text-3xl">{(summary ?? context)?.encontro.nome || "Encontro"}</h1>
+          {summary ?? context ? <p className="mt-1 text-sm text-sia-texto-sec">{(summary ?? context)!.encontro.tipo} · {lifecycleLabel((summary ?? context)!.lifecycle)}</p> : null}
         </div>
       </header>
 
       {capabilities.acessar_agenda ? <EncounterAgendaSection encontroId={encontroId} /> : null}
 
       {tabs.length ? (
-        <nav aria-label="Áreas do Workspace" className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm" data-testid="workspace-tabs-scroll">
+        <nav aria-label="Áreas do Workspace" className="overflow-x-auto rounded-xl border border-sia-linha bg-sia-branco" data-testid="workspace-tabs-scroll">
           <div className="flex min-w-max p-1">
             {tabs.map((tab) => {
-              const Icon = tab.icon;
               const selected = activeTab === tab.id;
               return (
                 <button
@@ -319,9 +313,9 @@ export function EncounterWorkspace({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onTabChange(tab.id)}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${selected ? "bg-escalada-azul text-white" : "text-slate-600 hover:bg-slate-50"}`}
+                  className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${selected ? "bg-sia-acao text-sia-branco" : "text-sia-texto-sec hover:bg-sia-suave"}`}
                 >
-                  <Icon aria-hidden="true" size={17} />
+                  <SiaIcon name={tab.icon} className="h-4 w-4" />
                   {tab.label}
                 </button>
               );
@@ -332,20 +326,20 @@ export function EncounterWorkspace({
 
       <main>
         {contextError ? (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700" role="alert">
+          <div className="rounded-xl border border-sia-vermelho-texto bg-sia-recusado-fundo p-4 text-sia-vermelho-texto" role="alert">
             <p>{contextError}</p>
             <button type="button" onClick={() => void loadContext()} className="mt-2 font-semibold underline">Tentar novamente</button>
           </div>
         ) : null}
-        {!tabs.length ? <p className="rounded-xl border bg-white p-6 text-slate-500" role="status">Nenhuma área disponível para o seu papel neste Encontro.</p> : activeTab === "visao-geral" ? (
-          summaryLoading ? <p className="rounded-xl border bg-white p-6 text-slate-500" role="status">Carregando Visão geral...</p>
+        {!tabs.length ? <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec" role="status">Nenhuma área disponível para o seu papel neste Encontro.</p> : activeTab === "visao-geral" ? (
+          summaryLoading ? <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec" role="status">Carregando Visão geral...</p>
             : summaryError ? (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700" role="alert">
+              <div className="rounded-xl border border-sia-vermelho-texto bg-sia-recusado-fundo p-4 text-sia-vermelho-texto" role="alert">
                 <p>{summaryError}</p>
                 <button type="button" onClick={() => void loadSummary()} className="mt-2 font-semibold underline">Tentar novamente</button>
               </div>
             ) : summary ? <EncounterWorkspaceOverview summary={summary} capabilities={capabilities} />
-              : <p className="rounded-xl border bg-white p-6 text-slate-500">Visão geral indisponível.</p>
+              : <p className="rounded-xl border border-sia-linha bg-sia-branco p-6 text-sia-texto-sec">Visão geral indisponível.</p>
         ) : activeTab === "encontristas" ? renderEncontristas?.(capabilities)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)

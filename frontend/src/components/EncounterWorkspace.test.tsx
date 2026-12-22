@@ -130,6 +130,26 @@ describe("Workspace canônico do Encontro", () => {
   });
   afterEach(() => cleanup());
 
+  it("mantém a seleção acessível das abas e os detalhes da visão geral", async () => {
+    arrange();
+    const user = userEvent.setup();
+    render(<WorkspaceHarness />);
+    const overview = await screen.findByRole("tab", { name: "Visão geral" });
+    const encontristas = screen.getByRole("tab", { name: "Encontristas" });
+    expect(screen.getByRole("navigation", { name: "Áreas do Workspace" })).toBeTruthy();
+    expect(overview.getAttribute("aria-selected")).toBe("true");
+    expect(encontristas.getAttribute("aria-selected")).toBe("false");
+    expect(overview.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("heading", { name: "Encontro" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Pré-Encontro" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Equipe" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Calendário" })).toBeTruthy();
+    expect(screen.getByText("Casa de Encontros")).toBeTruthy();
+    await user.click(encontristas);
+    expect(overview.getAttribute("aria-selected")).toBe("false");
+    expect(encontristas.getAttribute("aria-selected")).toBe("true");
+  });
+
   it("apresenta a aba Quadrante apenas com capability", async () => {
     arrange({ ...capabilities, acessar_quadrante: true });
     render(<WorkspaceHarness />);

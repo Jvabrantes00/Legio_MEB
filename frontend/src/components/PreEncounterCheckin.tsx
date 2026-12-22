@@ -28,6 +28,8 @@ import {
   parsePreEncounterRegistrationLookup,
 } from "../lib/pre-encounter-contract";
 import { siaFetch } from "../lib/sia-api";
+import { Button } from "./ui/Button";
+import { Card } from "./ui/Card";
 
 type Props = {
   encontroId: string;
@@ -251,13 +253,13 @@ export function PreEncounterCheckin({
     }
   }
 
-  if (capabilitiesLoading) return <p className="p-6 text-sm text-gray-500">Carregando Pré-Encontro...</p>;
+  if (capabilitiesLoading) return <p className="p-6 text-sm text-sia-texto-sec">Carregando Pré-Encontro...</p>;
   if (capabilitiesError) {
     return (
-      <section className="rounded-2xl border border-red-200 bg-white p-6" aria-label="Pré-Encontro">
-        <h2 className="text-xl font-bold text-gray-900">Pré-Encontro</h2>
-        <p className="mt-2 text-sm text-red-700">{capabilitiesError}</p>
-        {onReloadCapabilities && <button type="button" onClick={() => void onReloadCapabilities()} className="mt-3 rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-800">Tentar novamente</button>}
+      <section className="rounded-2xl border border-sia-vermelho-texto bg-sia-branco p-6" aria-label="Pré-Encontro">
+        <h2 className="text-xl font-bold text-sia-tinta">Pré-Encontro</h2>
+        <p className="mt-2 text-sm text-sia-vermelho-texto">{capabilitiesError}</p>
+        {onReloadCapabilities && <button type="button" onClick={() => void onReloadCapabilities()} className="min-h-11 min-w-11 mt-3 rounded-lg border border-sia-vermelho-texto px-3 py-2 text-sm font-semibold text-sia-vermelho-texto">Tentar novamente</button>}
       </section>
     );
   }
@@ -283,10 +285,10 @@ export function PreEncounterCheckin({
   }
   if (!canConsultOperation) {
     return (
-      <section className="rounded-2xl border border-gray-200 bg-white p-6" aria-label="Pré-Encontro">
-        <h2 className="text-xl font-bold text-gray-900">Pré-Encontro</h2>
-        <p className="mt-2 text-sm text-gray-600">A operação não está disponível neste contexto.</p>
-        {listError && <p className="mt-2 text-sm text-red-700">{listError}</p>}
+      <section className="rounded-2xl border border-sia-linha bg-sia-branco p-6" aria-label="Pré-Encontro">
+        <h2 className="text-xl font-bold text-sia-tinta">Pré-Encontro</h2>
+        <p className="mt-2 text-sm text-sia-texto-sec">A operação não está disponível neste contexto.</p>
+        {listError && <p className="mt-2 text-sm text-sia-vermelho-texto">{listError}</p>}
       </section>
     );
   }
@@ -295,17 +297,17 @@ export function PreEncounterCheckin({
     <section className="space-y-4" aria-label="Pré-Encontro">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Pré-Encontro</h2>
-          <p className="text-sm text-gray-600">Credenciamento do Encontro atual · {count} atendimento(s)</p>
+          <h2 className="text-2xl font-bold text-sia-tinta">Pré-Encontro</h2>
+          <p className="text-sm text-sia-texto-sec">Credenciamento do Encontro atual · {count} atendimento(s)</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {capabilities.baixar_pdf_operacional && <button type="button" disabled={downloadBusy !== null} onClick={() => void downloadPdf("operacional")} className="inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50"><Download size={16} /> Baixar lista operacional</button>}
-          {capabilities.consultar_cuidados && <button type="button" disabled={downloadBusy !== null} onClick={() => void downloadPdf("cuidados")} className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-800 disabled:opacity-50"><Download size={16} /> Baixar dados de cuidado</button>}
+          {capabilities.baixar_pdf_operacional && <button type="button" disabled={downloadBusy !== null} onClick={() => void downloadPdf("operacional")} className="min-h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec"><Download size={16} /> Baixar lista operacional</button>}
+          {capabilities.consultar_cuidados && <button type="button" disabled={downloadBusy !== null} onClick={() => void downloadPdf("cuidados")} className="min-h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-lg border border-sia-vermelho-texto px-3 py-2 text-sm font-semibold text-sia-vermelho-texto disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec"><Download size={16} /> Baixar dados de cuidado</button>}
           {capabilities.registrar_checkin && (
             <button
               type="button"
               onClick={() => setCheckinOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-escalada-azul px-4 py-2.5 font-semibold text-white hover:bg-blue-800"
+              className="min-h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-lg bg-sia-acao px-4 py-2.5 font-semibold text-sia-branco hover:bg-sia-acao-forte"
             >
               <UserPlus size={18} /> Novo atendimento
             </button>
@@ -323,19 +325,19 @@ export function PreEncounterCheckin({
       />
 
       {query && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-sia-texto-sec">
           Busca ativa por “{query}”. Limpe a busca para aplicar filtros operacionais.
         </p>
       )}
       {listError && (
-        <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+        <div className="flex items-center justify-between rounded-lg border border-sia-vermelho-texto bg-sia-recusado-fundo p-3 text-sm text-sia-vermelho-texto">
           <span>{listError}</span>
-          <button type="button" onClick={() => void loadList()} className="font-semibold underline">Tentar novamente</button>
+          <button type="button" onClick={() => void loadList()} className="min-h-11 min-w-11 font-semibold underline">Tentar novamente</button>
         </div>
       )}
 
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="min-w-0 rounded-xl border border-gray-200 bg-white">
+        <Card className="min-w-0 overflow-hidden">
           <PreEncounterList
             items={items}
             loading={listLoading}
@@ -349,7 +351,7 @@ export function PreEncounterCheckin({
             loading={listLoading}
             onChange={setPage}
           />
-        </div>
+        </Card>
 
         {selectedId !== null && (
           <PreEncounterDetailPanel
@@ -484,14 +486,14 @@ function PreEncounterPhotoLookup({ encontroId, onReloadCapabilities }: {
   return (
     <section className="space-y-4" aria-label="Pré-Encontro · Fotografias">
       <header>
-        <h2 className="text-2xl font-bold text-gray-900">Fotografias do Pré-Encontro</h2>
-        <p className="text-sm text-gray-600">
+        <h2 className="text-2xl font-bold text-sia-tinta">Fotografias do Pré-Encontro</h2>
+        <p className="text-sm text-sia-texto-sec">
           Localize por nome e confirme presencialmente a identidade antes de fotografar.
         </p>
       </header>
 
       <form
-        className="flex gap-2 rounded-xl border border-gray-200 bg-white p-4"
+        className="flex gap-2 rounded-xl border border-sia-linha bg-sia-branco p-4"
         onSubmit={(event) => {
           event.preventDefault();
           const nextQuery = queryInput.trim();
@@ -504,30 +506,30 @@ function PreEncounterPhotoLookup({ encontroId, onReloadCapabilities }: {
           setQuery(nextQuery);
         }}
       >
-        <label className="relative flex-1">
+        <label className="relative min-w-0 flex-1">
           <span className="sr-only">Buscar atendimento para fotografia</span>
-          <Search className="absolute left-3 top-3 text-gray-400" size={18} />
+          <Search className="absolute left-3 top-3 text-sia-texto-sec" size={18} />
           <input
             value={queryInput}
             onChange={(event) => setQueryInput(event.target.value)}
             placeholder="Nome ou identificação"
-            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-3 outline-none focus:ring-2 focus:ring-escalada-azul"
+            className="min-h-11 min-w-0 w-full rounded-lg border border-sia-linha py-2.5 pl-10 pr-3 focus:ring-2 focus:ring-sia-acao"
           />
         </label>
-        <button type="submit" className="rounded-lg border border-escalada-azul px-4 font-semibold text-escalada-azul">Buscar</button>
+        <Button type="submit" variante="secundario">Buscar</Button>
       </form>
 
       {currentError && (
-        <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+        <div className="flex items-center justify-between rounded-lg border border-sia-vermelho-texto bg-sia-recusado-fundo p-3 text-sm text-sia-vermelho-texto">
           <span>{currentError}</span>
-          <button type="button" onClick={() => void loadItems()} className="font-semibold underline">Tentar novamente</button>
+          <button type="button" onClick={() => void loadItems()} className="min-h-11 min-w-11 font-semibold underline">Tentar novamente</button>
         </div>
       )}
 
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="min-w-0 rounded-xl border border-gray-200 bg-white">
+        <Card className="min-w-0 overflow-hidden">
           {currentLoading ? (
-            <p className="p-8 text-center text-sm text-gray-500">Carregando atendimentos...</p>
+            <p className="p-8 text-center text-sm text-sia-texto-sec">Carregando atendimentos...</p>
           ) : currentItems.length ? (
             <ul className="divide-y">
               {currentItems.map((item) => (
@@ -535,21 +537,21 @@ function PreEncounterPhotoLookup({ encontroId, onReloadCapabilities }: {
                   <button
                     type="button"
                     onClick={() => setSelectedId(item.id)}
-                    className={`flex w-full items-center justify-between gap-3 p-4 text-left hover:bg-blue-50 ${selectedId === item.id ? "bg-blue-50" : ""}`}
+                    className={`min-h-11 min-w-11 flex w-full items-center justify-between gap-3 p-4 text-left hover:bg-sia-suave ${selectedId === item.id ? "bg-sia-suave" : ""}`}
                   >
                     <span>
-                      <strong className="block text-gray-900">{item.identificacao}</strong>
-                      <span className="mt-1 block text-xs text-gray-500">{label(item.origem)}</span>
+                      <strong className="block text-sia-tinta">{item.identificacao}</strong>
+                      <span className="mt-1 block text-xs text-sia-texto-sec">{label(item.origem)}</span>
                     </span>
-                    <span className="text-sm text-gray-600">{item.possui_foto ? "Com foto" : "Sem foto"}</span>
+                    <span className="text-sm text-sia-texto-sec">{item.possui_foto ? "Com foto" : "Sem foto"}</span>
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="p-8 text-center text-sm text-gray-500">Nenhum atendimento encontrado.</p>
+            <p className="p-8 text-center text-sm text-sia-texto-sec">Nenhum atendimento encontrado.</p>
           )}
-          <p className="border-t px-3 pt-3 text-xs text-gray-500">{currentCount} atendimento(s)</p>
+          <p className="border-t px-3 pt-3 text-xs text-sia-texto-sec">{currentCount} atendimento(s)</p>
           <Pagination
             page={page}
             hasNext={currentHasNext}
@@ -560,16 +562,16 @@ function PreEncounterPhotoLookup({ encontroId, onReloadCapabilities }: {
               setPage(nextPage);
             }}
           />
-        </div>
+        </Card>
 
         {selected && (
-          <aside className="rounded-xl border border-gray-200 bg-white p-5" aria-label="Fotografia do atendimento">
+          <aside className="rounded-xl border border-sia-linha bg-sia-branco p-5" aria-label="Fotografia do atendimento">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">{selected.identificacao}</h3>
-                <p className="text-sm text-gray-500">{label(selected.origem)}</p>
+                <h3 className="text-xl font-bold text-sia-tinta">{selected.identificacao}</h3>
+                <p className="text-sm text-sia-texto-sec">{label(selected.origem)}</p>
               </div>
-              <button type="button" aria-label="Fechar fotografia" onClick={() => setSelectedId(null)} className="text-gray-500"><X size={18} /></button>
+              <button type="button" aria-label="Fechar fotografia" onClick={() => setSelectedId(null)} className="min-h-11 min-w-11 text-sia-texto-sec"><X size={18} /></button>
             </div>
             <PhotoSection
               encontroId={encontroId}
@@ -622,16 +624,16 @@ function PreEncounterEmptyState({ encontroId, canConfigure, onConfigured }: {
   }
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-6" aria-label="Pré-Encontro">
-      <h2 className="text-2xl font-bold text-gray-900">Pré-Encontro</h2>
-      <p className="mt-3 text-gray-600">Nenhum Pré-Encontro configurado para este Encontro.</p>
-      {canConfigure && !open && <button type="button" onClick={() => setOpen(true)} className="mt-4 rounded-lg bg-escalada-azul px-4 py-2.5 font-semibold text-white">Configurar Pré-Encontro</button>}
-      {canConfigure && open && <form onSubmit={submit} className="mt-5 grid max-w-xl gap-3 rounded-xl border bg-gray-50 p-4 sm:grid-cols-2">
-        <label className="text-sm font-medium">Horário<input required type="time" value={values.horario} onChange={(event) => setValues({ ...values, horario: event.target.value })} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-        <label className="text-sm font-medium sm:col-span-2">Local<input required value={values.local} onChange={(event) => setValues({ ...values, local: event.target.value })} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-        <label className="text-sm font-medium sm:col-span-2">Observações (opcional)<textarea value={values.observacoes} onChange={(event) => setValues({ ...values, observacoes: event.target.value })} className="mt-1 min-h-20 w-full rounded-lg border bg-white p-2" /></label>
-        {error && <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-2">{error}</p>}
-        <div className="flex gap-2 sm:col-span-2"><button disabled={busy} className="rounded-lg bg-escalada-azul px-4 py-2 font-semibold text-white disabled:opacity-50">{busy ? "Configurando..." : "Confirmar configuração"}</button><button type="button" disabled={busy} onClick={() => setOpen(false)} className="rounded-lg border px-4 py-2 font-semibold">Cancelar</button></div>
+    <section className="rounded-2xl border border-sia-linha bg-sia-branco p-6" aria-label="Pré-Encontro">
+      <h2 className="text-2xl font-bold text-sia-tinta">Pré-Encontro</h2>
+      <p className="mt-3 text-sia-texto-sec">Nenhum Pré-Encontro configurado para este Encontro.</p>
+      {canConfigure && !open && <button type="button" onClick={() => setOpen(true)} className="min-h-11 min-w-11 mt-4 rounded-lg bg-sia-acao px-4 py-2.5 font-semibold text-sia-branco">Configurar Pré-Encontro</button>}
+      {canConfigure && open && <form onSubmit={submit} className="mt-5 grid max-w-xl gap-3 rounded-xl border bg-sia-nevoa p-4 sm:grid-cols-2">
+        <label className="text-sm font-medium">Horário<input required type="time" value={values.horario} onChange={(event) => setValues({ ...values, horario: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+        <label className="text-sm font-medium sm:col-span-2">Local<input required value={values.local} onChange={(event) => setValues({ ...values, local: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+        <label className="text-sm font-medium sm:col-span-2">Observações (opcional)<textarea value={values.observacoes} onChange={(event) => setValues({ ...values, observacoes: event.target.value })} className="min-h-11 min-w-0 mt-1 min-h-20 w-full rounded-lg border bg-sia-branco p-2" /></label>
+        {error && <p role="alert" className="text-sm font-medium text-sia-vermelho-texto sm:col-span-2">{error}</p>}
+        <div className="flex gap-2 sm:col-span-2"><button disabled={busy} className="min-h-11 min-w-11 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">{busy ? "Configurando..." : "Confirmar configuração"}</button><button type="button" disabled={busy} onClick={() => setOpen(false)} className="min-h-11 min-w-11 rounded-lg border px-4 py-2 font-semibold">Cancelar</button></div>
       </form>}
     </section>
   );
@@ -648,24 +650,24 @@ function ListControls({
   setFilters: (value: Filters) => void;
 }) {
   return (
-    <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-4">
+    <div className="space-y-3 rounded-xl border border-sia-linha bg-sia-branco p-4">
       <form
         className="flex gap-2"
         onSubmit={(event) => { event.preventDefault(); onSearch(); }}
       >
-        <label className="relative flex-1">
+        <label className="relative min-w-0 flex-1">
           <span className="sr-only">Buscar atendimento</span>
-          <Search className="absolute left-3 top-3 text-gray-400" size={18} />
+          <Search className="absolute left-3 top-3 text-sia-texto-sec" size={18} />
           <input
             value={queryInput}
             onChange={(event) => setQueryInput(event.target.value)}
             placeholder="Nome, CPF, telefone ou inscrição"
-            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-3 outline-none focus:ring-2 focus:ring-escalada-azul"
+            className="min-h-11 min-w-0 w-full rounded-lg border border-sia-linha py-2.5 pl-10 pr-3 focus:ring-2 focus:ring-sia-acao"
           />
         </label>
-        <button type="submit" className="rounded-lg border border-escalada-azul px-4 font-semibold text-escalada-azul">Buscar</button>
+        <Button type="submit" variante="secundario">Buscar</Button>
       </form>
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 md:grid-cols-4">
         <Filter label="Presença" value={filters.presente} disabled={queryActive} options={[["true", "Presente"], ["false", "Ausente"]]} onChange={(value) => setFilters({ ...filters, presente: value })} />
         <Filter label="Pagamento" value={filters.pagamento} disabled={queryActive} options={[["pendente", "Pendente"], ["pago", "Pago"], ["isento", "Isento"]]} onChange={(value) => setFilters({ ...filters, pagamento: value })} />
         <Filter label="Aptidão" value={filters.aptidao} disabled={queryActive} options={[["apto", "Apto"], ["nao_apto", "Não apto"], ["aguardando_decisao_diretoria", "Aguardando Diretoria"]]} onChange={(value) => setFilters({ ...filters, aptidao: value })} />
@@ -683,9 +685,9 @@ function Filter({ label: title, value, disabled, options, onChange }: {
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="text-xs font-medium text-gray-600">
+    <label className="text-xs font-medium text-sia-texto-sec">
       {title}
-      <select value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm disabled:bg-gray-100">
+      <select value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} className="min-h-11 min-w-0 mt-1 w-full rounded-lg border border-sia-linha bg-sia-branco px-2 py-2 text-sm disabled:bg-sia-neutro-fundo">
         <option value="">Todos</option>
         {options.map(([option, text]) => <option key={option} value={option}>{text}</option>)}
       </select>
@@ -699,24 +701,24 @@ function PreEncounterList({ items, loading, selectedId, onSelect }: {
   selectedId: number | null;
   onSelect: (id: number) => void;
 }) {
-  if (loading) return <p className="p-8 text-center text-sm text-gray-500">Carregando atendimentos...</p>;
-  if (!items.length) return <p className="p-8 text-center text-sm text-gray-500">Nenhum atendimento encontrado.</p>;
+  if (loading) return <p className="p-8 text-center text-sm text-sia-texto-sec">Carregando atendimentos...</p>;
+  if (!items.length) return <p className="p-8 text-center text-sm text-sia-texto-sec">Nenhum atendimento encontrado.</p>;
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b bg-gray-50 text-xs uppercase text-gray-500"><tr>
+          <thead className="border-b bg-sia-nevoa text-xs uppercase text-sia-texto-sec"><tr>
             <th className="px-3 py-3">Pessoa</th><th className="px-3 py-3">Origem</th>
             <th className="px-3 py-3">Pagamento</th><th className="px-3 py-3">Vaga / aptidão</th>
             <th className="px-3 py-3">Foto</th><th className="px-3 py-3">Cuidados</th>
           </tr></thead>
           <tbody className="divide-y">
             {items.map((item) => (
-              <tr key={item.id} onClick={() => onSelect(item.id)} className={`cursor-pointer hover:bg-blue-50 ${selectedId === item.id ? "bg-blue-50" : ""}`}>
-                <td className="px-3 py-3 font-semibold text-gray-900">{item.identificacao}<span className="block text-xs font-normal text-gray-500">Presente</span></td>
+              <tr key={item.id} onClick={() => onSelect(item.id)} className={`cursor-pointer hover:bg-sia-suave ${selectedId === item.id ? "bg-sia-suave" : ""}`}>
+                <td className="px-3 py-3 font-semibold text-sia-tinta">{item.identificacao}<span className="block text-xs font-normal text-sia-texto-sec">Presente</span></td>
                 <td className="px-3 py-3">{label(item.origem)}</td>
                 <td className="px-3 py-3">{label(item.pagamento)}</td>
-                <td className={`px-3 py-3 ${item.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-red-700" : ""}`}>
+                <td className={`px-3 py-3 ${item.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-sia-vermelho-texto" : ""}`}>
                   {label(item.situacao_vaga ?? item.aptidao.situacao)}
                 </td>
                 <td className="px-3 py-3">{item.possui_foto ? "Disponível" : "Pendente"}</td>
@@ -729,10 +731,10 @@ function PreEncounterList({ items, loading, selectedId, onSelect }: {
       <ul className="divide-y md:hidden">
         {items.map((item) => (
           <li key={item.id}>
-            <button type="button" onClick={() => onSelect(item.id)} className="w-full p-4 text-left hover:bg-blue-50">
-              <span className="font-semibold text-gray-900">{item.identificacao}</span>
-              <span className="mt-1 block text-xs text-gray-500">{label(item.origem)} · {label(item.pagamento)} · {item.possui_foto ? "Com foto" : "Sem foto"}</span>
-              <span className={`mt-2 block text-sm ${item.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-red-700" : "text-gray-700"}`}>{label(item.aptidao.situacao)}</span>
+            <button type="button" onClick={() => onSelect(item.id)} className="min-h-11 min-w-11 w-full p-4 text-left hover:bg-sia-suave">
+              <span className="font-semibold text-sia-tinta">{item.identificacao}</span>
+              <span className="mt-1 block text-xs text-sia-texto-sec">{label(item.origem)} · {label(item.pagamento)} · {item.possui_foto ? "Com foto" : "Sem foto"}</span>
+              <span className={`mt-2 block text-sm ${item.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-sia-vermelho-texto" : "text-sia-texto-sec"}`}>{label(item.aptidao.situacao)}</span>
             </button>
           </li>
         ))}
@@ -746,9 +748,9 @@ function Pagination({ page, hasNext, hasPrevious, loading, onChange }: {
 }) {
   return (
     <div className="flex items-center justify-between border-t p-3 text-sm">
-      <button type="button" aria-label="Página anterior" disabled={!hasPrevious || loading} onClick={() => onChange(page - 1)} className="inline-flex items-center gap-1 rounded border px-3 py-2 disabled:opacity-40"><ChevronLeft size={16} /> Anterior</button>
+      <button type="button" aria-label="Página anterior" disabled={!hasPrevious || loading} onClick={() => onChange(page - 1)} className="min-h-11 min-w-11 inline-flex items-center gap-1 rounded border px-3 py-2 disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec"><ChevronLeft size={16} /> Anterior</button>
       <span>Página {page}</span>
-      <button type="button" aria-label="Próxima página" disabled={!hasNext || loading} onClick={() => onChange(page + 1)} className="inline-flex items-center gap-1 rounded border px-3 py-2 disabled:opacity-40">Próxima <ChevronRight size={16} /></button>
+      <button type="button" aria-label="Próxima página" disabled={!hasNext || loading} onClick={() => onChange(page + 1)} className="min-h-11 min-w-11 inline-flex items-center gap-1 rounded border px-3 py-2 disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">Próxima <ChevronRight size={16} /></button>
     </div>
   );
 }
@@ -762,20 +764,20 @@ function PreEncounterDetailPanel({ encontroId, detail, loading, onClose, onRefre
   onActionError: (response: Response, fallback: string) => Promise<void>;
 }) {
   return (
-    <aside className="fixed inset-0 z-40 overflow-y-auto bg-white p-4 lg:static lg:z-auto lg:max-h-[75vh] lg:rounded-xl lg:border lg:border-gray-200 lg:p-5" aria-label="Painel do atendimento">
-      <button type="button" onClick={onClose} className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-escalada-azul lg:float-right lg:text-gray-500"><ArrowLeft size={18} /><span className="lg:hidden">Voltar à lista</span><X className="hidden lg:block" size={18} /></button>
-      {loading || !detail ? <p className="clear-both py-8 text-center text-sm text-gray-500">Carregando atendimento...</p> : (
+    <aside className="fixed inset-0 z-40 overflow-y-auto bg-sia-branco p-4 lg:static lg:z-auto lg:max-h-[75vh] lg:rounded-xl lg:border lg:border-sia-linha lg:p-5" aria-label="Painel do atendimento">
+      <button type="button" onClick={onClose} className="min-h-11 min-w-11 mb-4 inline-flex items-center gap-2 text-sm font-semibold text-sia-acao lg:float-right lg:text-sia-texto-sec"><ArrowLeft size={18} /><span className="lg:hidden">Voltar à lista</span><X className="hidden lg:block" size={18} /></button>
+      {loading || !detail ? <p className="clear-both py-8 text-center text-sm text-sia-texto-sec">Carregando atendimento...</p> : (
         <div className="clear-both space-y-5">
           <div>
-            <h3 className="text-xl font-bold text-gray-900">{detail.identificacao}</h3>
-            <p className="text-sm text-gray-500">{label(detail.origem)} · presença registrada</p>
-            {!detail.inscricao_id && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm font-medium text-amber-900">Sem inscrição vinculada</p>}
+            <h3 className="text-xl font-bold text-sia-tinta">{detail.identificacao}</h3>
+            <p className="text-sm text-sia-texto-sec">{label(detail.origem)} · presença registrada</p>
+            {!detail.inscricao_id && <p className="mt-2 rounded-lg bg-sia-atencao-fundo p-2 text-sm font-medium text-sia-atencao-texto">Sem inscrição vinculada</p>}
           </div>
           <section className="rounded-lg border p-3">
             <h4 className="font-semibold">Aptidão e vaga</h4>
-            <p className={`mt-1 text-sm ${detail.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-red-700" : ""}`}>{label(detail.aptidao.situacao)}</p>
-            <p className="mt-1 text-xs text-gray-600">{detail.aptidao.motivo}</p>
-            <p className="mt-2 text-xs text-gray-500">Pagamento, foto e conferência de cuidados não são impeditivos de aptidão.</p>
+            <p className={`mt-1 text-sm ${detail.aptidao.situacao === "aguardando_decisao_diretoria" ? "font-bold text-sia-vermelho-texto" : ""}`}>{label(detail.aptidao.situacao)}</p>
+            <p className="mt-1 text-xs text-sia-texto-sec">{detail.aptidao.motivo}</p>
+            <p className="mt-2 text-xs text-sia-texto-sec">Pagamento, foto e conferência de cuidados não são impeditivos de aptidão.</p>
           </section>
           <VacancyDecisionSection encontroId={encontroId} detail={detail} onRefresh={onRefresh} onActionError={onActionError} />
           {detail.capabilities.registrar_pagamento && <PaymentSection encontroId={encontroId} detail={detail} onRefresh={onRefresh} onActionError={onActionError} />}
@@ -803,9 +805,9 @@ function VacancyDecisionSection({ encontroId, detail, onRefresh, onActionError }
     finally { setBusy(false); }
   }
   return (
-    <section className="rounded-lg border-2 border-red-300 bg-red-50 p-3">
-      <h4 className="flex items-center gap-2 font-bold text-red-800"><CircleAlert size={18} /> Aguardando decisão da Diretoria</h4>
-      {detail.capabilities.decidir_vaga && <div className="mt-3 flex gap-2"><button disabled={busy} onClick={() => void decide("aprovado")} className="rounded bg-escalada-azul px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">Aprovar</button><button disabled={busy} onClick={() => void decide("nao_aprovado")} className="rounded border border-red-700 px-3 py-2 text-sm font-semibold text-red-800 disabled:opacity-50">Não aprovar</button></div>}
+    <section className="rounded-lg border-2 border-sia-vermelho-texto bg-sia-recusado-fundo p-3">
+      <h4 className="flex items-center gap-2 font-bold text-sia-vermelho-texto"><CircleAlert size={18} /> Aguardando decisão da Diretoria</h4>
+      {detail.capabilities.decidir_vaga && <div className="mt-3 flex gap-2"><button disabled={busy} onClick={() => void decide("aprovado")} className="min-h-11 min-w-11 rounded bg-sia-acao px-3 py-2 text-sm font-semibold text-sia-branco disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">Aprovar</button><button disabled={busy} onClick={() => void decide("nao_aprovado")} className="min-h-11 min-w-11 rounded border border-sia-vermelho-texto px-3 py-2 text-sm font-semibold text-sia-vermelho-texto disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">Não aprovar</button></div>}
     </section>
   );
 }
@@ -838,13 +840,13 @@ function PaymentSection({ encontroId, detail, onRefresh, onActionError }: Action
   }
   return (
     <section className="rounded-lg border p-3">
-      <h4 className="font-semibold">Pagamento</h4><p className="text-sm text-gray-600">Status atual: {label(detail.pagamento)}</p>
+      <h4 className="font-semibold">Pagamento</h4><p className="text-sm text-sia-texto-sec">Status atual: {label(detail.pagamento)}</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button disabled={busy} onClick={() => void update("pendente")} className="rounded border px-2 py-1 text-xs">Pendente</button>
-        <button disabled={busy} onClick={() => setPaidOpen(true)} className="rounded border px-2 py-1 text-xs">Registrar pago</button>
-        <button disabled={busy} onClick={() => void update("isento")} className="rounded border px-2 py-1 text-xs">Isento</button>
+        <button disabled={busy} onClick={() => void update("pendente")} className="min-h-11 min-w-11 rounded border px-2 py-1 text-xs">Pendente</button>
+        <button disabled={busy} onClick={() => setPaidOpen(true)} className="min-h-11 min-w-11 rounded border px-2 py-1 text-xs">Registrar pago</button>
+        <button disabled={busy} onClick={() => void update("isento")} className="min-h-11 min-w-11 rounded border px-2 py-1 text-xs">Isento</button>
       </div>
-      {paidOpen && <div className="mt-3 grid gap-2 rounded bg-gray-50 p-3"><label className="text-xs">Forma<select aria-label="Forma de pagamento" value={forma} onChange={(event) => setForma(event.target.value)} className="mt-1 w-full rounded border p-2"><option value="pix">PIX</option><option value="dinheiro">Dinheiro</option><option value="cartao">Cartão</option><option value="outro">Outro</option></select></label><label className="text-xs">Valor<input aria-label="Valor pago" inputMode="decimal" value={valor} onChange={(event) => setValor(event.target.value)} className="mt-1 w-full rounded border p-2" /></label><button disabled={busy} onClick={() => void update("pago")} className="rounded bg-escalada-azul p-2 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Salvando..." : "Confirmar pagamento"}</button></div>}
+      {paidOpen && <div className="mt-3 grid gap-2 rounded bg-sia-nevoa p-3"><label className="text-xs">Forma<select aria-label="Forma de pagamento" value={forma} onChange={(event) => setForma(event.target.value)} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2"><option value="pix">PIX</option><option value="dinheiro">Dinheiro</option><option value="cartao">Cartão</option><option value="outro">Outro</option></select></label><label className="text-xs">Valor<input aria-label="Valor pago" inputMode="decimal" value={valor} onChange={(event) => setValor(event.target.value)} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2" /></label><button disabled={busy} onClick={() => void update("pago")} className="min-h-11 min-w-11 rounded bg-sia-acao p-2 text-sm font-semibold text-sia-branco disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">{busy ? "Salvando..." : "Confirmar pagamento"}</button></div>}
     </section>
   );
 }
@@ -875,9 +877,9 @@ function CareSection({ encontroId, detail, onRefresh, onActionError }: ActionSec
   return (
     <section className="rounded-lg border p-3">
       <h4 className="font-semibold">Cuidados</h4>
-      {!care ? <button disabled={loading} onClick={() => void loadCare()} className="mt-2 rounded border px-3 py-2 text-sm font-semibold">{loading ? "Carregando..." : "Ver cuidados"}</button> : <div className="mt-3 space-y-2 text-sm"><p className="rounded bg-blue-50 p-2 text-blue-900">Informações declaradas; esta conferência não representa aprovação médica.</p>{Object.entries(care).map(([key, value]) => value ? <p key={key}><strong>{key.replaceAll("_", " ")}:</strong> {value}</p> : null)}{detail.capabilities.conferir_cuidados && <button disabled={loading} onClick={() => void check()} className="rounded bg-escalada-azul px-3 py-2 font-semibold text-white">Marcar como conferido</button>}</div>}
-      {conference?.dados_alterados_apos_conferencia && <p className="mt-2 font-semibold text-red-700">Dados alterados após a última conferência</p>}
-      {conference?.conferido && <p className="mt-2 text-xs text-gray-500">Conferido por {conference.ator} em {new Date(conference.conferido_em).toLocaleString("pt-BR")}</p>}
+      {!care ? <button disabled={loading} onClick={() => void loadCare()} className="min-h-11 min-w-11 mt-2 rounded border px-3 py-2 text-sm font-semibold">{loading ? "Carregando..." : "Ver cuidados"}</button> : <div className="mt-3 space-y-2 text-sm"><p className="rounded bg-sia-suave p-2 text-sia-acao-forte">Informações declaradas; esta conferência não representa aprovação médica.</p>{Object.entries(care).map(([key, value]) => value ? <p key={key}><strong>{key.replaceAll("_", " ")}:</strong> {value}</p> : null)}{detail.capabilities.conferir_cuidados && <button disabled={loading} onClick={() => void check()} className="min-h-11 min-w-11 rounded bg-sia-acao px-3 py-2 font-semibold text-sia-branco">Marcar como conferido</button>}</div>}
+      {conference?.dados_alterados_apos_conferencia && <p className="mt-2 font-semibold text-sia-vermelho-texto">Dados alterados após a última conferência</p>}
+      {conference?.conferido && <p className="mt-2 text-xs text-sia-texto-sec">Conferido por {conference.ator} em {new Date(conference.conferido_em).toLocaleString("pt-BR")}</p>}
     </section>
   );
 }
@@ -934,15 +936,15 @@ function PhotoSection({ encontroId, detail, onRefresh, onActionError }: PhotoSec
   return (
     <section className="rounded-lg border p-3">
       <h4 className="flex items-center gap-2 font-semibold"><Camera size={17} /> Foto</h4>
-      <p className="text-sm text-gray-600">{detail.possui_foto ? "Foto disponível" : "Foto ainda não adicionada"}</p>
-      {detail.capabilities.visualizar_foto && detail.possui_foto && <button disabled={busy} onClick={() => void openPreview()} className="mt-2 rounded border px-3 py-2 text-sm">Abrir preview privado</button>}
+      <p className="text-sm text-sia-texto-sec">{detail.possui_foto ? "Foto disponível" : "Foto ainda não adicionada"}</p>
+      {detail.capabilities.visualizar_foto && detail.possui_foto && <button disabled={busy} onClick={() => void openPreview()} className="min-h-11 min-w-11 mt-2 rounded border px-3 py-2 text-sm">Abrir preview privado</button>}
       {preview && <div className="mt-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- blob autenticado não pode passar pelo otimizador */}
         <img src={preview} alt={`Foto de ${detail.identificacao}`} className="max-h-56 rounded-lg object-contain" />
-        <button onClick={() => setPreview(null)} className="mt-1 text-xs underline">Fechar preview</button>
+        <button onClick={() => setPreview(null)} className="min-h-11 min-w-11 mt-1 text-xs underline">Fechar preview</button>
       </div>}
-      {detail.capabilities.alterar_foto && <div className="mt-3 space-y-2"><input aria-label="Selecionar ou capturar foto" type="file" accept="image/*" capture="environment" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="block w-full text-xs" />{file && <button disabled={busy} onClick={() => void upload()} className="rounded bg-escalada-azul px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Enviando..." : detail.possui_foto ? "Substituir foto" : "Confirmar envio"}</button>}</div>}
-      {detail.capabilities.associar_foto_pessoa && <button disabled={busy} onClick={() => void associateWithPerson()} className="mt-3 rounded border border-escalada-azul px-3 py-2 text-sm font-semibold text-escalada-azul disabled:opacity-50">Usar esta como foto da Pessoa</button>}
+      {detail.capabilities.alterar_foto && <div className="mt-3 space-y-2"><input aria-label="Selecionar ou capturar foto" type="file" accept="image/*" capture="environment" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="min-h-11 min-w-0 block w-full text-xs" />{file && <button disabled={busy} onClick={() => void upload()} className="min-h-11 min-w-11 rounded bg-sia-acao px-3 py-2 text-sm font-semibold text-sia-branco disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">{busy ? "Enviando..." : detail.possui_foto ? "Substituir foto" : "Confirmar envio"}</button>}</div>}
+      {detail.capabilities.associar_foto_pessoa && <button disabled={busy} onClick={() => void associateWithPerson()} className="min-h-11 min-w-11 mt-3 rounded border border-sia-acao px-3 py-2 text-sm font-semibold text-sia-acao disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">Usar esta como foto da Pessoa</button>}
     </section>
   );
 }
@@ -977,7 +979,7 @@ function RegularizationSection({ encontroId, detail, onRefresh, onActionError }:
     finally { setBusy(false); }
   }
   return (
-    <section className="rounded-lg border p-3"><button type="button" onClick={() => setOpen(!open)} className="font-semibold text-escalada-azul">Regularizar atendimento</button>{open && <div className="mt-3 space-y-2"><div className="flex gap-2"><button onClick={() => setMode("inscricao")} className={`rounded border px-2 py-1 text-xs ${mode === "inscricao" ? "bg-blue-50" : ""}`}>Inscrição</button><button onClick={() => setMode("pessoa")} className={`rounded border px-2 py-1 text-xs ${mode === "pessoa" ? "bg-blue-50" : ""}`}>Pessoa</button></div><div className="flex gap-2"><input aria-label="Buscar vínculo para regularização" value={query} onChange={(event) => setQuery(event.target.value)} className="min-w-0 flex-1 rounded border p-2 text-sm" /><button disabled={busy} onClick={() => void search()} className="rounded border px-2 text-sm">Buscar</button></div><LookupResults registrations={mode === "inscricao" ? registrations : null} people={mode === "pessoa" ? people : null} onRegistration={(id) => void regularize({ inscricao_id: id })} onPerson={(id) => void regularize({ pessoa_id: id })} /></div>}</section>
+    <section className="rounded-lg border p-3"><button type="button" onClick={() => setOpen(!open)} className="min-h-11 min-w-11 font-semibold text-sia-acao">Regularizar atendimento</button>{open && <div className="mt-3 space-y-2"><div className="flex gap-2"><button onClick={() => setMode("inscricao")} className={`min-h-11 min-w-11 rounded border px-2 py-1 text-xs ${mode === "inscricao" ? "bg-sia-suave" : ""}`}>Inscrição</button><button onClick={() => setMode("pessoa")} className={`min-h-11 min-w-11 rounded border px-2 py-1 text-xs ${mode === "pessoa" ? "bg-sia-suave" : ""}`}>Pessoa</button></div><div className="flex gap-2"><input aria-label="Buscar vínculo para regularização" value={query} onChange={(event) => setQuery(event.target.value)} className="min-h-11 min-w-0 min-w-0 flex-1 rounded border p-2 text-sm" /><button disabled={busy} onClick={() => void search()} className="min-h-11 min-w-11 rounded border px-2 text-sm">Buscar</button></div><LookupResults registrations={mode === "inscricao" ? registrations : null} people={mode === "pessoa" ? people : null} onRegistration={(id) => void regularize({ inscricao_id: id })} onPerson={(id) => void regularize({ pessoa_id: id })} /></div>}</section>
   );
 }
 
@@ -987,7 +989,7 @@ function LookupResults({ registrations, people, onRegistration, onPerson }: {
   onRegistration: (id: number) => void;
   onPerson: (id: number) => void;
 }) {
-  return <ul className="max-h-52 divide-y overflow-y-auto rounded border">{registrations?.results.map((item) => <li key={item.inscricao_id}><button className="w-full p-2 text-left text-sm hover:bg-gray-50" onClick={() => onRegistration(item.inscricao_id)}><strong>{item.nome}</strong><span className="block text-xs text-gray-500">{item.identificador} · {item.cpf_mascarado ?? "CPF não informado"}</span></button></li>)}{people?.results.map((item) => <li key={item.pessoa_id}><button className="w-full p-2 text-left text-sm hover:bg-gray-50" onClick={() => onPerson(item.pessoa_id)}><strong>{item.nome}</strong><span className="block text-xs text-gray-500">{item.cpf_mascarado ?? "CPF não informado"} · {item.telefone_mascarado ?? "Sem telefone"}</span></button></li>)}</ul>;
+  return <ul className="max-h-52 divide-y overflow-y-auto rounded border">{registrations?.results.map((item) => <li key={item.inscricao_id}><button className="min-h-11 min-w-11 w-full p-2 text-left text-sm hover:bg-sia-nevoa" onClick={() => onRegistration(item.inscricao_id)}><strong>{item.nome}</strong><span className="block text-xs text-sia-texto-sec">{item.identificador} · {item.cpf_mascarado ?? "CPF não informado"}</span></button></li>)}{people?.results.map((item) => <li key={item.pessoa_id}><button className="min-h-11 min-w-11 w-full p-2 text-left text-sm hover:bg-sia-nevoa" onClick={() => onPerson(item.pessoa_id)}><strong>{item.nome}</strong><span className="block text-xs text-sia-texto-sec">{item.cpf_mascarado ?? "CPF não informado"} · {item.telefone_mascarado ?? "Sem telefone"}</span></button></li>)}</ul>;
 }
 
 function CheckinFlow({ encontroId, onClose, onCreated, onActionError }: {
@@ -1034,13 +1036,14 @@ function CheckinFlow({ encontroId, onClose, onCreated, onActionError }: {
   }
   const title = mode === "choose" ? "Novo atendimento" : `Novo atendimento · ${label(mode)}`;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="checkin-title">
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl sm:max-w-lg sm:rounded-2xl">
-        <div className="flex items-center justify-between"><h3 id="checkin-title" className="text-xl font-bold">{title}</h3><button aria-label="Fechar novo atendimento" onClick={onClose}><X /></button></div>
-        {mode === "choose" ? <div className="mt-5 grid gap-3"><button onClick={() => setMode("inscricao")} className="rounded-xl border p-4 text-left font-semibold hover:border-escalada-azul">1. Com inscrição</button><button onClick={() => setMode("pessoa")} className="rounded-xl border p-4 text-left font-semibold hover:border-escalada-azul">2. Pessoa já cadastrada</button><button onClick={() => setMode("avulso")} className="rounded-xl border p-4 text-left font-semibold hover:border-escalada-azul">3. Atendimento avulso</button></div> : <button onClick={() => { setMode("choose"); setValidation(null); }} className="mt-3 text-sm font-semibold text-escalada-azul">← Alterar origem</button>}
-        {(mode === "inscricao" || mode === "pessoa") && <div className="mt-4 space-y-3"><div className="flex gap-2"><input aria-label={mode === "pessoa" ? "Buscar Pessoa" : "Buscar inscrição"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome, CPF, telefone ou identificador" className="min-w-0 flex-1 rounded border p-2" /><button disabled={busy} onClick={() => void search()} className="rounded bg-escalada-azul px-3 text-white">Buscar</button></div><LookupResults registrations={mode === "inscricao" ? registrations : null} people={mode === "pessoa" ? people : null} onRegistration={(id) => void create({ inscricao_id: id })} onPerson={(id) => void create({ pessoa_id: id })} /></div>}
-        {mode === "avulso" && <form className="mt-4 grid gap-3" onSubmit={submitWalkin}><label className="text-sm font-medium">Nome<input value={walkin.nome_informado} onChange={(event) => setWalkin({ ...walkin, nome_informado: event.target.value })} className="mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">Data de nascimento<input type="date" value={walkin.data_nascimento_informada} onChange={(event) => setWalkin({ ...walkin, data_nascimento_informada: event.target.value })} className="mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">Telefone<input value={walkin.telefone_informado} onChange={(event) => setWalkin({ ...walkin, telefone_informado: event.target.value })} className="mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">CPF (opcional)<input value={walkin.cpf_informado} onChange={(event) => setWalkin({ ...walkin, cpf_informado: event.target.value })} className="mt-1 w-full rounded border p-2" /></label><button disabled={busy} className="rounded bg-escalada-azul p-3 font-semibold text-white disabled:opacity-50">{busy ? "Registrando..." : "Registrar presença"}</button></form>}
-        {validation && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{validation}</p>}
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="checkin-title">
+      <div className="pointer-events-none absolute inset-0 bg-sia-tinta opacity-50" />
+      <div className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-sia-branco p-5 shadow-2xl sm:max-w-lg sm:rounded-2xl">
+        <div className="flex items-center justify-between"><h3 id="checkin-title" className="text-xl font-bold">{title}</h3><button aria-label="Fechar novo atendimento" onClick={onClose} className="min-h-11 min-w-11 inline-flex min-h-11 min-w-11 items-center justify-center text-sia-texto-sec"><X /></button></div>
+        {mode === "choose" ? <div className="mt-5 grid gap-3"><button onClick={() => setMode("inscricao")} className="min-h-11 min-w-11 rounded-xl border p-4 text-left font-semibold hover:border-sia-acao">1. Com inscrição</button><button onClick={() => setMode("pessoa")} className="min-h-11 min-w-11 rounded-xl border p-4 text-left font-semibold hover:border-sia-acao">2. Pessoa já cadastrada</button><button onClick={() => setMode("avulso")} className="min-h-11 min-w-11 rounded-xl border p-4 text-left font-semibold hover:border-sia-acao">3. Atendimento avulso</button></div> : <button onClick={() => { setMode("choose"); setValidation(null); }} className="min-h-11 min-w-11 mt-3 text-sm font-semibold text-sia-acao">← Alterar origem</button>}
+        {(mode === "inscricao" || mode === "pessoa") && <div className="mt-4 space-y-3"><div className="flex gap-2"><input aria-label={mode === "pessoa" ? "Buscar Pessoa" : "Buscar inscrição"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome, CPF, telefone ou identificador" className="min-h-11 min-w-0 min-w-0 flex-1 rounded border p-2" /><button disabled={busy} onClick={() => void search()} className="min-h-11 min-w-11 rounded bg-sia-acao px-3 text-sia-branco">Buscar</button></div><LookupResults registrations={mode === "inscricao" ? registrations : null} people={mode === "pessoa" ? people : null} onRegistration={(id) => void create({ inscricao_id: id })} onPerson={(id) => void create({ pessoa_id: id })} /></div>}
+        {mode === "avulso" && <form className="mt-4 grid gap-3" onSubmit={submitWalkin}><label className="text-sm font-medium">Nome<input value={walkin.nome_informado} onChange={(event) => setWalkin({ ...walkin, nome_informado: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">Data de nascimento<input type="date" value={walkin.data_nascimento_informada} onChange={(event) => setWalkin({ ...walkin, data_nascimento_informada: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">Telefone<input value={walkin.telefone_informado} onChange={(event) => setWalkin({ ...walkin, telefone_informado: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2" /></label><label className="text-sm font-medium">CPF (opcional)<input value={walkin.cpf_informado} onChange={(event) => setWalkin({ ...walkin, cpf_informado: event.target.value })} className="min-h-11 min-w-0 mt-1 w-full rounded border p-2" /></label><button disabled={busy} className="min-h-11 min-w-11 rounded bg-sia-acao p-3 font-semibold text-sia-branco disabled:cursor-not-allowed disabled:bg-sia-neutro-fundo disabled:text-sia-texto-sec">{busy ? "Registrando..." : "Registrar presença"}</button></form>}
+        {validation && <p role="alert" className="mt-3 text-sm font-medium text-sia-vermelho-texto">{validation}</p>}
       </div>
     </div>
   );
