@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-22 (layout da Formação)
+
+O layout de Equipes e Convites foi publicado em `d5c1355`; este pacote aplica o layout à Formação; demais abas e lote 3 não autorizados.
+
 ## Atualização de 2026-12-22 (layout de Equipes e Convites)
 
 O layout da aba Encontristas foi publicado em `1c71627`; este pacote aplica o layout a Equipes e Convites com atalhos por seção. Formação, demais abas e lote 3 não autorizados.

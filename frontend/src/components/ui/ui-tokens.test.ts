@@ -45,7 +45,7 @@ describe("limites dos componentes base", () => {
   it("usa somente cores autorizadas", () => {
     for (const arquivo of [...arquivos(ui).filter((nome) => nome.endsWith(".tsx") && !nome.endsWith(".test.tsx")), login, inicio, ...calendario, formulario, editor, encontros, workspace, workspaceHeader, preEncontro, ...interiorEncontro, ...equipesEncontro, ...formacaoQuadrante]) {
       const textoOriginal = readFileSync(arquivo, "utf8").replaceAll("Movimento Escalada de Brasília", "Movimento de Brasília");
-      const texto = arquivo === gruposCores ? textoOriginal.replaceAll('"#000000"', '"cor inicial"') : arquivo === quadrante ? textoOriginal.replaceAll('["Escalada", "Esppa"]', '["Encontro", "Esppa"]') : arquivo === formulario || arquivo === encontros ? textoOriginal.replaceAll('"Escalada"', '"Encontro"').replaceAll(">Escalada<", ">Encontro<").replaceAll("Ex.: Escalada 2027", "Ex.: Encontro 2027").replaceAll("Movimento Escalada", "Movimento") : textoOriginal;
+      const texto = arquivo === gruposCores ? textoOriginal.replaceAll('"#000000"', '"cor inicial"') : arquivo === quadrante ? textoOriginal.replaceAll('["Escalada", "Esppa"]', '["Encontro", "Esppa"]') : arquivo === formacaoQuadrante[0] ? textoOriginal.replace('title: "Pré-Escalada"', 'title: "Pré-Encontro"') : arquivo === formulario || arquivo === encontros ? textoOriginal.replaceAll('"Escalada"', '"Encontro"').replaceAll(">Escalada<", ">Encontro<").replaceAll("Ex.: Escalada 2027", "Ex.: Encontro 2027").replaceAll("Movimento Escalada", "Movimento") : textoOriginal;
       expect(texto, relative(src, arquivo)).not.toMatch(proibido);
     }
   });

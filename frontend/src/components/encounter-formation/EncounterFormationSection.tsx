@@ -17,6 +17,15 @@ export function EncounterFormationSection({ encontroId, gerenciar, context }: { 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cancelledId = useRef<number | null>(null);
   const visibleSessions = sessions.filter((session) => session.status !== "cancelada");
+  const blocks = [
+    { code: "PRE_ESCALADA", title: "Pré-Escalada" }, { code: "PRE_AVC", title: "Pré-AVC" },
+    { code: "SEXTA", title: "Sexta" }, { code: "SABADO", title: "Sábado" },
+    { code: "DOMINGO", title: "Domingo" }, { code: "OUTROS", title: "Outros momentos" },
+  ];
+  const grouped = blocks.map((block) => ({ ...block, sessions: visibleSessions.filter((session) => {
+    const theme = themes.find((item) => item.tema_codigo === session.tema_codigo);
+    return block.code === "OUTROS" ? !theme || !blocks.slice(0, 5).some((item) => item.code === theme.bloco) : theme?.bloco === block.code;
+  }).sort((a, b) => (themes.find((item) => item.tema_codigo === a.tema_codigo)?.ordem ?? Number.MAX_SAFE_INTEGER) - (themes.find((item) => item.tema_codigo === b.tema_codigo)?.ordem ?? Number.MAX_SAFE_INTEGER) || a.id - b.id) }));
   useLayoutEffect(() => {
     if (cancelledId.current !== null) {
       if (!sessions.some((session) => session.id === cancelledId.current && session.status !== "cancelada")) titleRef.current?.focus();
@@ -48,14 +57,22 @@ export function EncounterFormationSection({ encontroId, gerenciar, context }: { 
     } catch (caught) { const message = caught instanceof Error ? caught.message : "Não foi possível concluir a operação."; if (!inDialog) setError(message); return message; }
     finally { setBusy(false); }
   }
-  return <section aria-labelledby="formation-title" className="space-y-4 rounded-2xl border border-sia-linha bg-sia-branco p-5">
+  return <section aria-labelledby="formation-title" className="min-w-0 space-y-5">
     <h2 ref={titleRef} tabIndex={-1} id="formation-title" className="text-xl font-bold">Formação</h2>
     {!gerenciar || !known ? <p>Consulta disponível. A gestão exige permissão e contexto do Encontro.</p> : !plan && !realize ? <p>Ações indisponíveis nesta etapa do Encontro.</p> : null}
     {error && <p role="alert" className="text-sia-vermelho-texto">{error}</p>}
     {loading && <p role="status">{loaded ? "Atualizando formação..." : "Carregando formação..."}</p>}
     {loaded && <>
-      {gerenciar && known && <div className="flex flex-wrap items-center gap-2"><label htmlFor="formation-create" className="text-sm font-semibold text-sia-tinta">Tema da nova sessão</label><select className="min-h-11 rounded-lg border border-sia-linha bg-sia-branco px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" id="formation-create" value={selected} onChange={(e) => setSelected(e.target.value)} disabled={!plan || busy}><option value="">Selecione</option>{themes.map((theme) => <option key={theme.tema_codigo} value={theme.tema_codigo}>{theme.titulo}</option>)}</select><button className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" type="button" disabled={!plan || !selected || busy} onClick={() => void action("/sessoes-formativas/", "POST", { encontro_id: encontroId, tema_codigo: selected })}>Planejar sessão</button>{!plan && <span className="text-sm text-sia-texto-sec">Planejamento indisponível nesta etapa.</span>}</div>}
-      {!visibleSessions.length ? <p>Nenhuma sessão formativa cadastrada.</p> : visibleSessions.map((session) => <EncounterFormationSessionCard key={session.id} session={session} themes={themes} encontroId={encontroId} tipo={context?.tipo ?? null} canPlan={!!plan} canRealize={!!realize} busy={busy} action={action} />)}
+      {visibleSessions.length > 0 && <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{[
+        ["Sessões planejadas", visibleSessions.filter((session) => session.status === "planejada").length],
+        ["Realizadas", visibleSessions.filter((session) => session.status === "realizada").length],
+        ["Sem palestrante", visibleSessions.filter((session) => session.palestrantes.length === 0).length],
+      ].map(([label, count]) => <div key={label} className="rounded-xl border border-sia-linha bg-sia-branco p-4"><p className="text-sm text-sia-texto-sec">{label}</p><p className="mt-1 text-2xl font-bold text-sia-tinta">{count}</p></div>)}</div>}
+      {gerenciar && known && <div className="flex flex-wrap items-center gap-2 rounded-xl border border-sia-linha bg-sia-branco p-4"><label htmlFor="formation-create" className="text-sm font-semibold text-sia-tinta">Tema da nova sessão</label><select className="max-w-full min-w-0 min-h-11 rounded-lg border border-sia-linha bg-sia-branco px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" id="formation-create" value={selected} onChange={(e) => setSelected(e.target.value)} disabled={!plan || busy}><option value="">Selecione</option>{themes.map((theme) => <option key={theme.tema_codigo} value={theme.tema_codigo}>{theme.titulo}</option>)}</select><button className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sia-acao disabled:text-sia-desativado" type="button" disabled={!plan || !selected || busy} onClick={() => void action("/sessoes-formativas/", "POST", { encontro_id: encontroId, tema_codigo: selected })}>Planejar sessão</button>{!plan && <span className="text-sm text-sia-texto-sec">Planejamento indisponível nesta etapa.</span>}</div>}
+      {!visibleSessions.length ? <p>Nenhuma sessão formativa cadastrada.</p> : <div className="space-y-3">{grouped.flatMap((block) => block.sessions.length ? [
+        <h3 key={`block-${block.code}`} className="flex flex-wrap items-baseline gap-2 pt-3 text-lg font-bold text-sia-tinta">{block.title} <span className="text-sm font-normal text-sia-texto-sec">{block.sessions.length} {block.sessions.length === 1 ? "sessão" : "sessões"}</span></h3>,
+        ...block.sessions.map((session) => <EncounterFormationSessionCard key={`session-${session.id}`} session={session} themes={themes} encontroId={encontroId} tipo={context?.tipo ?? null} canPlan={!!plan} canRealize={!!realize} busy={busy} action={action} />),
+      ] : [])}</div>}
     </>}
   </section>;
 }

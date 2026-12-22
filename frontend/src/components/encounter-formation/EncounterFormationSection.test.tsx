@@ -161,3 +161,33 @@ describe("operações da formação", () => {
     }
   });
 });
+
+
+describe("layout da formação", () => {
+  afterEach(cleanup);
+  it("ordena momentos e sessões, incluindo temas desconhecidos por último", async () => {
+    const catalog = [
+      { tema_codigo: "D", titulo: "D", tipo: "palestra", ordem: 1, bloco: "DOMINGO" },
+      { tema_codigo: "P2", titulo: "P2", tipo: "palestra", ordem: 2, bloco: "PRE_AVC" },
+      { tema_codigo: "P1", titulo: "P1", tipo: "palestra", ordem: 1, bloco: "PRE_AVC" },
+      { tema_codigo: "E", titulo: "E", tipo: "palestra", ordem: 1, bloco: "PRE_ESCALADA" },
+      { tema_codigo: "S", titulo: "S", tipo: "palestra", ordem: 1, bloco: "SEXTA" },
+      { tema_codigo: "B", titulo: "B", tipo: "palestra", ordem: 1, bloco: "SABADO" },
+    ];
+    const entries = ["D", "P2", "P1", "E", "S", "B", "desconhecido"].map((code, index) => ({ ...session, id: index + 1, tema_codigo: code, titulo_snapshot: `Sessão ${code}` }));
+    fetchMock.mockImplementation(async (path) => Response.json(String(path).includes("catalogo") ? catalog : entries));
+    render(<EncounterFormationSection encontroId={2} gerenciar context={{ tipo: "AVC", lifecycle: "agendado" }} />);
+    await screen.findByRole("heading", { level: 4, name: "Sessão D" });
+    expect(screen.getAllByRole("heading", { level: 3 }).map((item) => item.textContent)).toEqual(["Pré-Escalada 1 sessão", "Pré-AVC 2 sessões", "Sexta 1 sessão", "Sábado 1 sessão", "Domingo 1 sessão", "Outros momentos 1 sessão"]);
+    expect(screen.getAllByRole("heading", { level: 4 }).map((item) => item.textContent)).toEqual(["Sessão E", "Sessão P1", "Sessão P2", "Sessão S", "Sessão B", "Sessão D", "Sessão desconhecido"]);
+  });
+  it("conta apenas sessões não canceladas e inicia Gerenciar fechado", async () => {
+    const speaker = { id: 3, perfil_alpinista_id: 4, nome_alpinista: "Ana", nome_externo: "", status: "previsto", ministrou_em: null, criado_em: "data", atualizado_em: "data" };
+    fetchMock.mockImplementation(async (path) => Response.json(String(path).includes("catalogo") ? [] : [session, { ...session, id: 2, status: "realizada", palestrantes: [speaker] }, { ...session, id: 3, status: "cancelada" }]));
+    render(<EncounterFormationSection encontroId={2} gerenciar context={{ tipo: "AVC", lifecycle: "agendado" }} />);
+    await screen.findByText("Estado: Planejada");
+    for (const label of ["Sessões planejadas", "Realizadas", "Sem palestrante"]) expect(screen.getByText(label).parentElement?.textContent).toBe(`${label}1`);
+    const details = screen.getByText("Gerenciar", { exact: false }).closest("details");
+    expect(details?.hasAttribute("open")).toBe(false);
+  });
+});
