@@ -33,7 +33,7 @@ it("exige justificativa e confirmação para ativar", async () => {
   expect(body.confirmacao).toBe(true);
   expect(screen.getByText("Modelo canônico ativado.")).toBeTruthy();
   expect(screen.getByText("Modelo canônico ativado.").getAttribute("role")).toBe("status");
-  expect(screen.getByText("Modelo canônico ativado.").className).toContain("bg-green-50");
+  expect(screen.getByText("Modelo canônico ativado.").className).toContain("bg-sia-sucesso-fundo");
   expect(screen.getByLabelText("Justificativa").tagName).toBe("INPUT");
 });
 it("não oferece ativação sem permissão", () => { render(<EncounterTeamSetup encontroId={1} modelo="LEGADO" canActivate={false} canPrepare onChange={() => {}} />); expect(screen.queryByText("Ativar modelo canônico")).toBeNull(); });

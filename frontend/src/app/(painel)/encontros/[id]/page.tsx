@@ -68,9 +68,9 @@ export default function DetalhesEncontro() {
         return () => window.clearTimeout(timer);
     }, [loadPreCapabilities, loading, params.id, session]);
 
-    if (loading) return <p className="p-10 text-gray-500">Carregando sessão...</p>;
-    if (error) return <p className="p-10 text-red-600">{error}</p>;
-    if (preCapabilitiesLoading) return <p className="p-10 text-gray-500">Carregando acesso ao Encontro...</p>;
+    if (loading) return <p className="p-10 text-sia-texto-sec">Carregando sessão...</p>;
+    if (error) return <p className="p-10 text-sia-vermelho-texto">{error}</p>;
+    if (preCapabilitiesLoading) return <p className="p-10 text-sia-texto-sec">Carregando acesso ao Encontro...</p>;
     return canManageEncontros(session)
         ? <ManagedEncounterDetails preCapabilities={preCapabilities} preCapabilitiesError={preCapabilitiesError} onReloadPreCapabilities={loadPreCapabilities} />
         : <EncounterSummaryDetails preCapabilities={preCapabilities} preCapabilitiesError={preCapabilitiesError} onReloadPreCapabilities={loadPreCapabilities} />;
@@ -404,27 +404,27 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                 <>
                     {capabilities.acessar_equipes && (() => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return <>
                     <div role="group" aria-label="Visão de equipes" className="flex flex-wrap gap-2 mb-4">
-                        <button type="button" aria-pressed={visaoEfetiva === "legada"} onClick={() => setVisaoEquipe({ encontroId, visao: "legada" })} className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 ${visaoEfetiva === "legada" ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>Matriz legada</button>
-                        <button type="button" aria-pressed={visaoEfetiva === "canonica"} onClick={() => setVisaoEquipe({ encontroId, visao: "canonica" })} className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 ${visaoEfetiva === "canonica" ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>Visão canônica</button>
+                        <button type="button" aria-pressed={visaoEfetiva === "legada"} onClick={() => setVisaoEquipe({ encontroId, visao: "legada" })} className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sia-acao ${visaoEfetiva === "legada" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}>Matriz legada</button>
+                        <button type="button" aria-pressed={visaoEfetiva === "canonica"} onClick={() => setVisaoEquipe({ encontroId, visao: "canonica" })} className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sia-acao ${visaoEfetiva === "canonica" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}>Visão canônica</button>
                     </div>
                     {visaoEfetiva === "canonica" && <EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} />}
                     {visaoEfetiva === "legada" && equipes?.modelo_equipes === "LEGADO" && canManageInstitutionalCalendar(session) && <EncounterTeamSetup encontroId={Number(encontroId)} modelo="LEGADO" canActivate canPrepare={false} onChange={() => window.location.reload()} />}
                     <div hidden={visaoEfetiva === "canonica"}>
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]">
+                <div className="bg-sia-branco p-6 rounded-2xl shadow-sm border border-sia-linha min-h-[400px]">
                     <div className="animate-in fade-in duration-300 relative">
                         
                         {/* CABEÇALHO DA ABA E BOTÃO DA MATRIZ */}
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b pb-4 gap-4">
                             <div>
-                                <h2 className="text-xl font-bold text-gray-800">Montagem das Equipes</h2>
-                                <p className="text-sm text-gray-500 mt-1">Pré-selecione os alpinistas para cada função deste encontro.</p>
+                                <h2 className="text-xl font-bold text-sia-tinta">Montagem das Equipes</h2>
+                                <p className="text-sm text-sia-texto-sec mt-1">Pré-selecione os alpinistas para cada função deste encontro.</p>
                             </div>
                             
                         </div>
 
                         {/* GRID DOS CARDS DE FUNÇÃO (Opção B) */}
                         {funcoes.length === 0 ? (
-                            <div className="text-center p-10 text-gray-500 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                            <div className="text-center p-10 text-sia-texto-sec bg-sia-nevoa rounded-xl border border-dashed border-sia-linha">
                                 Nenhuma função de trabalho cadastrada no sistema. (Ex: Cozinha, Apoio).
                             </div>
                         ) : (
@@ -434,11 +434,11 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                     const trabalhadores = equipeTrabalho.filter(p => p.funcao?.id === funcao.id);
                                     
                                     return (
-                                        <div key={funcao.id} className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+                                        <div key={funcao.id} className="bg-sia-branco border border-sia-linha rounded-xl shadow-sm overflow-hidden flex flex-col">
                                             {/* Cabeçalho do Card */}
-                                            <div className="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
-                                                <h3 className="font-bold text-gray-800">{funcao.nome}</h3>
-                                                <span className="bg-gray-200 text-gray-700 text-xs font-bold px-2 py-1 rounded-full">
+                                            <div className="bg-sia-nevoa px-4 py-3 border-b border-sia-linha flex justify-between items-center">
+                                                <h3 className="font-bold text-sia-tinta">{funcao.nome}</h3>
+                                                <span className="bg-sia-linha text-sia-tinta text-xs font-bold px-2 py-1 rounded-full">
                                                     {trabalhadores.length}
                                                 </span>
                                             </div>
@@ -446,11 +446,11 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                             {/* Lista de Membros */}
                                             <div className="p-4 flex-1">
                                                 {trabalhadores.length === 0 ? (
-                                                    <p className="text-sm text-gray-400 text-center py-4">Equipe vazia</p>
+                                                    <p className="text-sm text-sia-texto-sec text-center py-4">Equipe vazia</p>
                                                 ) : (
                                                     <ul className="space-y-3">
                                                         {trabalhadores.map((trab) => (
-                                                            <li key={trab.id} className="flex justify-between items-center group p-1 -mx-1 hover:bg-gray-50 rounded transition-colors">
+                                                            <li key={trab.id} className="flex justify-between items-center group p-1 -mx-1 hover:bg-sia-nevoa rounded transition-colors">
                                                                 <div className="flex items-center gap-2">
                                                                     {/* BOTÃO DA COROA */}
                                                                     <button
@@ -462,7 +462,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                                     </button>
                                                                     
                                                                     {/* NOME DO ALPINISTA (Muda de cor se for coordenador) */}
-                                                                    <span className={`text-sm ${trab.coordenador ? 'font-bold text-escalada-azul' : 'font-semibold text-gray-800'}`}>
+                                                                    <span className={`text-sm ${trab.coordenador ? 'font-bold text-sia-acao' : 'font-semibold text-sia-tinta'}`}>
                                                                         {trab.alpinista?.nome}
                                                                     </span>
                                                                 </div>
@@ -470,7 +470,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                                 {/* BOTÃO DE REMOVER (X) */}
                                                                 <button 
                                                                     onClick={() => removerDaEquipe(trab.id)}
-                                                                    className="text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+                                                                    className="text-sia-vermelho-texto hover:text-sia-vermelho-texto opacity-0 group-hover:opacity-100 transition-opacity p-1"
                                                                     title="Remover da Equipe"
                                                                 >
                                                                     ✕
@@ -482,7 +482,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                             </div>
                                             
                                             {/* Botão de Adicionar no Rodapé do Card */}
-                                            <div className="p-3 border-t border-gray-100 bg-gray-50/50">
+                                            <div className="p-3 border-t border-sia-linha bg-sia-nevoa">
                                                 <button 
                                                     onClick={() => {
                                                         setFuncaoAtual(funcao);
@@ -493,7 +493,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                         setBuscaTemProxima(false);
                                                         setIsModalEquipeOpen(true);
                                                     }}
-                                                    className="w-full py-2 text-sm font-semibold text-escalada-azul hover:bg-blue-50 rounded-lg transition-colors flex items-center justify-center gap-1"
+                                                    className="w-full py-2 text-sm font-semibold text-sia-acao hover:bg-sia-suave rounded-lg transition-colors flex items-center justify-center gap-1"
                                                 >
                                                     + Adicionar Membro
                                                 </button>
@@ -508,15 +508,15 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                         {/* MODAL DE BUSCA RÁPIDA DE ALPINISTAS        */}
                         {/* ========================================== */}
                         {isModalEquipeOpen && (
-                            <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-                                <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
+                            <div className="fixed inset-0 bg-sia-neutro-fundo flex items-center justify-center z-50 p-4">
+                                <div className="bg-sia-branco rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
                                     <button 
                                         onClick={() => setIsModalEquipeOpen(false)}
-                                        className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+                                        className="absolute top-4 right-4 text-sia-texto-sec hover:text-sia-texto-sec"
                                     >✕</button>
                                     
-                                    <h2 className="text-xl font-bold text-gray-800 mb-1">Escalar para: {funcaoAtual?.nome}</h2>
-                                    <p className="text-sm text-gray-500 mb-5">Busque pelo nome do alpinista (apenas ativos).</p>
+                                    <h2 className="text-xl font-bold text-sia-tinta mb-1">Escalar para: {funcaoAtual?.nome}</h2>
+                                    <p className="text-sm text-sia-texto-sec mb-5">Busque pelo nome do alpinista (apenas ativos).</p>
                                     
                                     <div className="relative mb-4">
                                         <input 
@@ -528,43 +528,43 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                 setTermoBusca(next.search);
                                                 setPaginaBuscaEquipe(next.page);
                                             }}
-                                            className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-escalada-azul focus:outline-none"
+                                            className="w-full border border-sia-linha rounded-lg px-4 py-3 focus:ring-2 focus:ring-sia-acao focus:outline focus:outline-2 focus:outline-sia-acao"
                                             autoFocus
                                         />
-                                        {buscando && <span className="absolute right-4 top-3.5 text-sm text-gray-400">Buscando...</span>}
+                                        {buscando && <span className="absolute right-4 top-3.5 text-sm text-sia-texto-sec">Buscando...</span>}
                                     </div>
 
-                                    <div className="max-h-60 overflow-y-auto border border-gray-100 rounded-lg">
+                                    <div className="max-h-60 overflow-y-auto border border-sia-linha rounded-lg">
                                         {termoBusca.length > 0 && resultadosBusca.length === 0 && !buscando && (
-                                            <p className="p-4 text-center text-sm text-gray-500">Nenhum alpinista ativo encontrado.</p>
+                                            <p className="p-4 text-center text-sm text-sia-texto-sec">Nenhum alpinista ativo encontrado.</p>
                                         )}
                                         {resultadosBusca.map(alp => (
-                                            <div key={alp.id} className="flex justify-between items-center p-3 hover:bg-gray-50 border-b border-gray-50 last:border-0">
-                                                <span className="font-medium text-sm text-gray-800">{alp.nome}</span>
+                                            <div key={alp.id} className="flex justify-between items-center p-3 hover:bg-sia-nevoa border-b border-sia-linha last:border-0">
+                                                <span className="font-medium text-sm text-sia-tinta">{alp.nome}</span>
                                                 <button 
                                                     onClick={() => adicionarNaEquipe(alp.id)}
-                                                    className="px-3 py-1 bg-escalada-azul text-white text-xs font-bold rounded hover:bg-blue-800 transition-colors"
+                                                    className="px-3 py-1 bg-sia-acao text-sia-branco text-xs font-bold rounded hover:bg-sia-acao-forte transition-colors"
                                                 >
                                                     Adicionar
                                                 </button>
                                             </div>
                                         ))}
                                         {termoBusca.length >= 2 && (buscaTemAnterior || buscaTemProxima) && (
-                                            <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-gray-100 bg-white p-3">
+                                            <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-sia-linha bg-sia-branco p-3">
                                                 <button
                                                     type="button"
                                                     onClick={() => setPaginaBuscaEquipe((pagina) => pagina - 1)}
                                                     disabled={!buscaTemAnterior || buscando}
-                                                    className="px-3 py-1 text-xs font-semibold border rounded disabled:opacity-50"
+                                                    className="px-3 py-1 text-xs font-semibold border rounded disabled:text-sia-desativado"
                                                 >
                                                     Anterior
                                                 </button>
-                                                <span className="text-xs text-gray-500">Página {paginaBuscaEquipe}</span>
+                                                <span className="text-xs text-sia-texto-sec">Página {paginaBuscaEquipe}</span>
                                                 <button
                                                     type="button"
                                                     onClick={() => setPaginaBuscaEquipe((pagina) => pagina + 1)}
                                                     disabled={!buscaTemProxima || buscando}
-                                                    className="px-3 py-1 text-xs font-semibold border rounded disabled:opacity-50"
+                                                    className="px-3 py-1 text-xs font-semibold border rounded disabled:text-sia-desativado"
                                                 >
                                                     Próxima
                                                 </button>
@@ -588,33 +588,33 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                     <EncounterCandidatesPanel encontroId={encontroId} capabilities={workspaceCapabilities} />
                     <section
                         aria-labelledby="legacy-candidate-operations-title"
-                        className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]"
+                        className="bg-sia-branco p-6 rounded-2xl shadow-sm border border-sia-linha min-h-[400px]"
                     >
                         <header className="mb-6 border-b pb-4">
-                            <h2 id="legacy-candidate-operations-title" className="text-xl font-bold text-gray-800">
+                            <h2 id="legacy-candidate-operations-title" className="text-xl font-bold text-sia-tinta">
                                 Operações legadas — transição
                             </h2>
-                            <p className="text-sm text-gray-500 mt-1">
+                            <p className="text-sm text-sia-texto-sec mt-1">
                                 Estes controles pertencem ao fluxo anterior e permanecem disponíveis temporariamente até a migração operacional.
                             </p>
                         </header>
                         <div className="animate-in fade-in duration-300">
                         <div className="flex justify-between items-center mb-6 border-b pb-4">
                             <div>
-                                <h2 className="text-xl font-bold text-gray-800">Inscrições Pendentes</h2>
-                                <p className="text-sm text-gray-500 mt-1">Selecione os jovens que confirmaram presença no encontro.</p>
+                                <h2 className="text-xl font-bold text-sia-tinta">Inscrições Pendentes</h2>
+                                <p className="text-sm text-sia-texto-sec mt-1">Selecione os jovens que confirmaram presença no encontro.</p>
                             </div>
 
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => { setModoLista("pendentes"); setSelecionados([]); }}
-                                    className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm ${modoLista === "pendentes" ? "bg-gray-800 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                                    className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm ${modoLista === "pendentes" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}
                                 >   
                                     Fila de Espera
                                 </button>
                                 <button
                                     onClick={() => { setModoLista("confirmados"); setSelecionados([]); }}
-                                    className={`px-4 py-2 rounded-lg font-bold transition-colors shadow-sm ${modoLista === "confirmados" ? "bg-gray-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                                    className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm ${modoLista === "confirmados" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}
                                 >
                                     Confirmados ({confirmados.length})
                                 </button>
@@ -627,20 +627,20 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                     <button
                                         onClick={efetivarSelecionados}
                                         disabled={selecionados.length === 0 || efetivando}
-                                        className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold transition-colors disabled:opacity-100 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm"
+                                        className="px-6 py-2 bg-sia-sucesso hover:bg-sia-sucesso text-sia-branco rounded-lg font-bold transition-colors disabled:text-sia-desativado disabled:cursor-not-allowed flex items-center gap-2 shadow-sm"
                                     >
                                         {efetivando ? "Processando..." : `Confirmar Selecionados (${selecionados.length})`}
                                     </button>
                                 </div>
 
                                 {pendentes.length === 0 ? (
-                                    <div className="p-10 text-center bg-gray-50 rounded-xl border border-dashed border-gray-200">
-                                        <p className="text-gray-500">Não há inscrições pendentes.</p>
+                                    <div className="p-10 text-center bg-sia-nevoa rounded-xl border border-dashed border-sia-linha">
+                                        <p className="text-sia-texto-sec">Não há inscrições pendentes.</p>
                                     </div>
                                 ) : (
-                                    <div className="overflow-x-auto border border-gray-200 rounded-xl">
+                                    <div className="overflow-x-auto lg:overflow-x-visible border border-sia-linha rounded-xl">
                                         <table className="w-full text-left">
-                                            <thead className="bg-gray-50 border-b border-gray-200 text-sm text-gray-500 uppercase">
+                                            <thead className="bg-sia-nevoa border-b border-sia-linha text-sm text-sia-texto-sec uppercase">
                                                 <tr>
                                                     <th className="px-4 py-3 w-10 text-center"> <Users size={16} className="mx-auto" /> </th>
                                                     <th className="px-4 py-3 font-semibold">Nome</th>
@@ -648,24 +648,24 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                                     <th className="px-6 py-3 font-semibold">Idade / Nasc</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-gray-100">
+                                            <tbody className="divide-y divide-sia-linha">
                                                 {pendentes.map((alpinista) => (
-                                                    <tr key={alpinista.id} className="hover:bg-green-50/50 transition-colors cursor-pointer" onClick={() => toggleSelecao(alpinista.id)}>
+                                                    <tr key={alpinista.id} className="hover:bg-sia-suave transition-colors cursor-pointer" onClick={() => toggleSelecao(alpinista.id)}>
                                                         <td className="px-4 py-4 text-center">
                                                             <input 
                                                                 type="checkbox"
                                                                 checked={selecionados.includes(alpinista.id)}
                                                                 onChange={() => toggleSelecao(alpinista.id)}
-                                                                className="w-5 h-5 text-green-600 rounded border-gray-300 focus:ring-green-500 cursor-pointer"
+                                                                className="w-5 h-5 text-sia-sucesso rounded border-sia-linha focus:ring-sia-acao cursor-pointer"
                                                                 onClick={ (e) => e.stopPropagation() }
                                                             />
                                                         </td>
-                                                        <td className="px-4 py-4 font-medium text-gray-900">{alpinista.nome}</td>
-                                                        <td className="px-4 py-4 text-sm text-gray-600">
+                                                        <td className="px-4 py-4 font-medium text-sia-tinta">{alpinista.nome}</td>
+                                                        <td className="px-4 py-4 text-sm text-sia-texto-sec">
                                                             {alpinista.telefone} <br />
-                                                            <span className="text-xs text-gray-400">{alpinista.email}</span>
+                                                            <span className="text-xs text-sia-texto-sec">{alpinista.email}</span>
                                                         </td>
-                                                        <td className="px-4 py-4 text-sm text-gray-600">
+                                                        <td className="px-4 py-4 text-sm text-sia-texto-sec">
                                                             {alpinista.dataNascimento || "-"}
                                                         </td>
                                                     </tr>
@@ -680,7 +680,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                             type="button"
                                             onClick={() => buscarPendentes(paginaPendentes + 1, true)}
                                             disabled={carregandoMaisPendentes}
-                                            className="px-4 py-2 text-sm font-semibold border border-gray-200 rounded-lg disabled:opacity-50"
+                                            className="px-4 py-2 text-sm font-semibold border border-sia-linha rounded-lg disabled:text-sia-desativado"
                                         >
                                             {carregandoMaisPendentes ? "Carregando..." : "Carregar mais pendentes"}
                                         </button>
@@ -695,15 +695,15 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                     <button 
                                         onClick={removerSelecionados}
                                         disabled={selecionados.length === 0 || efetivando}
-                                        className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm"
+                                        className="px-6 py-2 bg-sia-vermelho-texto hover:bg-sia-vermelho-forte text-sia-branco rounded-lg font-bold transition-colors disabled:text-sia-desativado disabled:cursor-not-allowed flex items-center gap-2 shadow-sm"
                                     >
                                         {efetivando ? "Processando..." : `Remover Selecionados (${selecionados.length})`}
                                     </button>
                                 </div>
 
                                 {confirmados.length === 0 ? (
-                                    <div className="p-10 text-center bg-gray-50 rounded-xl border border-dashed border-gray-200">
-                                        <p className="text-gray-500">Nenhum alpinista pré-selecionado para este encontro ainda.</p>
+                                    <div className="p-10 text-center bg-sia-nevoa rounded-xl border border-dashed border-sia-linha">
+                                        <p className="text-sia-texto-sec">Nenhum alpinista pré-selecionado para este encontro ainda.</p>
                                     </div>
                                 ) : (
                                     <ConfirmedAlpinistasTable people={confirmados} selected={selecionados} toggle={toggleSelecao} />

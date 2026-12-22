@@ -231,13 +231,13 @@ describe("integração de Encontristas no Workspace", () => {
     for (const button of [legacyButton, canonicalButton]) {
       expect(button.classList.contains("focus-visible:ring-2")).toBe(true);
       expect(button.classList.contains("focus-visible:ring-offset-2")).toBe(true);
-      expect(button.classList.contains("focus-visible:ring-gray-800")).toBe(true);
+      expect(button.classList.contains("focus-visible:ring-sia-acao")).toBe(true);
     }
     const expectSelection = (active: HTMLElement, inactive: HTMLElement) => {
       expect(active.getAttribute("aria-pressed")).toBe("true");
       expect(inactive.getAttribute("aria-pressed")).toBe("false");
-      for (const name of ["bg-gray-800", "text-white"]) expect(active.classList.contains(name)).toBe(true);
-      for (const name of ["bg-gray-100", "text-gray-600", "hover:bg-gray-200"]) expect(inactive.classList.contains(name)).toBe(true);
+      for (const name of ["bg-sia-tinta", "text-sia-branco"]) expect(active.classList.contains(name)).toBe(true);
+      for (const name of ["bg-sia-suave", "text-sia-texto-sec", "hover:bg-sia-linha"]) expect(inactive.classList.contains(name)).toBe(true);
     };
     expectSelection(legacyButton, canonicalButton);
     expect(screen.queryByText("Equipes ainda não preparadas")).toBeNull();

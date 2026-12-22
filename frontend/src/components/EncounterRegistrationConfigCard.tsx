@@ -177,61 +177,61 @@ export function EncounterRegistrationConfigCard({ encontroId }: { encontroId: st
   }
 
   if (loading) return <section className="mb-6 rounded-xl border p-5">Carregando inscrições...</section>;
-  if (loadError) return <section className="mb-6 rounded-xl border border-red-200 p-5 text-red-700">{loadError}</section>;
+  if (loadError) return <section className="mb-6 rounded-xl border border-sia-vermelho-texto p-5 text-sia-vermelho-texto">{loadError}</section>;
   if (!capabilities?.consultar_inscricoes || config === null) return null;
 
   const showForm = editing;
   return (
-    <section className="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-5" aria-labelledby="registration-config-title">
+    <section className="mb-6 rounded-xl border border-sia-linha bg-sia-nevoa p-5" aria-labelledby="registration-config-title">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 id="registration-config-title" className="text-xl font-bold text-gray-900">Inscrições</h2>
-          {!config.configurado && <p className="mt-1 font-semibold text-amber-700">Não configuradas</p>}
-          {!config.configurado && <p className="mt-1 text-sm text-amber-800">Inscrições ainda não configuradas.</p>}
+          <h2 id="registration-config-title" className="text-xl font-bold text-sia-tinta">Inscrições</h2>
+          {!config.configurado && <p className="mt-1 font-semibold text-sia-atencao-texto">Não configuradas</p>}
+          {!config.configurado && <p className="mt-1 text-sm text-sia-atencao-texto">Inscrições ainda não configuradas.</p>}
         </div>
         {!showForm && capabilities.configurar_inscricoes && (
-          <button type="button" onClick={() => setEditing(true)} className="rounded-lg border bg-white px-3 py-2 text-sm font-semibold">
+          <button type="button" onClick={() => setEditing(true)} className="min-h-11 rounded-lg border bg-sia-branco px-3 py-2 text-sm font-semibold">
             Editar configuração
           </button>
         )}
       </div>
 
       {config.configurado && !showForm && (
-        <div className="mt-4 space-y-2 text-sm text-gray-700">
+        <div className="mt-4 space-y-2 text-sm text-sia-tinta">
           <p><strong>Capacidade:</strong> {config.capacidade}</p>
           <p><strong>Faixa etária:</strong> {config.idade_minima} a {config.idade_maxima} anos</p>
           <p><strong>Período:</strong> {formatDateTime(config.inscricoes_abrem_em)} — {formatDateTime(config.inscricoes_encerram_em)}</p>
           <p><strong>Status:</strong> {STATUS_LABELS[config.status_janela]}</p>
           <p className="break-all"><strong>Link:</strong> /inscricoes/{config.public_id}</p>
-          <button type="button" onClick={() => void copyLink()} className="rounded-lg border bg-white px-3 py-2 font-semibold">
+          <button type="button" onClick={() => void copyLink()} className="min-h-11 rounded-lg border bg-sia-branco px-3 py-2 font-semibold">
             Copiar link
           </button>
         </div>
       )}
 
       {!config.configurado && !capabilities.configurar_inscricoes && (
-        <p className="mt-3 text-sm text-gray-600">A configuração deve ser realizada por um usuário autorizado.</p>
+        <p className="mt-3 text-sm text-sia-texto-sec">A configuração deve ser realizada por um usuário autorizado.</p>
       )}
       {!config.configurado && capabilities.configurar_inscricoes && !editing && (
-        <button type="button" onClick={() => setEditing(true)} className="mt-4 rounded-lg bg-escalada-azul px-4 py-2 font-semibold text-white">
+        <button type="button" onClick={() => setEditing(true)} className="min-h-11 mt-4 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco">
           Configurar inscrições
         </button>
       )}
 
       {showForm && capabilities.configurar_inscricoes && (
         <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label className="text-sm font-medium">Capacidade<input required min="1" type="number" value={draft.capacidade} onChange={(event) => update("capacidade", event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
+          <label className="min-h-11 text-sm font-medium">Capacidade<input required min="1" type="number" value={draft.capacidade} onChange={(event) => update("capacidade", event.target.value)} className="mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
           <div />
-          <label className="text-sm font-medium">Idade mínima<input required min="0" type="number" value={draft.idade_minima} onChange={(event) => update("idade_minima", event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-          <label className="text-sm font-medium">Idade máxima<input required min="0" type="number" value={draft.idade_maxima} onChange={(event) => update("idade_maxima", event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-          <label className="text-sm font-medium">Abertura das inscrições<input required type="datetime-local" value={draft.inscricoes_abrem_em} onChange={(event) => update("inscricoes_abrem_em", event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-          <label className="text-sm font-medium">Encerramento das inscrições<input required type="datetime-local" value={draft.inscricoes_encerram_em} onChange={(event) => update("inscricoes_encerram_em", event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2" /></label>
-          {saveError && <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-2">{saveError}</p>}
+          <label className="min-h-11 text-sm font-medium">Idade mínima<input required min="0" type="number" value={draft.idade_minima} onChange={(event) => update("idade_minima", event.target.value)} className="mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+          <label className="min-h-11 text-sm font-medium">Idade máxima<input required min="0" type="number" value={draft.idade_maxima} onChange={(event) => update("idade_maxima", event.target.value)} className="mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+          <label className="min-h-11 text-sm font-medium">Abertura das inscrições<input required type="datetime-local" value={draft.inscricoes_abrem_em} onChange={(event) => update("inscricoes_abrem_em", event.target.value)} className="mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+          <label className="min-h-11 text-sm font-medium">Encerramento das inscrições<input required type="datetime-local" value={draft.inscricoes_encerram_em} onChange={(event) => update("inscricoes_encerram_em", event.target.value)} className="mt-1 w-full rounded-lg border bg-sia-branco p-2" /></label>
+          {saveError && <p role="alert" className="text-sm font-medium text-sia-vermelho-texto sm:col-span-2">{saveError}</p>}
           <div className="flex flex-wrap gap-2 sm:col-span-2">
-            <button type="submit" disabled={!dirty || saving} className="rounded-lg bg-escalada-azul px-4 py-2 font-semibold text-white disabled:opacity-50">
+            <button type="submit" disabled={!dirty || saving} className="min-h-11 rounded-lg bg-sia-acao px-4 py-2 font-semibold text-sia-branco disabled:text-sia-desativado">
               {saving ? "Salvando..." : "Salvar alterações"}
             </button>
-            <button type="button" disabled={saving} onClick={cancel} className="rounded-lg border bg-white px-4 py-2 font-semibold disabled:opacity-50">Cancelar</button>
+            <button type="button" disabled={saving} onClick={cancel} className="min-h-11 rounded-lg border bg-sia-branco px-4 py-2 font-semibold disabled:text-sia-desativado">Cancelar</button>
           </div>
         </form>
       )}

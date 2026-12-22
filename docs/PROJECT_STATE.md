@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-22 (identidade visual: lote 2A, L3f)
+
+Lote 1 publicado em `b8cf8a5`; o 2A redesenha as abas do Encontro; 2B e lote 3 não autorizados.
+
 ## Atualização de 2026-12-21 (identidade visual: lote 1, L3d e L3e)
 
 L3c publicado em `fcb0332`; o lote 1 redesenha a lista de Encontros, a Visão geral e o Pré-Encontro; lotes 2 e 3 não autorizados.

@@ -38,17 +38,14 @@ export function AgendaItems({ items, painel = false }: { items: EncounterAgendaI
     </div>
   );
   return (
-    <div
-      className="grid gap-5 sm:gap-6"
-      style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))" }}
-    >
+    <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
       {GROUPS.map((group) => {
         const groupItems = sortAgendaItemsChronologically(
           items.filter((item) => agendaGroup(item.origem) === group),
         );
         return (
-          <section key={group} aria-labelledby={`agenda-${group.replaceAll(" ", "-")}`} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
-            <h3 id={`agenda-${group.replaceAll(" ", "-")}`} className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+          <section key={group} aria-labelledby={`agenda-${group.replaceAll(" ", "-")}`} className="rounded-sia-card border border-sia-linha bg-sia-nevoa p-4 sm:p-5">
+            <h3 id={`agenda-${group.replaceAll(" ", "-")}`} className="text-xs font-bold uppercase tracking-[0.16em] text-sia-texto-sec">
               {group}
             </h3>
             {groupItems.length ? (
@@ -56,19 +53,19 @@ export function AgendaItems({ items, painel = false }: { items: EncounterAgendaI
                 {groupItems.map((item) => {
                   const visibleSubtitle = item.origem === "DIA_ENCONTRO" ? null : item.subtitulo;
                   return (
-                    <li key={item.id} className="grid gap-1 text-sm text-slate-700 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-4">
-                      <time dateTime={item.data} className="shrink-0 font-semibold text-slate-900">
+                    <li key={item.id} className="grid gap-1 text-sm text-sia-tinta sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-4">
+                      <time dateTime={item.data} className="shrink-0 font-semibold text-sia-tinta">
                         {formatDateOnly(item.data, { day: "2-digit", month: "2-digit" })}
                       </time>
                       <span className="min-w-0">
                         <span className="block font-medium hyphens-none">{agendaItemDisplayTitle(item)}</span>
-                        {visibleSubtitle ? <span className="mt-0.5 block text-xs text-slate-500">{visibleSubtitle}</span> : null}
+                        {visibleSubtitle ? <span className="mt-0.5 block text-xs text-sia-texto-sec">{visibleSubtitle}</span> : null}
                       </span>
                     </li>
                   );
                 })}
               </ul>
-            ) : <p className="mt-3 text-sm text-slate-400">Nenhum item.</p>}
+            ) : <p className="mt-3 text-sm text-sia-texto-sec">Nenhum item.</p>}
           </section>
         );
       })}
@@ -107,22 +104,22 @@ export function EncounterAgendaSection({ encontroId }: { encontroId: number | st
   }, [load]);
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="encontro-agenda-title">
+    <section className="rounded-sia-card border border-sia-linha bg-sia-branco p-5" aria-labelledby="encontro-agenda-title">
       <div className="mb-4 flex items-center gap-3">
-        <span className="rounded-lg bg-blue-50 p-2 text-blue-700"><EncounterCategoryIcon /></span>
+        <span className="rounded-lg bg-sia-suave p-2 text-sia-acao"><EncounterCategoryIcon /></span>
         <div>
-          <h2 id="encontro-agenda-title" className="text-xl font-bold text-slate-900">Agenda</h2>
-          <p className="text-sm text-slate-500">Dias, preparação e pós-Encontro na fonte canônica.</p>
+          <h2 id="encontro-agenda-title" className="text-xl font-bold text-sia-tinta">Agenda</h2>
+          <p className="text-sm text-sia-texto-sec">Dias, preparação e pós-Encontro na fonte canônica.</p>
         </div>
       </div>
-      {loading ? <p className="text-sm text-slate-500" role="status">Carregando Agenda...</p> : null}
+      {loading ? <p className="text-sm text-sia-texto-sec" role="status">Carregando Agenda...</p> : null}
       {loadError ? (
-        <div className="flex flex-wrap items-center gap-3 text-sm text-red-700" role="alert">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-sia-vermelho-texto" role="alert">
           <span>{loadError}</span>
-          <button type="button" onClick={() => void load()} className="font-semibold underline">Tentar novamente</button>
+          <button type="button" onClick={() => void load()} className="min-h-11 font-semibold underline">Tentar novamente</button>
         </div>
       ) : null}
-      {!loading && !loadError && agenda.length === 0 ? <p className="text-sm text-slate-500">Nenhum item de Agenda cadastrado.</p> : null}
+      {!loading && !loadError && agenda.length === 0 ? <p className="text-sm text-sia-texto-sec">Nenhum item de Agenda cadastrado.</p> : null}
       {!loading && !loadError && agenda.length > 0 ? <AgendaItems items={agenda} /> : null}
     </section>
   );

@@ -62,7 +62,7 @@ it("confirma duplicidade na lista e impede POSTs simultâneos", async () => {
   expect(vi.mocked(siaFetch).mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
   resolvePost(Response.json({ non_field_errors: ["Os campos pessoa_id, encontro_id, finalidade devem criar um set único."] }, { status: 400 }));
   expect(await screen.findByText("Já existe um convite de trabalho para esta pessoa neste Encontro.")).toBeTruthy();
-  expect(screen.getByRole("alert").className).toContain("bg-red-50");
+  expect(screen.getByRole("alert").className).toContain("bg-sia-recusado-fundo");
   await waitFor(() => expect(vi.mocked(siaFetch).mock.calls.filter(([path]) => String(path).startsWith("/convites-encontros/?")).length).toBeGreaterThanOrEqual(3));
   expect(screen.queryByText(/Convite registrado no SIA/)).toBeNull();
 });
