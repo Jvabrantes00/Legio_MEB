@@ -128,18 +128,20 @@ describe("integração de Encontristas no Workspace", () => {
 
   afterEach(() => cleanup());
 
-  it.each([["Comunicação"], ["Fichas"]])("exibe grupos somente com capability na variante %s", async (role) => {
+  it.each([["Comunicação"], ["Fichas"]])("não mostra grupos em Equipe e Formação na variante %s", async (role) => {
     state.session = { id: 3, username: "teste", roles: [role], superuser: false };
     state.capabilities.acessar_equipes = true;
-    const view = render(<DetalhesEncontro />);
-    expect(screen.queryByTestId("color-groups-section")).toBeNull();
+    state.capabilities.acessar_formacao = true;
     state.capabilities.acessar_grupos_cores = true;
     state.capabilities.gerenciar_grupos_cores = true;
-    view.rerender(<DetalhesEncontro />);
-    expect((await screen.findByTestId("color-groups-section")).textContent).toBe("37:true");
-    state.capabilities.acessar_grupos_cores = false;
-    view.rerender(<DetalhesEncontro />);
-    expect(screen.queryByTestId("color-groups-section")).toBeNull();
+    render(<DetalhesEncontro />);
+    await screen.findByTestId("workspace");
+    const user = userEvent.setup();
+    for (const secao of ["Equipes", "Formação"]) {
+      await user.click(screen.getByRole("button", { name: secao }));
+      expect(screen.queryByTestId("color-groups-section")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Grupos por cor" })).toBeNull();
+    }
   });
 
   it.each([["resumida", "Comunicação"], ["gerenciada", "Fichas"]])("monta formação sem equipes na variante %s e repassa contexto e permissão", async (_variant, role) => {

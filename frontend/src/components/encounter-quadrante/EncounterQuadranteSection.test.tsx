@@ -17,7 +17,8 @@ it.each(["Escape", "Cancelar"])("fecha o diálogo de saúde por %s, limpa motivo
   const button = await screen.findByRole("button", { name: "PDF detalhado com saúde" });
   fireEvent.click(button);
   const dialog = screen.getByRole("dialog", { name: "PDF detalhado com saúde" });
-  expect(document.activeElement).toBe(dialog);
+  expect(document.activeElement).toBe(screen.getByLabelText("Motivo"));
+  expect(dialog.getAttribute("aria-modal")).toBe("true");
   expect(screen.getByText("Este PDF contém dados de saúde. O acesso é registrado com o motivo e o seu usuário. Use só para o fim informado e não compartilhe.")).toBeTruthy();
   const select = screen.getByLabelText("Motivo") as HTMLSelectElement;
   expect(select.value).toBe("");
@@ -282,8 +283,8 @@ it.each(["Cancelar", "Escape"])("%s fecha a confirmação e devolve foco", async
   render(<EncounterQuadranteSection encontroId={action === "Cancelar" ? 26 : 27} gerar exigirJustificativa={false} context={context} />);
   await screen.findByText(/Versão 2/); fireEvent.click(screen.getByRole("button", { name: "Gerar Quadrante" }));
   const dialog = await screen.findByRole("dialog");
-  await waitFor(() => expect(document.activeElement).toBe(dialog));
-  expect(dialog.hasAttribute("aria-modal")).toBe(false);
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancelar" })));
+  expect(dialog.getAttribute("aria-modal")).toBe("true");
   if (action === "Cancelar") fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
   else fireEvent.keyDown(dialog, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();

@@ -1,5 +1,9 @@
 # SIA/MEB — Estado do Projeto
 
+## Atualização de 2026-12-23 (aba Quadrante)
+
+Quadrante no layout do desenho; grupos por cor movidos de Equipe e Formação para a aba Quadrante. Sem mudança de backend ou de PDFs.
+
 ## Atualização de 2026-12-23 (inscrição pública e convite, L3h)
 
 Inscrição pública em cinco etapas e identidade nova; convite na identidade nova. Texto de consentimento pendente. Sem mudança de backend.

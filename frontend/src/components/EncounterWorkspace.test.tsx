@@ -156,6 +156,28 @@ describe("Workspace canônico do Encontro", () => {
     expect(await screen.findByRole("tab", { name: "Quadrante" })).toBeTruthy();
   });
 
+  it.each([true, false])("mostra grupos no Quadrante conforme a permissão: %s", async (acessarGrupos) => {
+    mockedFetch.mockImplementation((path) => {
+      if (path === "/encontros/37/workspace/capabilities/") return Promise.resolve(json({ ...capabilities, acessar_quadrante: true, acessar_grupos_cores: acessarGrupos }));
+      if (path === "/encontros/37/workspace/") return Promise.resolve(json({ ...summary, encontro: { ...summary.encontro, tipo: "Escalada" }, lifecycle: "em_preparacao" }));
+      if (path === "/quadrante-versoes/?encontro=37") return Promise.resolve(json([]));
+      if (path === "/grupos-cores/?encontro=37") return Promise.resolve(json([{ id: 1, encontro_id: 37, nome: "Azul", cor: "#123456", total: 1 }]));
+      if (path === "/grupos-cores/encontristas/?encontro=37") return Promise.resolve(json([{ pessoa_id: 1, nome: "Ana", grupo_id: 1 }, { pessoa_id: 2, nome: "Bia", grupo_id: null }]));
+      return Promise.reject(new Error(`Path inesperado: ${String(path)}`));
+    });
+    render(<WorkspaceHarness />);
+    await userEvent.setup().click(await screen.findByRole("tab", { name: "Quadrante" }));
+    expect(screen.getByRole("heading", { name: "O que entra no Quadrante" })).toBeTruthy();
+    if (acessarGrupos) {
+      expect(await screen.findByRole("heading", { name: "Grupos por cores" })).toBeTruthy();
+      expect(await screen.findByText("1 em grupos · 1 sem grupo")).toBeTruthy();
+    } else {
+      expect(screen.queryByRole("heading", { name: "Grupos por cores" })).toBeNull();
+      expect(screen.queryByRole("heading", { name: "Grupos por cor" })).toBeNull();
+      expect(mockedFetch.mock.calls.some(([path]) => String(path).startsWith("/grupos-cores/"))).toBe(false);
+    }
+  });
+
   it.each([true, false])("repassa capability de saúde à aba: %s", async (saude) => {
     mockedFetch.mockImplementation((path) => {
       if (path === "/encontros/37/workspace/capabilities/") return Promise.resolve(json({ ...capabilities, acessar_quadrante: true, acessar_saude_quadrante: saude }));

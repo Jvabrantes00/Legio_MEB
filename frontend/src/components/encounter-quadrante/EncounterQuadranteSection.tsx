@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siaFetch } from "../../lib/sia-api";
 import { readApiError } from "../../lib/form-api-error";
+import { Button } from "../ui/Button";
+import { Card } from "../ui/Card";
+import { Dialog } from "../ui/Dialog";
+import { StatusChip } from "../ui/StatusChip";
+import { SiaIcon } from "../icons/SiaIcon";
 import { parseQuadranteVersion, parseQuadranteVersions, type QuadranteVersion } from "../../lib/encounter-quadrante/encounter-quadrante-contract";
 
 type Pending = { status: "gerando" | "desconhecido" | "resolvido" | "falha"; started: number; previous: number[]; notice?: string };
@@ -39,9 +44,7 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
   const [healthError, setHealthError] = useState("");
   const [, refresh] = useState(0);
   const lock = useRef(false);
-  const dialog = useRef<HTMLDivElement>(null);
   const generateButton = useRef<HTMLButtonElement>(null);
-  const healthDialog = useRef<HTMLDivElement>(null);
   const healthButton = useRef<HTMLButtonElement | null>(null);
   const downloadLock = useRef(false);
   const mounted = useRef(false);
@@ -72,8 +75,6 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
   useEffect(() => { const update = () => refresh((n) => n + 1); listeners.add(update); return () => { listeners.delete(update); }; }, []);
   useEffect(() => { const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [load]);
   useEffect(() => { if (operation?.status !== "resolvido") return; const timer = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(timer); }, [operation?.status, load]);
-  useEffect(() => { if (confirmation) dialog.current?.focus(); }, [confirmation]);
-  useEffect(() => { if (healthVersion) healthDialog.current?.focus(); }, [healthVersion]);
   async function prepare() {
     if (lock.current || (pending.has(encontroId) && !["resolvido", "falha"].includes(pending.get(encontroId)!.status))) return;
     lock.current = true;
@@ -148,20 +149,29 @@ export function EncounterQuadranteSection({ encontroId, gerar, exigirJustificati
   const supported = context && ["Escalada", "Esppa"].includes(context.tipo) && ["agendado", "em_preparacao", "em_andamento", "finalizado"].includes(context.lifecycle);
   const canGenerate = gerar && !!supported && loaded && !loading && !legacy && !denied && (!operation || operation.status === "resolvido" || operation.status === "falha") && (!exigirJustificativa || !!justification.trim());
   function closeConfirmation() { setConfirmation(null); generateButton.current?.focus(); }
-  return <section className="space-y-4 rounded-2xl border border-sia-linha bg-sia-branco p-5" aria-labelledby="quadrante-title">
-    <h2 id="quadrante-title" className="text-xl font-bold">Quadrante</h2>
+  return <section className="min-w-0 space-y-4" aria-labelledby="quadrante-title">
+    <div className="flex items-center gap-2"><SiaIcon name="quadrante" className="h-5 w-5 text-sia-acao" /><h2 id="quadrante-title" className="text-xl font-bold text-sia-tinta">Quadrante</h2></div>
     {loading && <p role="status">Carregando histórico...</p>}
     {error && <p role="alert" className="text-sia-vermelho-texto">{error}</p>}{!denied && notice && <p role="status">{notice}</p>}{!denied && operation?.status === "resolvido" && <p role="status">{operation.notice}</p>}{!denied && operation?.status === "falha" && <p role="alert" className="text-sia-vermelho-texto">{operation.notice}</p>}
-    {!loaded && !loading && !legacy && !denied && <button className={button} onClick={() => void load()}>Tentar novamente</button>}
-    {loaded && (versions.length === 0 ? <p role="status">Nenhuma versão gerada.</p> : <ul className="space-y-4">{versions.map((version) => <li key={version.id} className="space-y-2"><p><strong>Versão {version.numero}</strong> — {date(version.gerado_em)} — {version.gerado_por.nome} — <span className="rounded-full bg-sia-suave px-2 py-1 text-xs font-semibold">{version.atual ? "Versão atual" : "Versão anterior"}</span></p><button className={button} disabled={!!downloading} onClick={() => void download(version, "resumido")}>{downloading === `${version.id}-resumido` ? "Preparando PDF..." : "PDF resumido"}</button>{" "}<button className={button} disabled={!!downloading} onClick={() => void download(version, "detalhado")}>{downloading === `${version.id}-detalhado` ? "Preparando PDF..." : "PDF detalhado"}</button>{saude && <> {<button className={button} disabled={!!downloading} onClick={(event) => { healthButton.current = event.currentTarget; setHealthVersion(version); }}>PDF detalhado com saúde</button>}</>}<p>Confidencial: contém contatos pessoais</p></li>)}</ul>)}
+    {!loaded && !loading && !legacy && !denied && <Button variante="secundario" onClick={() => void load()}>Tentar novamente</Button>}
+    {loaded && (versions.length === 0 ? <p role="status">Nenhuma versão gerada.</p> : <ul className="grid min-w-0 gap-4 lg:grid-cols-2">{versions.map((version) => <li key={version.id} className="min-w-0"><Card className="h-full min-w-0 space-y-4 p-4">
+      <div className="flex flex-wrap items-center gap-2"><StatusChip status={version.atual ? "confirmado" : "neutro"}>{version.atual ? "Versão atual" : "Versão anterior"}</StatusChip><strong>Versão {version.numero}</strong></div>
+      <p className="break-words text-sm text-sia-texto-sec">{date(version.gerado_em)} — {version.gerado_por.nome}</p>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="min-w-0 text-sm text-sia-texto-sec">nomes, idades, grupos, equipes e palestras</p><Button variante="secundario" disabled={!!downloading} onClick={() => void download(version, "resumido")}>{downloading === `${version.id}-resumido` ? "Preparando PDF..." : "PDF resumido"}</Button></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="min-w-0 text-sm text-sia-texto-sec">com contatos e endereço · gerado na hora</p><Button variante="secundario" disabled={!!downloading} onClick={() => void download(version, "detalhado")}>{downloading === `${version.id}-detalhado` ? "Preparando PDF..." : "PDF detalhado"}</Button></div>
+        {saude && <div className="flex flex-wrap items-center justify-between gap-2"><p className="min-w-0 text-sm text-sia-texto-sec">só para quem tem autorização · pede o motivo</p><Button variante="secundario" disabled={!!downloading} onClick={(event) => { event.currentTarget.focus(); healthButton.current = event.currentTarget; setHealthVersion(version); }}>PDF detalhado com saúde</Button></div>}
+      </div>
+      <p className="text-sm text-sia-texto-sec">Confidencial: contém contatos pessoais</p>
+    </Card></li>)}</ul>)}
     {!denied && downloading && <p role="status">Preparando PDF... o detalhado pode levar cerca de 2 minutos.</p>}
-    {!legacy && !denied && <>{!gerar ? <p>Você não tem permissão para gerar o Quadrante.</p> : !context ? <p>Contexto do Encontro indisponível.</p> : !supported ? <p>Geração indisponível para o tipo ou status deste Encontro.</p> : !loaded ? <p>Carregue o histórico para gerar.</p> : null}
-      {gerar && exigirJustificativa && <label className="block">Justificativa <textarea className="min-h-11 block rounded-lg border border-sia-linha" required maxLength={500} value={justification} onChange={(event) => setJustification(event.target.value)} /><span>Não escreva dados pessoais ou de saúde</span></label>}
-      {gerar && <button ref={generateButton} className={`${button} bg-sia-acao text-sia-branco`} disabled={!canGenerate} onClick={() => void prepare()}>Gerar Quadrante</button>}
-    </>}
+    {!legacy && !denied && <Card className="min-w-0 space-y-3 p-4">{!gerar ? <p>Você não tem permissão para gerar o Quadrante.</p> : !context ? <p>Contexto do Encontro indisponível.</p> : !supported ? <p>Geração indisponível para o tipo ou status deste Encontro.</p> : !loaded ? <p>Carregue o histórico para gerar.</p> : null}
+      {gerar && exigirJustificativa && <label className="block">Justificativa <textarea className="block min-h-11 w-full max-w-full rounded-lg border border-sia-linha" required maxLength={500} value={justification} onChange={(event) => setJustification(event.target.value)} /><span>Não escreva dados pessoais ou de saúde</span></label>}
+      {gerar && <button ref={generateButton} className={`${button} bg-sia-acao text-sia-branco`} disabled={!canGenerate} onClick={(event) => { event.currentTarget.focus(); void prepare(); }}>Gerar Quadrante</button>}
+    </Card>}
     {!denied && operation?.status === "gerando" && <p role="status">Gerando... pode levar alguns minutos; não feche a página</p>}
-    {!denied && operation?.status === "desconhecido" && <><p role="alert" className="text-sia-vermelho-texto">Resultado desconhecido. Consulte o histórico antes de gerar novamente.</p><button className={button} disabled={loading} onClick={() => void load()}>Consultar histórico</button></>}
-    {!denied && confirmation && <div role="dialog" aria-label="Confirmar remoção de versão" tabIndex={-1} ref={dialog} onKeyDown={(event) => { if (event.key === "Escape") closeConfirmation(); }} className="rounded-lg border border-sia-linha p-4"><p>A versão {confirmation.numero}, gerada em {date(confirmation.gerado_em)} por {confirmation.gerado_por.nome}, será removida. A remoção não pode ser desfeita.</p><button className={button} disabled={!canGenerate} onClick={confirm}>Gerar e remover a versão {confirmation.numero}</button><button className={button} onClick={closeConfirmation}>Cancelar</button></div>}
-    {healthVersion && <div role="dialog" aria-label="PDF detalhado com saúde" tabIndex={-1} ref={healthDialog} onKeyDown={(event) => { if (event.key === "Escape") closeHealth(); }} className="rounded-lg border border-sia-linha p-4"><p>Este PDF contém dados de saúde. O acesso é registrado com o motivo e o seu usuário. Use só para o fim informado e não compartilhe.</p><label>Motivo <select className="min-h-11 rounded-lg border border-sia-linha bg-sia-branco px-3" required value={motivo} onChange={(event) => setMotivo(event.target.value)}><option value="">Selecione o motivo</option><option value="cuidado_encontro">Cuidado durante o Encontro</option><option value="preparacao_encontro">Preparação do Encontro</option><option value="emergencia">Emergência</option><option value="suporte_tecnico">Suporte técnico</option></select></label>{healthError && <p role="alert" className="text-sia-vermelho-texto">{healthError}</p>}<button className={button} disabled={!motivo || !!downloading} onClick={() => void download(healthVersion, "detalhado-saude")}>{downloading ? "Preparando PDF..." : "Baixar"}</button><button className={button} onClick={closeHealth}>Cancelar</button></div>}
+    {!denied && operation?.status === "desconhecido" && <><p role="alert" className="text-sia-vermelho-texto">Resultado desconhecido. Consulte o histórico antes de gerar novamente.</p><Button variante="secundario" disabled={loading} onClick={() => void load()}>Consultar histórico</Button></>}
+    {!denied && confirmation && <Dialog aberto titulo="Confirmar remoção de versão" aoFechar={closeConfirmation}><div className="space-y-4"><p>A versão {confirmation.numero}, gerada em {date(confirmation.gerado_em)} por {confirmation.gerado_por.nome}, será removida. A remoção não pode ser desfeita.</p><div className="flex flex-wrap gap-2"><Button disabled={!canGenerate} onClick={confirm}>Gerar e remover a versão {confirmation.numero}</Button><Button variante="secundario" data-foco-inicial onClick={closeConfirmation}>Cancelar</Button></div></div></Dialog>}
+    {healthVersion && <Dialog aberto titulo="PDF detalhado com saúde" aoFechar={closeHealth}><div className="space-y-4"><p>Este PDF contém dados de saúde. O acesso é registrado com o motivo e o seu usuário. Use só para o fim informado e não compartilhe.</p><label className="block">Motivo <select data-foco-inicial className="block min-h-11 w-full max-w-full rounded-lg border border-sia-linha bg-sia-branco px-3" required value={motivo} onChange={(event) => setMotivo(event.target.value)}><option value="">Selecione o motivo</option><option value="cuidado_encontro">Cuidado durante o Encontro</option><option value="preparacao_encontro">Preparação do Encontro</option><option value="emergencia">Emergência</option><option value="suporte_tecnico">Suporte técnico</option></select></label>{healthError && <p role="alert" className="text-sia-vermelho-texto">{healthError}</p>}<div className="flex flex-wrap gap-2"><Button disabled={!motivo || !!downloading} onClick={() => void download(healthVersion, "detalhado-saude")}>{downloading ? "Preparando PDF..." : "Baixar"}</Button><Button variante="secundario" onClick={closeHealth}>Cancelar</Button></div></div></Dialog>}
   </section>;
 }

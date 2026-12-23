@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { AlertTriangle } from "lucide-react";
 import { SiaIcon } from "./icons/SiaIcon";
 import type { SiaIconName } from "./icons/sia-icon-paths";
 import { Card } from "./ui/Card";
@@ -20,7 +19,7 @@ import {
 import { errorMessage, readApiError } from "../lib/form-api-error";
 import { siaFetch } from "../lib/sia-api";
 import { EncounterAgendaSection } from "./EncounterAgendaSection";
-import { EncounterQuadranteSection } from "./encounter-quadrante/EncounterQuadranteSection";
+import { QuadranteTab } from "./encounter-quadrante/QuadranteTab";
 
 export type EncounterWorkspaceTab =
   | "visao-geral"
@@ -81,7 +80,7 @@ export function EncounterWorkspaceOverview({
           <h2 id="workspace-alerts-title" className="sr-only">Alertas do Encontro</h2>
           {summary.alertas.map((alert) => (
             <div key={alert.codigo} role="alert" className="flex gap-3 rounded-xl border border-sia-atencao-texto bg-sia-atencao-fundo px-4 py-3 text-sm text-sia-atencao-texto">
-              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0"><path d="M12 3 2 21h20L12 3zM12 9v4m0 4h.01" /></svg>
               <span>{alert.mensagem}</span>
             </div>
           ))}
@@ -318,7 +317,7 @@ export function EncounterWorkspace({
         ) : null : activeTab === "encontristas" ? renderEncontristas?.(capabilities, summary)
           : activeTab === "pre-encontro" ? renderPreEncounter?.()
             : activeTab === "equipe" && (capabilities.acessar_equipes || capabilities.acessar_formacao) ? renderTeam?.(capabilities, summary?.equipes ?? null, summaryError, summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null)
-              : activeTab === "quadrante" && capabilities.acessar_quadrante ? <EncounterQuadranteSection encontroId={Number(encontroId)} saude={capabilities.acessar_saude_quadrante} gerar={capabilities.gerar_quadrante} exigirJustificativa={capabilities.exigir_justificativa_quadrante} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />
+              : activeTab === "quadrante" && capabilities.acessar_quadrante ? <QuadranteTab key={encontroId} encontroId={Number(encontroId)} summary={summary} capabilities={capabilities} context={summary ?? context ? { tipo: (summary ?? context)!.encontro.tipo, lifecycle: (summary ?? context)!.lifecycle } : null} />
                 : null}
       </main>
     </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Users } from "lucide-react";
+import { SiaIcon } from "../../../../components/icons/SiaIcon";
 import { useParams } from "next/navigation";
 import { siaFetch } from "../../../../lib/sia-api";
 import { useSiaSession } from "../../../../components/SiaSessionProvider";
@@ -12,7 +12,6 @@ import { EncounterTeamPanel } from "../../../../components/encounter-team/Encoun
 import { EncounterTeamShortcuts } from "../../../../components/encounter-team/EncounterTeamShortcuts";
 import { EncounterTeamSetup } from "../../../../components/encounter-team/EncounterTeamSetup";
 import { EncounterFormationSection } from "../../../../components/encounter-formation/EncounterFormationSection";
-import { EncounterColorGroupsSection } from "../../../../components/encounter-color-groups/EncounterColorGroupsSection";
 import { PreEncounterCheckin } from "../../../../components/PreEncounterCheckin";
 import { EncounterRegistrationConfigCard } from "../../../../components/EncounterRegistrationConfigCard";
 import {
@@ -100,10 +99,9 @@ function EncounterSummaryDetails({ preCapabilities, preCapabilitiesError, onRelo
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
             renderTeam={(capabilities, equipes, resumoErro, context) => (
-                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : []), ...(capabilities.acessar_grupos_cores ? [{ id: "grupos" as const, rotulo: "Grupos por cor" }] : [])]}>{(ativa) => <>
+                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : [])]}>{(ativa) => <>
                     {capabilities.acessar_equipes && <div hidden={ativa !== "equipes" && ativa !== "convites"}><EncounterTeamPanel key={encontroId} encontroId={Number(encontroId)} capabilities={capabilities} equipes={equipes} resumoErro={resumoErro} secao={ativa === "convites" ? "convites" : "equipes"} /></div>}
                     {capabilities.acessar_formacao && <div hidden={ativa !== "formacao"}><EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} /></div>}
-                    {capabilities.acessar_grupos_cores && <div hidden={ativa !== "grupos"}><EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} /></div>}
                 </>}</EncounterTeamShortcuts>
             )}
         />
@@ -403,7 +401,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                 <PreEncounterCheckin encontroId={encontroId} initialCapabilities={preCapabilities} capabilitiesError={preCapabilitiesError} onReloadCapabilities={onReloadPreCapabilities} />
             )}
             renderTeam={(capabilities, equipes, resumoErro, context) => { const visaoEfetiva = visaoEquipe?.encontroId === encontroId ? visaoEquipe.visao : equipes?.modelo_equipes === "CANONICO" ? "canonica" : "legada"; return (
-                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) && visaoEfetiva === "canonica" ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : []), ...(capabilities.acessar_grupos_cores ? [{ id: "grupos" as const, rotulo: "Grupos por cor" }] : [])]}>{(ativa) => <>
+                <EncounterTeamShortcuts secoes={[...(capabilities.acessar_equipes ? [{ id: "equipes" as const, rotulo: "Equipes" }] : []), ...(capabilities.acessar_equipes && equipes?.modelo_equipes === "CANONICO" && canManageEncontros(session) && visaoEfetiva === "canonica" ? [{ id: "convites" as const, rotulo: "Convites de trabalho" }] : []), ...(capabilities.acessar_formacao ? [{ id: "formacao" as const, rotulo: "Formação" }] : [])]}>{(ativa) => <>
                     {capabilities.acessar_equipes && <>
                     <div hidden={ativa !== "equipes"}><div role="group" aria-label="Visão de equipes" className="flex flex-wrap gap-2 mb-4">
                         <button type="button" aria-pressed={visaoEfetiva === "legada"} onClick={() => setVisaoEquipe({ encontroId, visao: "legada" })} className={`min-h-11 px-4 py-2 rounded-lg font-bold transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sia-acao focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sia-acao ${visaoEfetiva === "legada" ? "bg-sia-tinta text-sia-branco" : "bg-sia-suave text-sia-texto-sec hover:bg-sia-linha"}`}>Matriz legada</button>
@@ -581,7 +579,6 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                     </div>
                     </>}
                     {capabilities.acessar_formacao && <div hidden={ativa !== "formacao"}><EncounterFormationSection key={`formacao-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_formacao} context={context} /></div>}
-                    {capabilities.acessar_grupos_cores && <div hidden={ativa !== "grupos"}><EncounterColorGroupsSection key={`grupos-cores-${encontroId}`} encontroId={Number(encontroId)} gerenciar={capabilities.gerenciar_grupos_cores} context={context} /></div>}
                 </>}</EncounterTeamShortcuts>
             ); }}
             renderEncontristas={(workspaceCapabilities, resumo) => (
@@ -644,7 +641,7 @@ function ManagedEncounterDetails({ preCapabilities, preCapabilitiesError, onRelo
                                         <table className="block w-full text-left sm:table">
                                             <thead className="sr-only bg-sia-nevoa border-b border-sia-linha text-sm text-sia-texto-sec uppercase sm:not-sr-only sm:table-header-group">
                                                 <tr>
-                                                    <th className="px-4 py-3 w-10 text-center"> <Users size={16} className="mx-auto" /> </th>
+                                                    <th className="px-4 py-3 w-10 text-center"> <SiaIcon name="equipes" className="mx-auto h-4 w-4" /> </th>
                                                     <th className="px-4 py-3 font-semibold">Nome</th>
                                                     <th className="px-4 py-3 font-semibold">Contato</th>
                                                     <th className="px-6 py-3 font-semibold">Idade / Nasc</th>
