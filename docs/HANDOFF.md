@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-23 (inscrição pública e convite, L3h)
+
+Inscrição pública em cinco etapas e identidade nova; convite na identidade nova. Texto de consentimento pendente. Sem mudança de backend.
+
 ## Atualização de 2026-12-22 (Alpinistas, L3g)
 
 A área de Alpinistas está na identidade nova e dividida em componentes. Foram corrigidos a ordem Z-A, o estado vazio da busca e o recarregamento após salvar. Foto, música, inativar, motivo de exclusão, CPF e saúde protegidos, duplicidade e filtros por música/formação dependem de backend e não estão autorizados.

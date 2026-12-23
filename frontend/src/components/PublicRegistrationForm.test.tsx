@@ -32,12 +32,14 @@ async function fillValidForm() {
   await user.type(screen.getByLabelText(/^Nome completo/), "Pessoa Teste");
   await user.type(screen.getByLabelText(/^Data de nascimento/), "2000-01-01");
   await user.type(screen.getByLabelText(/^E-mail$/), "pessoa@example.test");
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
   await user.type(screen.getByLabelText(/^CEP/), "70000-000");
   await user.type(screen.getByLabelText(/^Logradouro/), "Rua Um");
   await user.type(screen.getByLabelText(/^Número/), "1");
   await user.type(screen.getByLabelText(/^Bairro/), "Centro");
   await user.type(screen.getByLabelText(/^Cidade/), "Brasília");
   await user.type(screen.getByLabelText(/^UF/), "DF");
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
   const originSelect = screen.getByLabelText(/^Como conheceu o Movimento Escalada\?/);
   await user.selectOptions(originSelect, "outro");
   await user.type(screen.getByLabelText(/^Conte como conheceu/), "Informação temporária");
@@ -46,6 +48,7 @@ async function fillValidForm() {
   await user.selectOptions(screen.getByLabelText(/^Batismo/), "sim");
   await user.selectOptions(screen.getByLabelText(/^Primeira Comunhão/), "nao");
   await user.selectOptions(screen.getByLabelText(/^Crisma/), "nao_informado");
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
   await user.click(within(screen.getByRole("group", { name: /^Possui alergias\?/ })).getByRole("radio", { name: "Não" }));
   await user.click(within(screen.getByRole("group", { name: /^Possui intolerância ou restrição alimentar\?/ })).getByRole("radio", { name: "Não" }));
   await user.click(within(screen.getByRole("group", { name: /^Usa medicamentos\?/ })).getByRole("radio", { name: "Não" }));
@@ -194,11 +197,35 @@ describe("ficha pública", () => {
     expect(payload.dados_declarados.como_conheceu_outro).toBe("");
   });
 
+  it("valida a etapa atual e permite editar dados pela revisão", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json(encounter));
+    render(<PublicRegistrationForm publicId="123e4567-e89b-42d3-a456-426614174000" />);
+    await screen.findByRole("heading", { name: "Escalada 2030" });
+    const user = userEvent.setup();
+    expect(screen.getByText("Etapa 1 de 5")).toBeTruthy();
+    expect(screen.queryByLabelText(/^CEP/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Continuar" }));
+    expect(screen.getByRole("alert").textContent).toContain("Revise os campos destacados.");
+    expect(screen.getByText("Etapa 1 de 5")).toBeTruthy();
+    await fillValidForm();
+    await user.click(screen.getByRole("button", { name: "Revisar inscrição" }));
+    expect(screen.getByText("Etapa 5 de 5")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Editar Endereço" }));
+    expect(screen.getByText("Etapa 2 de 5")).toBeTruthy();
+    expect((screen.getByLabelText(/^CEP/) as HTMLInputElement).value).toBe("70000-000");
+    expect(screen.queryByLabelText(/^Data de nascimento/)).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("mascara CEP sem hífen durante a digitação", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json(encounter));
     render(<PublicRegistrationForm publicId="123e4567-e89b-42d3-a456-426614174000" />);
     await screen.findByRole("heading", { name: "Escalada 2030" });
     const user = userEvent.setup();
+    await user.type(screen.getByLabelText(/^Nome completo/), "Pessoa Teste");
+    await user.type(screen.getByLabelText(/^Data de nascimento/), "2000-01-01");
+    await user.type(screen.getByLabelText(/^E-mail$/), "pessoa@example.test");
+    await user.click(screen.getByRole("button", { name: "Continuar" }));
     const cep = screen.getByLabelText(/^CEP/) as HTMLInputElement;
     await user.type(cep, "71900000");
     expect(cep.value).toBe("71900-000");
@@ -209,10 +236,12 @@ describe("ficha pública", () => {
     render(<PublicRegistrationForm publicId="123e4567-e89b-42d3-a456-426614174000" />);
     await screen.findByRole("heading", { name: "Escalada 2030" });
     const user = await fillValidForm();
+    await user.click(screen.getByRole("button", { name: "Voltar" }));
+    await user.click(screen.getByRole("button", { name: "Voltar" }));
     const cep = screen.getByLabelText(/^CEP/);
     await user.clear(cep);
     await user.type(cep, "7190000");
-    await user.click(screen.getByRole("button", { name: "Revisar inscrição" }));
+    await user.click(screen.getByRole("button", { name: "Continuar" }));
 
     expect(await screen.findByText("Informe um CEP com 8 dígitos.")).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Revise antes de enviar" })).toBeNull();

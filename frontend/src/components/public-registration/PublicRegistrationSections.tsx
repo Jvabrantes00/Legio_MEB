@@ -24,10 +24,15 @@ export function IdentificationSection(props: Props) {
   </Section>;
 }
 
-export function ContactAddressSection(props: Props) {
-  return <Section title="Contato e endereço" description="Informe pelo menos e-mail ou telefone/WhatsApp.">
+export function ContactSection(props: Props) {
+  return <Section title="Contato" description="Informe pelo menos e-mail ou telefone/WhatsApp.">
     <Field id="email" label="E-mail" type="email" autoComplete="email" {...input(props, "email")} />
     <Field id="telefone_whatsapp" label="Telefone/WhatsApp" type="tel" autoComplete="tel" {...input(props, "telefone_whatsapp")} />
+  </Section>;
+}
+
+export function AddressSection(props: Props) {
+  return <Section title="Endereço">
     <Field id="cep" label="CEP" required inputMode="numeric" placeholder="00000-000" autoComplete="postal-code" {...input(props, "cep")} />
     <Field id="logradouro" label="Logradouro" required autoComplete="address-line1" {...input(props, "logradouro")} />
     <Field id="numero" label="Número" required {...input(props, "numero")} />
