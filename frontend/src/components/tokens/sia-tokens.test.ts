@@ -42,10 +42,7 @@ describe("tokens SIA", () => {
     }
   });
 
-  it("preserva o tema escalada", () => {
-    const escalada = tailwind.match(/escalada:\s*\{([^}]+)\}/)?.[1] ?? "";
-    for (const [nome, valor] of Object.entries({
-      azul: "#0071BC", vermelho: "#ED1C24", fundo: "#F8FAFC", texto: "#1E293B",
-    })) expect(escalada).toContain(`${nome}: "${valor}"`);
+  it("nao define o tema antigo", () => {
+    expect(tailwind).not.toContain("escalada:");
   });
 });

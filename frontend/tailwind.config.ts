@@ -7,12 +7,6 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        escalada: {
-          azul: "#0071BC",
-          vermelho: "#ED1C24",
-          fundo: "#F8FAFC",
-          texto: "#1E293B",
-        },
         sia: {
           tinta: "var(--sia-tinta)",
           acao: { DEFAULT: "var(--sia-acao)", forte: "var(--sia-acao-forte)", noturno: "var(--sia-acao-noturno)" },

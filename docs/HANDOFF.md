@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-23 (limpeza do layout, L3i)
+
+O tema antigo `escalada.*` foi removido; a Sidebar antiga não existe mais. Os pendentes registrados nas seções de 12 e 15/12 sobre tokens globais, ícones, SVGs do símbolo e implementação do layout ficam superados pelos pacotes L1 a L3 e Quadrante. Continua pendente o texto de consentimento da inscrição pública. Sem mudança de backend.
+
 ## Atualização de 2026-12-23 (aba Quadrante)
 
 Quadrante no layout do desenho; grupos por cor movidos de Equipe e Formação para a aba Quadrante. Sem mudança de backend ou de PDFs.
