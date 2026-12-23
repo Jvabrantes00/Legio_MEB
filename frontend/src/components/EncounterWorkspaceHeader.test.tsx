@@ -21,8 +21,20 @@ describe("cabeçalho do Encontro", () => {
   it("marca a etapa atual e oferece o calendário por permissão", () => {
     renderHeader("EM_PREPARACAO");
     expect(screen.getByRole("list", { name: "Etapas do Encontro" }).querySelector('[aria-current="step"]')?.textContent).toContain("Em preparação");
-    expect(screen.getByRole("link", { name: "Ver no Calendário" }).getAttribute("href")).toBe("/calendario");
+    expect(screen.getByRole("link", { name: "Ver no Calendário" }).getAttribute("href")).toBe("/calendario?data=2030-03-12");
     expect(screen.getByText("Faltam 2 dias")).toBeTruthy();
+  });
+  it.each([{ datas: [] }, { datas: ["2030-02-30", "inválida"] }])("usa o calendário sem data quando não há data válida: %j", ({ datas }) => {
+    render(<EncounterWorkspaceHeader summary={{ ...summary, agenda: { ...summary.agenda, datas_principais: datas } }} context={null} capabilities={caps} />);
+    expect(screen.getByRole("link", { name: "Ver no Calendário" }).getAttribute("href")).toBe("/calendario");
+  });
+  it("usa o calendário sem data quando não há resumo", () => {
+    render(<EncounterWorkspaceHeader summary={null} context={null} capabilities={caps} />);
+    expect(screen.getByRole("link", { name: "Ver no Calendário" }).getAttribute("href")).toBe("/calendario");
+  });
+  it("usa a menor data válida mesmo fora de ordem", () => {
+    render(<EncounterWorkspaceHeader summary={{ ...summary, agenda: { ...summary.agenda, datas_principais: ["2030-04-01", "2030-02-30", "2030-03-12"] } }} context={null} capabilities={caps} />);
+    expect(screen.getByRole("link", { name: "Ver no Calendário" }).getAttribute("href")).toBe("/calendario?data=2030-03-12");
   });
   it.each(["ADIADO", "CANCELADO", "desconhecido"])("não mostra etapas para %s", (status) => {
     renderHeader(status, new Date(2030, 2, 10), false);

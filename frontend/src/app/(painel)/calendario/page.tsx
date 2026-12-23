@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import { CalendarEncounterDrawer } from "../../../components/CalendarEncounterDrawer";
 import { CalendarEncounterForm } from "../../../components/CalendarEncounterForm";
@@ -12,6 +13,7 @@ import { errorMessage, readApiError } from "../../../lib/form-api-error";
 import {
   calendarOccurrences,
   monthInterval,
+  parseDateOnly,
   shiftMonth,
   todayParts,
   yearInterval,
@@ -26,17 +28,29 @@ import {
   canViewInstitutionalCalendar,
 } from "../../../lib/sia-capabilities";
 
-export default function InstitutionalCalendarPage() {
+function initialCalendarDate(value: string | null) {
+  if (!value) return null;
+  try {
+    const parts = parseDateOnly(value);
+    return parts.year >= 2000 && parts.year <= 2100 ? { value, ...parts } : null;
+  } catch {
+    return null;
+  }
+}
+
+function InstitutionalCalendarContent() {
+  const searchParams = useSearchParams();
+  const [initialDate] = useState(() => initialCalendarDate(searchParams?.get("data") ?? null));
   const { session, loading: sessionLoading, error: sessionError } = useSiaSession();
   const today = useMemo(() => todayParts(), []);
-  const [cursor, setCursor] = useState({ year: today.year, month: today.month });
+  const [cursor, setCursor] = useState({ year: initialDate?.year ?? today.year, month: initialDate?.month ?? today.month });
   const [view, setView] = useState<CalendarView>("month");
   const [filter, setFilter] = useState<CalendarFilter>("all");
   const [data, setData] = useState<InstitutionalCalendarResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(initialDate?.value ?? null);
   const [selectedEncounterId, setSelectedEncounterId] = useState<number | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
@@ -126,4 +140,8 @@ export default function InstitutionalCalendarPage() {
       {exportOpen ? <CalendarExportDialog key={`${view}-${cursor.year}-${cursor.month}`} open year={cursor.year} month={cursor.month} view={view} canManage={canManage} onClose={() => setExportOpen(false)} /> : null}
     </div>
   );
+}
+
+export default function InstitutionalCalendarPage() {
+  return <Suspense fallback={<p className="p-10 text-sia-texto-sec" role="status">Carregando calendário...</p>}><InstitutionalCalendarContent /></Suspense>;
 }

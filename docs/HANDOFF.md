@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-22 (Ver no Calendário)
+
+Os testes instáveis foram publicados em `9f01bc4`; este pacote faz o botão abrir o Calendário no mês do Encontro.
+
 ## Atualização de 2026-12-22 (testes instáveis)
 
 O layout da Formação foi publicado em `c00e844`; este pacote corrige a Agenda montada em duplicidade no Workspace sem resumo e a ordem de foco em um teste do Quadrante.

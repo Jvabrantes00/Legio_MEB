@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ fetch: vi.fn(), session: vi.fn(), view: vi.fn(), manage: vi.fn() }));
+vi.mock("next/navigation", () => ({ useSearchParams: () => searchParamsMock() }));
+const searchParamsMock = vi.hoisted(() => vi.fn((): URLSearchParams | null => null));
 vi.mock("../../../components/SiaSessionProvider", () => ({ useSiaSession: mocks.session }));
 vi.mock("../../../lib/sia-api", () => ({ siaFetch: mocks.fetch }));
 vi.mock("../../../lib/sia-capabilities", () => ({ canViewInstitutionalCalendar: mocks.view, canManageInstitutionalCalendar: mocks.manage }));
@@ -52,4 +54,29 @@ it("permite nova tentativa após erro de carregamento", async () => {
   expect((await screen.findByRole("alert")).textContent).toContain("Falha fictícia");
   fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
   await waitFor(() => expect(screen.getByText("Nenhum compromisso neste período.")).toBeTruthy());
+});
+
+it("abre a data informada e consulta o intervalo do mês", async () => {
+  searchParamsMock.mockReturnValueOnce(new URLSearchParams("data=2030-03-12"));
+  render(<InstitutionalCalendarPage />);
+  expect(screen.getByRole("heading", { name: "Março 2030" })).toBeTruthy();
+  expect(await screen.findByText("Dia selecionado")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Selecionar 12/03/2030" }).parentElement?.className).toContain("ring-sia-acao");
+  await waitFor(() => expect(mocks.fetch).toHaveBeenCalledWith("/calendario-institucional/?inicio=2030-02-25&fim=2030-04-07", expect.anything()));
+});
+
+it.each(["2030-02-30", "2030-3-12", "1999-12-31", "2101-01-01", "2030-03-12x"])("ignora a data inválida %s", (date) => {
+  searchParamsMock.mockReturnValueOnce(new URLSearchParams({ data: date }));
+  render(<InstitutionalCalendarPage />);
+  expect(screen.getByRole("heading", { name: "Março 2027" })).toBeTruthy();
+  expect(screen.queryByText("Dia selecionado")).toBeNull();
+});
+
+it("volta ao mês e dia de hoje após abrir por data", async () => {
+  searchParamsMock.mockReturnValueOnce(new URLSearchParams("data=2030-03-12"));
+  render(<InstitutionalCalendarPage />);
+  expect(await screen.findByText("Dia selecionado")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Hoje" }));
+  expect(screen.getByRole("heading", { name: "Março 2027" })).toBeTruthy();
+  await waitFor(() => expect(screen.getByRole("button", { name: "Selecionar 10/03/2027" }).parentElement?.className).toContain("ring-sia-acao"));
 });
