@@ -159,6 +159,30 @@ describe("cliente HTTP do browser", () => {
 });
 
 describe("login e logout", () => {
+  it.each([
+    ["60", "60"],
+    [null, null],
+    ["invalid", null],
+    ["1.5", null],
+  ])("repassa 429 com Retry-After válido (%s)", async (retryAfter, expected) => {
+    const headers = new Headers();
+    if (retryAfter !== null) headers.set("Retry-After", retryAfter);
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({}, { status: 429, headers }),
+    );
+    const response = await login(mutationRequest("/api/auth/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ username: "teste", password: "segredo-de-teste" }),
+    }));
+    expect(response.status).toBe(429);
+    expect(await response.json()).toEqual({ detail: "Muitas tentativas. Aguarde um pouco e tente de novo." });
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.get("Retry-After")).toBe(expected);
+    expect(response.headers.has("set-cookie")).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("inicializa um CSRF legível pelo JavaScript, sem HttpOnly", () => {
     const response = csrf(request("/api/auth/csrf", { method: "GET" }, ""));
     const cookies = setCookies(response);

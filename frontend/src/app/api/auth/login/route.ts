@@ -50,6 +50,17 @@ export async function POST(request: NextRequest) {
       cache: "no-store",
       redirect: "manual",
     });
+    if (tokenResponse.status === 429) {
+      const headers = new Headers({ "Cache-Control": "private, no-store" });
+      const retryAfter = tokenResponse.headers.get("Retry-After");
+      if (retryAfter !== null && /^[0-9]+$/.test(retryAfter)) {
+        headers.set("Retry-After", retryAfter);
+      }
+      return NextResponse.json(
+        { detail: "Muitas tentativas. Aguarde um pouco e tente de novo." },
+        { status: 429, headers },
+      );
+    }
     if (!tokenResponse.ok) {
       return NextResponse.json(
         { detail: "Usuário ou senha incorretos." },

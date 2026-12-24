@@ -1,5 +1,9 @@
 # Handoff 
 
+## Atualização de 2026-12-23 (limite de tentativas no login, SEG-01)
+
+O login em `POST /api/token/` limita cada nome de usuário a 5 tentativas por minuto e 30 por hora, incluindo tentativas com senha correta ou incorreta. Terceiros podem travar o nome de usuário por alguns minutos ao esgotar a cota. O `/admin/` do Django fica fora desse limite. Com vários processos, a contagem precisa de cache compartilhado.
+
 ## Atualização de 2026-12-23 (limpeza do layout, L3i)
 
 O tema antigo `escalada.*` foi removido; a Sidebar antiga não existe mais. Os pendentes registrados nas seções de 12 e 15/12 sobre tokens globais, ícones, SVGs do símbolo e implementação do layout ficam superados pelos pacotes L1 a L3 e Quadrante. Continua pendente o texto de consentimento da inscrição pública. Sem mudança de backend.

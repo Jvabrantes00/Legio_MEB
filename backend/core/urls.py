@@ -60,6 +60,11 @@ from .views import publicacoes_calendario_institucional
 from .views import download_publicacao_calendario
 from .authentication import SiaTokenRefreshSerializer
 from .permissions import IsSiaSuperuser
+from .throttles import LoginAccountThrottle
+
+
+class SiaTokenObtainPairView(TokenObtainPairView):
+    throttle_classes = [LoginAccountThrottle]
 
 
 class SiaTokenRefreshView(TokenRefreshView):
@@ -324,7 +329,7 @@ urlpatterns = [
     
     # --- ROTAS DE AUTENTICAÇÃO ---
     # É aqui que o Next.js vai bater para fazer o login
-    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('token/', SiaTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', SiaTokenRefreshView.as_view(), name='token_refresh'),
     path('token/blacklist/', TokenBlacklistView.as_view(), name='token_blacklist'),
 ]

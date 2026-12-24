@@ -1,8 +1,14 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from threading import Barrier
+from time import sleep
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.core.cache import cache, caches
 from django.test import SimpleTestCase
 from django.utils import timezone
 from rest_framework import status
@@ -15,6 +21,7 @@ from rest_framework_simplejwt.token_blacklist.models import (
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
 from core.roles import SiaRole
+from core.throttles import LoginAccountThrottle
 
 
 class SimpleJWTConfigurationTests(SimpleTestCase):
@@ -44,6 +51,11 @@ class SimpleJWTConfigurationTests(SimpleTestCase):
 
 
 class JWTTestHelpers:
+    def setUp(self):
+        super().setUp()
+        cache.clear()
+        self.addCleanup(cache.clear)
+
     token_url = '/api/token/'
     refresh_url = '/api/token/refresh/'
     blacklist_url = '/api/token/blacklist/'
@@ -449,3 +461,102 @@ class CurrentUserEndpointTests(JWTTestHelpers, APITestCase):
             self.client.get(self.protected_url).status_code,
             status.HTTP_403_FORBIDDEN,
         )
+
+
+class LoginThrottleTests(JWTTestHelpers, APITestCase):
+    def login(self, username, password='errada'):
+        return self.client.post(
+            self.token_url, {'username': username, 'password': password}, format='json'
+        )
+
+    def test_limite_por_conta_inclui_senha_correta_e_normalizacao(self):
+        user = self.make_user('conta')
+        for username in ('conta', ' CONTA ', 'Conta', 'conta', ' conta '):
+            self.assertEqual(self.login(username).status_code, status.HTTP_401_UNAUTHORIZED)
+        response = self.login('CONTA', self.password)
+        self.assertEqual(response.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+        self.assertTrue(response['Retry-After'].isdigit())
+        self.assertEqual(self.login('outra-conta').status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(user.username, 'conta')
+
+    def test_conta_inexistente_tem_o_mesmo_limite(self):
+        for _ in range(5):
+            self.assertEqual(self.login('inexistente').status_code, status.HTTP_401_UNAUTHORIZED)
+        response = self.login(' INEXISTENTE ')
+        self.assertEqual(response.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+        self.assertTrue(response['Retry-After'].isdigit())
+
+    def test_janela_horaria_nao_conta_recusas(self):
+        with patch.object(LoginAccountThrottle, 'timer', return_value=10000) as clock:
+            for minute in range(6):
+                clock.return_value = 10000 + minute * 60
+                for _ in range(5):
+                    self.assertEqual(self.login('conta').status_code, status.HTTP_401_UNAUTHORIZED)
+                self.assertEqual(self.login('conta').status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+            clock.return_value = 10360
+            response = self.login('conta')
+            self.assertEqual(response.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+            self.assertEqual(response['Retry-After'], '3240')
+            clock.return_value = 13600
+            self.assertEqual(self.login('conta').status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_refresh_nao_e_limitado(self):
+        user = self.make_user('refresh-sem-limite')
+        refresh = self.obtain_pair(user)['refresh']
+        for _ in range(4):
+            self.login(user.username)
+        self.assertEqual(self.login(user.username).status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+        for _ in range(6):
+            response = self.client.post(self.refresh_url, {'refresh': refresh}, format='json')
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            refresh = response.json()['refresh']
+
+    def test_username_numerico_compartilha_cota_com_texto(self):
+        for numeric in (123, 123.5):
+            with self.subTest(username=numeric):
+                cache.clear()
+                for username in (numeric, str(numeric), numeric, str(numeric), numeric):
+                    self.assertEqual(self.login(username).status_code, status.HTTP_401_UNAUTHORIZED)
+                self.assertEqual(self.login(str(numeric)).status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+
+    def test_username_com_substituto_isolado_nao_causa_erro_interno(self):
+        response = self.client.post(
+            self.token_url,
+            data='{"username": "\\ud800", "password": "errada"}',
+            content_type='application/json',
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_tentativas_concorrentes_obedecem_limite(self):
+        max_workers = 10
+        self.assertEqual(max_workers, 10)
+        barrier = Barrier(max_workers, timeout=5)
+        test_cache = caches['default']
+        original_get = test_cache.get
+
+        def delayed_get(*args, **kwargs):
+            sleep(0.01)
+            return original_get(*args, **kwargs)
+
+        def attempt():
+            throttle = LoginAccountThrottle()
+            request = SimpleNamespace(method='POST', data={'username': 'concorrente'})
+            barrier.wait()
+            return throttle.allow_request(request, None)
+
+        with patch.object(LoginAccountThrottle, 'cache', test_cache):
+            with patch.object(test_cache, 'get', side_effect=delayed_get):
+                with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                    futures = [executor.submit(attempt) for _ in range(max_workers)]
+                    results = [future.result(timeout=5) for future in futures]
+        self.assertEqual(results.count(True), 5)
+        self.assertEqual(results.count(False), 5)
+
+    def test_username_nao_textual_nao_causa_erro_interno(self):
+        for username in (None, 123, [], {}):
+            with self.subTest(username=username):
+                response = self.client.post(
+                    self.token_url, {'username': username, 'password': 'errada'}, format='json'
+                )
+                self.assertLess(response.status_code, 500)
+        self.assertLess(self.client.post(self.token_url, {}, format='json').status_code, 500)

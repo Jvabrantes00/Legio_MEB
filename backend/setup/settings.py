@@ -220,6 +220,8 @@ REST_FRAMEWORK = {
         'core.permissions.HasAnySiaRole',
     ),
     'DEFAULT_THROTTLE_RATES': {
+        'login_minute': '5/minute',
+        'login_hour': '30/hour',
         'public_registration_read': os.getenv(
             'SIA_PUBLIC_REGISTRATION_READ_RATE',
             '60/minute',
