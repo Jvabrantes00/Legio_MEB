@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Teste de protecao das 5 etapas da inscricao: inscricao-etapas.caract.test.tsx
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
