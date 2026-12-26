@@ -40,6 +40,23 @@ describe("cartão de sessão formativa", () => {
     await user.click(screen.getByRole("button", { name: "Confirmar" }));
     expect(action).toHaveBeenCalledWith("/sessoes-formativas/1/cancelar/", "POST", {}, true);
   });
+  it("explica por que não é possível confirmar a realização sem palestrante", async () => {
+    render(<EncounterFormationSessionCard session={{ ...session, palestrantes: [] }} themes={[]} encontroId={2} tipo="ESCALADA" canPlan canRealize busy={false} action={vi.fn()} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Registrar realização" }));
+    const message = screen.getByText("Adicione ao menos um palestrante antes de confirmar a realização.");
+    const confirm = screen.getByRole("button", { name: "Confirmar" }) as HTMLButtonElement;
+    expect(screen.getByRole("dialog").contains(message)).toBe(true);
+    expect(confirm.disabled).toBe(true);
+    expect(confirm.getAttribute("aria-describedby")).toBe(message.id);
+  });
+  it.each(["realizar", "cancelar"])("não mostra a explicação no diálogo de %s quando não se aplica", async (operation) => {
+    render(<EncounterFormationSessionCard session={operation === "cancelar" ? { ...session, palestrantes: [] } : session} themes={[]} encontroId={2} tipo="ESCALADA" canPlan canRealize busy={false} action={vi.fn()} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: operation === "cancelar" ? "Cancelar sessão" : "Registrar realização" }));
+    expect(screen.queryByText("Adicione ao menos um palestrante antes de confirmar a realização.")).toBeNull();
+    expect(screen.getByRole("button", { name: "Confirmar" }).getAttribute("aria-describedby")).toBeNull();
+  });
   it.each(["cancelar", "realizar"])("mostra erro de %s dentro do diálogo sem fechá-lo", async (operation) => {
     const action = vi.fn().mockResolvedValue("Ação negada.");
     render(<EncounterFormationSessionCard session={session} themes={[]} encontroId={2} tipo="ESCALADA" canPlan canRealize busy={false} action={action} />);
