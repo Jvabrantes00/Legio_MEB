@@ -330,3 +330,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+if env_bool('SIA_PRODUCAO'):
+    from .producao import ajustes_producao
+
+    globals().update(ajustes_producao(
+        os.environ, debug=DEBUG, hosts=ALLOWED_HOSTS,
+        secret_key=SECRET_KEY, jwt_key=JWT_SIGNING_KEY,
+    ))
