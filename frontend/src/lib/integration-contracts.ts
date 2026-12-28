@@ -133,6 +133,16 @@ export function buildAlpinistaCreatePayload(values: AlpinistaFormValues) {
   return buildAlpinistaPayload(values, "create");
 }
 
-export function buildAlpinistaUpdatePayload(values: AlpinistaFormValues) {
-  return buildAlpinistaPayload(values, "update");
+export type DadosRevelados = { cpf?: boolean; cuidado?: boolean };
+
+export function buildAlpinistaUpdatePayload(values: AlpinistaFormValues, revelados: DadosRevelados = {}) {
+  const payload = buildAlpinistaPayload(values, "update");
+  if (!revelados.cpf) delete payload.cpf;
+  if (!revelados.cuidado) {
+    delete payload.restricaoSaude;
+    delete payload.medicacao;
+    delete payload.is_neurodivergente;
+    delete payload.tipo_neurodivergente;
+  }
+  return payload;
 }

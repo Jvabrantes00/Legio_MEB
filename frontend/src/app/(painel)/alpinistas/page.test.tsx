@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({ session: { id: 1, username: "pessoa-teste", ro
 vi.mock("../../../components/SiaSessionProvider", () => ({ useSiaSession: () => state }));
 vi.mock("../../../lib/sia-api", () => ({ siaFetch: vi.fn() }));
 const fetchMock = vi.mocked(siaFetch);
-const pessoa = { id: 1, nome: "Ana Fictícia", foto: null, cpf: null, email: "ana@example.test", telefone: "123456", dataNascimento: null, endereco: null, nomePai: null, telefonePai: null, nomeMae: null, telefoneMae: null, restricaoSaude: null, medicacao: null, conheciaEscalada: null, grupo: "Grupo fictício", status: "ativo", batizado: null, primeira_comunhao: null, crismado: null, eh_violeiro: true, canta: true, is_neurodivergente: false, tipo_neurodivergente: null, idade_atual: 23, encontros_realizados: [], historico_equipes: [{ nome_encontro: "Encontro fictício", equipe: "Equipe fictícia", tipo_encontro: "geral", data: null, cor_grupo: null }], historico_eventos: [] };
+const pessoa = { id: 1, nome: "Ana Fictícia", foto: null, cpf: null, email: "ana@example.test", telefone: "123456", dataNascimento: null, endereco: null, nomePai: null, telefonePai: null, nomeMae: null, telefoneMae: null, conheciaEscalada: null, grupo: "Grupo fictício", status: "ativo", batizado: null, primeira_comunhao: null, crismado: null, eh_violeiro: true, canta: true, idade_atual: 23, encontros_realizados: [], historico_equipes: [{ nome_encontro: "Encontro fictício", equipe: "Equipe fictícia", tipo_encontro: "geral", data: null, cor_grupo: null }], historico_eventos: [] };
 const outra = { ...pessoa, id: 2, nome: "Zélia Fictícia", email: "zelia@example.test", idade_atual: 27, status: "pendente", eh_violeiro: false, canta: false, historico_equipes: [] };
 const resumo = { id: 3, nome: "Bia Fictícia", foto: null, idade: 20, grupo: "Grupo fictício", whatsapp: "987654", batizado: null, primeira_comunhao: null, crismado: null, musica: { violeiro: true, canta: false } };
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
@@ -64,16 +64,94 @@ describe("Alpinistas", () => {
   });
 
   it("mostra blocos e contagens na ficha completa", async () => {
-    const completo = { ...pessoa, dataNascimento: "2003-02-01", endereco: "Rua fictícia", restricaoSaude: "Restrição fictícia", medicacao: "Medicação fictícia", is_neurodivergente: true, tipo_neurodivergente: "Tipo fictício", encontros_realizados: [{ tipo: "geral", nome_encontro: "Encontro de teste", data: null, cor_grupo: null }], historico_eventos: [{ nome_evento: "Evento de teste", data: null }] };
-    fetchMock.mockImplementation(async () => json(pagina([completo])));
+    const completo = { ...pessoa, dataNascimento: "2003-02-01", endereco: "Rua fictícia", encontros_realizados: [{ tipo: "geral", nome_encontro: "Encontro de teste", data: null, cor_grupo: null }], historico_eventos: [{ nome_evento: "Evento de teste", data: null }] };
+    const cuidado = { restricaoSaude: "Restrição fictícia", medicacao: "Medicação fictícia", is_neurodivergente: true, tipo_neurodivergente: "Tipo fictício" };
+    fetchMock.mockImplementation(async path => json(path === "/alpinistas/1/revelar-cuidado/" ? cuidado : pagina([completo])));
     render(<AlpinistasPage />);
     fireEvent.click(await screen.findByText("Ana Fictícia"));
     const ficha = screen.getByRole("dialog", { name: "Ana Fictícia" });
     for (const titulo of ["Dados pessoais", "Contato", "Filiação", "Vida sacramental", "Música", "Cuidado e saúde", "Caminho no Movimento"]) expect(within(ficha).getByRole("heading", { name: titulo })).toBeTruthy();
     expect(within(ficha).getByText("01/02/2003")).toBeTruthy();
+    for (const valor of ["Restrição fictícia", "Medicação fictícia", "Tipo fictício"]) expect(within(ficha).queryByText(valor)).toBeNull();
+    const ver = within(ficha).getByRole("button", { name: "Ver cuidado" });
+    expect((ver as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(within(ficha).getByLabelText("Motivo do acesso"), { target: { value: "cuidado_atividade" } });
+    fireEvent.click(ver);
+    await within(ficha).findByText("Restrição fictícia");
+    expect(fetchMock).toHaveBeenCalledWith("/alpinistas/1/revelar-cuidado/", expect.objectContaining({
+      method: "POST", body: JSON.stringify({ motivo: "cuidado_atividade" }),
+    }));
     for (const valor of ["Rua fictícia", "Restrição fictícia", "Medicação fictícia", "Tipo fictício", "Encontro de teste", "Equipe fictícia", "Evento de teste"]) expect(within(ficha).getByText(valor)).toBeTruthy();
     for (const nome of ["Clique para ver todos os encontros", "Clique para ver todos os trabalhos", "Clique para ver todos os eventos"]) expect(within(ficha).getByTitle(nome).textContent).toContain("1");
     expect(within(ficha).queryByText("CPF")).toBeNull();
+
+    fireEvent.click(within(ficha).getByRole("button", { name: "Fechar" }));
+    fireEvent.click(screen.getByText("Ana Fictícia"));
+    expect(screen.queryByText("Restrição fictícia")).toBeNull();
+    expect((screen.getByLabelText("Motivo do acesso") as HTMLSelectElement).value).toBe("");
+  });
+
+  it("descarta o CPF ao fechar a ficha e omite protegidos ao editar sem revelar", async () => {
+    const perfil = { ...pessoa, cpf: "***.***.***-25" };
+    fetchMock.mockImplementation(async path => json(path === "/alpinistas/1/revelar-cpf/" ? { cpf: "52998224725" } : pagina([perfil])));
+    render(<AlpinistasPage />);
+    fireEvent.click(await screen.findByText(pessoa.nome));
+    expect(screen.getByText(perfil.cpf)).toBeTruthy();
+    expect(screen.queryByText("52998224725")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar CPF" }));
+    await screen.findByText("52998224725");
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    fireEvent.click(screen.getByText(pessoa.nome));
+    expect(screen.queryByText("52998224725")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Editar" }));
+    expect(screen.queryByLabelText("CPF (opcional)")).toBeNull();
+    expect(screen.queryByLabelText("Medicações em Uso")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Salvar Alterações" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/alpinistas/1/", expect.objectContaining({ method: "PATCH" })));
+    const patch = fetchMock.mock.calls.find(([, options]) => options?.method === "PATCH");
+    const corpo = JSON.parse(String(patch?.[1]?.body));
+    expect(corpo.nome).toBe(pessoa.nome);
+    for (const campo of ["cpf", "restricaoSaude", "medicacao", "is_neurodivergente", "tipo_neurodivergente"]) {
+      expect(corpo).not.toHaveProperty(campo);
+    }
+  });
+
+  it("preenche apenas os campos revelados e descarta a revelação ao cancelar", async () => {
+    const perfil = { ...pessoa, cpf: "***.***.***-25" };
+    fetchMock.mockImplementation(async path => {
+      if (path === "/alpinistas/1/revelar-cpf/") return json({ cpf: "52998224725" });
+      if (path === "/alpinistas/1/revelar-cuidado/") return json({
+        restricaoSaude: "Restrição fictícia", medicacao: "Medicação fictícia",
+        is_neurodivergente: true, tipo_neurodivergente: "Tipo fictício",
+      });
+      return json(pagina([perfil]));
+    });
+    render(<AlpinistasPage />);
+    await screen.findByText(pessoa.nome);
+    function editar() {
+      fireEvent.click(screen.getByRole("button", { name: "Ações de Ana Fictícia" }));
+      fireEvent.click(screen.getByRole("button", { name: "Editar" }));
+    }
+    editar();
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar CPF" }));
+    await screen.findByDisplayValue("52998224725");
+    expect(screen.queryByLabelText("Medicações em Uso")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Motivo do acesso"), { target: { value: "atualizacao_cadastral" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ver cuidado" }));
+    await screen.findByDisplayValue("Tipo fictício");
+    expect(screen.getByDisplayValue("Medicação fictícia")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    editar();
+    expect(screen.queryByDisplayValue("52998224725")).toBeNull();
+    expect(screen.queryByDisplayValue("Tipo fictício")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar CPF" }));
+    fireEvent.change(await screen.findByDisplayValue("52998224725"), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar Alterações" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/alpinistas/1/", expect.objectContaining({ method: "PATCH" })));
+    const patch = fetchMock.mock.calls.find(([, options]) => options?.method === "PATCH");
+    const corpo = JSON.parse(String(patch?.[1]?.body));
+    expect(corpo.cpf).toBeNull();
+    expect(corpo).not.toHaveProperty("medicacao");
   });
 
   it("apresenta seções do formulário e status apenas ao editar", async () => {

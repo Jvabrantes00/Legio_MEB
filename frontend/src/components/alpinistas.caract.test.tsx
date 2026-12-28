@@ -16,12 +16,12 @@ vi.mock("../lib/sia-api", () => ({ siaFetch: m.fetch }));
 
 const sessao = (...roles: string[]) => ({ id: 1, username: "teste", roles, superuser: false });
 const ana = {
-  id: 1, nome: "Ana Silva", foto: null, cpf: "00000000000", email: "ana@example.test", telefone: "61000000001",
+  id: 1, nome: "Ana Silva", foto: null, cpf: "***.***.***-00", email: "ana@example.test", telefone: "61000000001",
   dataNascimento: "2000-01-02", endereco: "Rua Fictícia 1", nomePai: "Pai Fictício", telefonePai: "61000000011",
-  nomeMae: "Mãe Fictícia", telefoneMae: "61000000012", restricaoSaude: "Alergia fictícia",
-  medicacao: "Medicação fictícia", conheciaEscalada: "Indicação fictícia", grupo: "Grupo Fictício", status: "ativo",
+  nomeMae: "Mãe Fictícia", telefoneMae: "61000000012",
+  conheciaEscalada: "Indicação fictícia", grupo: "Grupo Fictício", status: "ativo",
   batizado: true, primeira_comunhao: false, crismado: null, eh_violeiro: true, canta: false,
-  is_neurodivergente: true, tipo_neurodivergente: "Tipo fictício", idade_atual: 27,
+  idade_atual: 27,
   encontros_realizados: [{ tipo: "AVC", nome_encontro: "Encontro Um", data: "2025-03-01", cor_grupo: "Azul" }],
   historico_equipes: [{ nome_encontro: "Encontro Dois", equipe: "Equipe Cozinha", tipo_encontro: "AVC", data: "2025-09-01", cor_grupo: null }],
   historico_eventos: [{ nome_evento: "Evento Fictício", data: "2025-06-01" }],
@@ -134,7 +134,14 @@ describe("Alpinistas: ficha e histórico", () => {
   it("abre a ficha com contato, saúde e histórico", async () => {
     await abrirLista();
     fireEvent.click(screen.getByText("Ana Silva"));
-    expect(screen.getByText("Alergia fictícia")).toBeTruthy();
+    expect(screen.queryByText("Alergia fictícia")).toBeNull();
+    escrita = () => resposta({
+      restricaoSaude: "Alergia fictícia", medicacao: "Medicação fictícia",
+      is_neurodivergente: true, tipo_neurodivergente: "Tipo fictício",
+    });
+    fireEvent.change(screen.getByLabelText("Motivo do acesso"), { target: { value: "pedido_titular" } });
+    clicar("Ver cuidado");
+    expect(await screen.findByText("Alergia fictícia")).toBeTruthy();
     expect(screen.getByText("Medicação fictícia")).toBeTruthy();
     expect(screen.getByText("Tipo fictício")).toBeTruthy();
     expect(screen.getByText("Rua Fictícia 1")).toBeTruthy();
@@ -183,11 +190,11 @@ describe("Alpinistas: cadastro e exclusão", () => {
     const [url, opcoes] = escritas()[0];
     expect([url, opcoes.method]).toEqual(["/alpinistas/1/", "PATCH"]);
     expect(JSON.parse(opcoes.body!)).toEqual(buildAlpinistaUpdatePayload({
-      nome: "Ana Editada", email: ana.email, telefone: ana.telefone, cpf: ana.cpf, dataNascimento: ana.dataNascimento,
+      nome: "Ana Editada", email: ana.email, telefone: ana.telefone, cpf: "", dataNascimento: ana.dataNascimento,
       endereco: ana.endereco, nomePai: ana.nomePai, telefonePai: ana.telefonePai, nomeMae: ana.nomeMae,
-      telefoneMae: ana.telefoneMae, restricaoSaude: ana.restricaoSaude, medicacao: ana.medicacao,
-      conheciaEscalada: ana.conheciaEscalada, grupo: ana.grupo, status: "ativo", is_neurodivergente: true,
-      tipo_neurodivergente: ana.tipo_neurodivergente, batizado: "true", primeira_comunhao: "false", crismado: "",
+      telefoneMae: ana.telefoneMae, restricaoSaude: "", medicacao: "",
+      conheciaEscalada: ana.conheciaEscalada, grupo: ana.grupo, status: "ativo", is_neurodivergente: false,
+      tipo_neurodivergente: "", batizado: "true", primeira_comunhao: "false", crismado: "",
     }));
   });
 

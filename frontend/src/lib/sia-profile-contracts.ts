@@ -19,7 +19,15 @@ export interface AlpinistaSummary extends AlpinistaIdentity {
   responsaveis?: Array<{ nome: string | null; telefone: string | null }>;
 }
 
+export interface CuidadoAlpinista {
+  restricaoSaude: string | null;
+  medicacao: string | null;
+  is_neurodivergente: boolean;
+  tipo_neurodivergente: string | null;
+}
+
 export interface AlpinistaFull extends AlpinistaIdentity {
+  /** CPF mascarado, ou null quando ausente. */
   cpf: string | null;
   email: string;
   telefone: string;
@@ -29,8 +37,6 @@ export interface AlpinistaFull extends AlpinistaIdentity {
   telefonePai: string | null;
   nomeMae: string | null;
   telefoneMae: string | null;
-  restricaoSaude: string | null;
-  medicacao: string | null;
   conheciaEscalada: string | null;
   grupo: string | null;
   status: AlpinistaStatus;
@@ -39,8 +45,6 @@ export interface AlpinistaFull extends AlpinistaIdentity {
   crismado: boolean | null;
   eh_violeiro: boolean;
   canta: boolean;
-  is_neurodivergente: boolean;
-  tipo_neurodivergente: string | null;
   idade_atual: number | null;
   encontros_realizados: Array<{ tipo: string; nome_encontro: string; data: string | null; cor_grupo: string | null }>;
   historico_equipes: Array<{ nome_encontro: string; equipe: string; tipo_encontro: string; data: string | null; cor_grupo: string | null }>;

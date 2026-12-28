@@ -15,6 +15,7 @@ import {
     buildAlpinistaUpdatePayload,
     buildPaginatedPath,
     type AlpinistaFormValues,
+    type DadosRevelados,
     type SacramentValue,
 } from "../../../lib/integration-contracts";
 import { errorMessage, readApiError, readDrfFormError } from "../../../lib/form-api-error";
@@ -67,6 +68,7 @@ export default function AlpinistasPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [salvando, setSalvando] = useState(false);
     const [idEdicao, setIdEdicao] = useState<number | null>(null);
+    const [cpfMascarado, setCpfMascarado] = useState<string | null>(null);
     const [formData, setFormData] = useState<AlpinistaFormValues>(EMPTY_ALPINISTA_FORM);
 
     // ============================================================================
@@ -140,14 +142,14 @@ export default function AlpinistasPage() {
             [name]: type === 'checkbox' ? checked : value }));
     };
 
-    const salvarAlpinista = async (e: React.FormEvent) => {
+    const salvarAlpinista = async (e: React.FormEvent, valores: AlpinistaFormValues, revelados: DadosRevelados) => {
         e.preventDefault();
         setSalvando(true);
 
         try {
             const payload = idEdicao
-                ? buildAlpinistaUpdatePayload(formData)
-                : buildAlpinistaCreatePayload(formData);
+                ? buildAlpinistaUpdatePayload(valores, revelados)
+                : buildAlpinistaCreatePayload(valores);
 
             const url = idEdicao
                 ? `/alpinistas/${idEdicao}/`
@@ -216,24 +218,23 @@ export default function AlpinistasPage() {
 
     const abrirModalNovo = () => {
         setIdEdicao(null);
+        setCpfMascarado(null);
         setFormData({ ...EMPTY_ALPINISTA_FORM });
         setIsModalOpen(true);
     };
 
     const abrirModalEdicao = (alpinista: AlpinistaFull) => {
         setIdEdicao(alpinista.id);
+        setCpfMascarado(alpinista.cpf);
         setFormData({
+            ...EMPTY_ALPINISTA_FORM,
             nome: alpinista.nome, email: alpinista.email, telefone: alpinista.telefone,
-            cpf: alpinista.cpf ?? '', dataNascimento: alpinista.dataNascimento ?? '',
+            dataNascimento: alpinista.dataNascimento ?? '',
             endereco: alpinista.endereco ?? '', nomePai: alpinista.nomePai ?? '',
             telefonePai: alpinista.telefonePai ?? '', nomeMae: alpinista.nomeMae ?? '',
             telefoneMae: alpinista.telefoneMae ?? '',
-            restricaoSaude: alpinista.restricaoSaude ?? '',
-            medicacao: alpinista.medicacao ?? '',
             conheciaEscalada: alpinista.conheciaEscalada ?? '',
             grupo: alpinista.grupo ?? '', status: alpinista.status,
-            is_neurodivergente: alpinista.is_neurodivergente,
-            tipo_neurodivergente: alpinista.tipo_neurodivergente ?? '',
             batizado: sacramentFromApi(alpinista.batizado),
             primeira_comunhao: sacramentFromApi(alpinista.primeira_comunhao),
             crismado: sacramentFromApi(alpinista.crismado),
@@ -287,7 +288,7 @@ export default function AlpinistasPage() {
         <div className="space-y-6 relative">
 
             <AlpinistaList canManage={canManage} abrirModalNovo={abrirModalNovo} busca={busca} buscaResultado={buscaResultado} setBusca={setBusca} filtroStatus={filtroStatus} setFiltroStatus={setFiltroStatus} filtroOrdem={filtroOrdem} setFiltroOrdem={setFiltroOrdem} menuAberto={menuAberto} setMenuAberto={setMenuAberto} carregando={carregando} erro={erro} alpinistas={alpinistas} alpinistasFiltrados={alpinistasFiltrados} abrirFicha={abrirFicha} alternarMenu={alternarMenu} abrirModalEdicao={abrirModalEdicao} confirmarDelecao={confirmarDelecao} totalAlpinistas={totalAlpinistas} prevPageUrl={prevPageUrl} nextPageUrl={nextPageUrl} irParaPrimeiraPagina={irParaPrimeiraPagina} buscarAlpinistas={buscarAlpinistas} />
-            <AlpinistaFormDialog canManage={canManage} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} idEdicao={idEdicao} salvarAlpinista={salvarAlpinista} formData={formData} handleChange={handleChange} salvando={salvando} />
+            {isModalOpen && <AlpinistaFormDialog key={idEdicao ?? "novo"} cpfMascarado={cpfMascarado} canManage={canManage} isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} idEdicao={idEdicao} salvarAlpinista={salvarAlpinista} formData={formData} handleChange={handleChange} salvando={salvando} />}
             <AlpinistaRecordDialog isFichaOpen={isFichaOpen} alpinistaSelecionado={alpinistaSelecionado} selectedFull={selectedFull} canManage={canManage} abrirModalEdicao={abrirModalEdicao} setIsFichaOpen={setIsFichaOpen} setAbaHistorico={setAbaHistorico} setIsHistoricoGeralOpen={setIsHistoricoGeralOpen} />
             <AlpinistaHistoryDialog isHistoricoGeralOpen={isHistoricoGeralOpen} selectedFull={selectedFull} setIsHistoricoGeralOpen={setIsHistoricoGeralOpen} abaHistorico={abaHistorico} setAbaHistorico={setAbaHistorico} encontrosSeguros={encontrosSeguros} equipesSeguras={equipesSeguras} eventosSeguros={eventosSeguros} />
             <AlpinistaDeleteDialog canManage={canManage} isDeleteModalOpen={isDeleteModalOpen} alpinistaParaDeletar={alpinistaParaDeletar} setIsDeleteModalOpen={setIsDeleteModalOpen} setAlpinistaParaDeletar={setAlpinistaParaDeletar} deletando={deletando} executarDelecao={executarDelecao} />

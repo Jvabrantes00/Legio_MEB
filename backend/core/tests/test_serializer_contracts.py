@@ -209,7 +209,11 @@ class AlpinistaCompletoContractTests(AuthenticatedAPITestCase):
         response = self.client.get(f'/api/alpinistas/{alpinista.pk}/')
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(set(response.json()), self.expected_fields)
+        cuidado = {
+            'restricaoSaude', 'medicacao', 'is_neurodivergente', 'tipo_neurodivergente',
+        }
+        self.assertEqual(set(response.json()), self.expected_fields - cuidado)
+        self.assertEqual(response.json()['cpf'], '***.***.***-25')
         self.assertNotEqual(AlpinistaCompletoSerializer.Meta.fields, '__all__')
         self.assertEqual(
             set(AlpinistaCompletoSerializer.Meta.fields),

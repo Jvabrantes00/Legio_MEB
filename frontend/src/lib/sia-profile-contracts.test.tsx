@@ -18,11 +18,11 @@ const full: AlpinistaFull = {
   id: 2, nome: "Pessoa completa", foto: null, cpf: null,
   email: "pessoa@example.test", telefone: "61900000000", dataNascimento: null,
   endereco: null, nomePai: null, telefonePai: null, nomeMae: null,
-  telefoneMae: null, restricaoSaude: null, medicacao: null,
+  telefoneMae: null,
   conheciaEscalada: null, grupo: null, status: "pendente",
   batizado: null, primeira_comunhao: null, crismado: null,
-  eh_violeiro: false, canta: false, is_neurodivergente: false,
-  tipo_neurodivergente: null, idade_atual: null,
+  eh_violeiro: false, canta: false,
+  idade_atual: null,
   encontros_realizados: [], historico_equipes: [], historico_eventos: [],
 };
 

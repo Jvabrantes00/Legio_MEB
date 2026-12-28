@@ -1130,6 +1130,46 @@ class AlpinistaViewSet(viewsets.ModelViewSet):
             return AlpinistaCompletoSerializer
         return AlpinistaResumoSerializer
 
+    def _alpinista_para_revelacao(self):
+        if not self.has_full_profile_access():
+            raise PermissionDenied()
+        return self.get_object()
+
+    def _resposta_revelacao(self, alpinista, dados, acesso):
+        LogSistema.objects.create(
+            usuario=self.request.user,
+            acao='LOGIN',
+            modulo='Alpinista',
+            descricao=f'Acesso ao Alpinista {alpinista.pk}: {acesso}.',
+        )
+        return Response(dados, headers={'Cache-Control': 'no-store'})
+
+    @action(detail=True, methods=['post'], url_path='revelar-cpf')
+    def revelar_cpf(self, request, pk=None):
+        alpinista = self._alpinista_para_revelacao()
+        if request.data != {}:
+            raise ValidationError('Não envie campos para revelar o CPF.')
+        return self._resposta_revelacao(alpinista, {'cpf': alpinista.cpf}, 'CPF')
+
+    @action(detail=True, methods=['post'], url_path='revelar-cuidado')
+    def revelar_cuidado(self, request, pk=None):
+        alpinista = self._alpinista_para_revelacao()
+        dados = request.data
+        if not isinstance(dados, dict) or set(dados) != {'motivo'}:
+            raise ValidationError('Informe apenas o motivo do acesso.')
+        motivo = dados['motivo']
+        if motivo not in (
+            'preparacao_encontro', 'cuidado_atividade',
+            'atualizacao_cadastral', 'pedido_titular',
+        ):
+            raise ValidationError('Selecione um motivo válido.')
+        return self._resposta_revelacao(alpinista, {
+            'restricaoSaude': alpinista.restricaoSaude,
+            'medicacao': alpinista.medicacao,
+            'is_neurodivergente': alpinista.is_neurodivergente,
+            'tipo_neurodivergente': alpinista.tipo_neurodivergente,
+        }, f'cuidado ({motivo})')
+
     @action(detail=False, methods=['get'], url_path='seletor-trabalho')
     def seletor_trabalho(self, request):
         queryset = self.filter_queryset(self.get_queryset()).filter(

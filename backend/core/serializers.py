@@ -1409,6 +1409,18 @@ class AlpinistaCompletoSerializer(
             'historico_eventos',
         )
 
+        extra_kwargs = {
+            'restricaoSaude': {'write_only': True},
+            'medicacao': {'write_only': True},
+            'is_neurodivergente': {'write_only': True},
+            'tipo_neurodivergente': {'write_only': True},
+        }
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['cpf'] = _mascarar_cpf(data['cpf'])
+        return data
+
     def validate(self, attrs):
         if 'cpf' not in attrs:
             return attrs

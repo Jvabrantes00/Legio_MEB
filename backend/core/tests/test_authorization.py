@@ -99,15 +99,15 @@ class AuthorizationFoundationTests(SiaAuthorizationTestCase):
                 'cpf',
                 'endereco',
                 'dataNascimento',
-                'restricaoSaude',
-                'medicacao',
-                'is_neurodivergente',
-                'tipo_neurodivergente',
                 'encontros_realizados',
                 'historico_equipes',
                 'historico_eventos',
             }.issubset(response.json().keys())
         )
+        self.assertEqual(response.json()['cpf'], '***.***.***-25')
+        self.assertTrue({
+            'restricaoSaude', 'medicacao', 'is_neurodivergente', 'tipo_neurodivergente',
+        }.isdisjoint(response.json()))
 
     def get_first_list_item(self, response):
         payload = response.json()

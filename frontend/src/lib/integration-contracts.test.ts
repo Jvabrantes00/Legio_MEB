@@ -94,8 +94,17 @@ describe("payload de Alpinista", () => {
       .toBe("123.456.789-09");
   });
 
+  it("omite os protegidos por padrão mesmo com valores preenchidos", () => {
+    const payload = buildAlpinistaUpdatePayload({
+      ...values, cpf: "***.***.***-25", medicacao: "Exemplo", is_neurodivergente: true,
+    });
+    for (const campo of ["cpf", "restricaoSaude", "medicacao", "is_neurodivergente", "tipo_neurodivergente"]) {
+      expect(payload).not.toHaveProperty(campo);
+    }
+  });
+
   it("remove CPF, data e textos opcionais com null explícito no PATCH", () => {
-    const payload = buildAlpinistaUpdatePayload(values);
+    const payload = buildAlpinistaUpdatePayload(values, { cpf: true, cuidado: true });
     expect(payload.cpf).toBeNull();
     expect(payload.dataNascimento).toBeNull();
     expect(payload.endereco).toBeNull();
@@ -118,7 +127,7 @@ describe("payload de Alpinista", () => {
       ...values,
       is_neurodivergente: false,
       tipo_neurodivergente: "Valor antigo",
-    });
+    }, { cuidado: true });
     expect(payload.is_neurodivergente).toBe(false);
     expect(payload.tipo_neurodivergente).toBeNull();
   });
